@@ -1,2 +1,46 @@
-# JSON-Schema-Similarity
-Software foundation for large-scale JSON Schema similarity analysis, with replaceable fingerprinting and similarity components.
+# JSON Schema Similarity
+
+Software foundation for large-scale JSON Schema similarity analysis, designed to support interchangeable fingerprinting and similarity implementations.
+
+## Project Overview
+
+This project aims to explore and build a system for identifying duplicate and near-duplicate JSON Schemas at scale.
+
+The initial use case involves a large collection of schemas, potentially exceeding 8,000 schemas, where comparing every schema against every other schema may become computationally expensive.
+
+The project separates software engineering from algorithm research so that the system can be developed and tested while fingerprinting and similarity approaches are still being investigated.
+
+## Current Scope
+
+The initial software foundation will focus on:
+
+- Defining clear interfaces for fingerprinting and similarity operations.
+- Providing fake implementations to validate the application workflow before research algorithms are available.
+- Establishing an API and automated tests.
+- Keeping research implementations replaceable without requiring unnecessary changes to the rest of the system.
+- Documenting assumptions, design decisions, and integration requirements.
+
+## Research Status
+
+The fingerprinting and similarity algorithms have not yet been finalized.
+
+Research will investigate suitable representations and approaches for identifying structural similarity between JSON Schemas. The software architecture will evolve as research findings and integration requirements become clearer.
+
+## Technology
+
+- Backend: C# and ASP.NET Core (provisional).
+- Research integration: To be determined based on the selected research implementations and integration requirements.
+- Testing: To be determined during initial implementation.
+
+## Development Principles
+
+- Separate application logic from algorithm implementations.
+- Prefer simple, testable designs over premature optimization.
+- Make scalability decisions based on workload requirements and measurements.
+- Document unresolved questions and revisit decisions when new evidence becomes available.
+
+## Project Status
+
+Initial setup and software foundation planning.
+
+The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified.
