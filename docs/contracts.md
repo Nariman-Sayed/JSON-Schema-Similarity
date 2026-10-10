@@ -88,7 +88,35 @@ the API layer.
 The initial project structure and the location of the contracts and fake
 implementations remain subject to review during implementation.
 
-## 6. Open Research-Integration Questions
+## 6. Minimum Software-Facing Requirements
+
+The initial software foundation needs enough information to coordinate application workflows and test success and failure scenarios without depending on a finalized research algorithm.
+
+### Fingerprinting Workflow
+
+At the application boundary, a fingerprinting operation must accept the selected schema input representation and produce a result that the application can pass to subsequent operations when required.
+
+The concrete schema input type, fingerprint representation, and versioning metadata remain undecided.
+
+### Similarity Workflow
+
+A similarity operation must accept the inputs required by the selected research approach and return a result that the application can handle without assuming an unvalidated scoring model.
+
+The input representation and result semantics remain undecided.
+
+### Errors and Failure Handling
+
+The software foundation must distinguish unsuccessful operations from successful results so that application workflows and API responses can handle failures predictably.
+
+The exact error types and mapping to HTTP status codes will be defined during implementation. Research-specific failure cases must be revisited when the algorithm contracts become clearer.
+
+### Fake Implementations
+
+Fake implementations must provide deterministic test scenarios for successful operations and expected failures. Their outputs must be explicitly identified as test data and must not imply scientific validity.
+
+These requirements define the minimum software boundary; they do not finalize the research algorithms or their representations.
+
+## 7. Open Research-Integration Questions
 
 The following questions must be revisited when research findings become
 available:
@@ -101,7 +129,7 @@ available:
 6. How should algorithm versions and incompatible representations be handled?
 7. What workload and evaluation criteria should guide performance decisions?
 
-## 7. Acceptance Criteria for the Initial Contracts
+## 8. Acceptance Criteria for the Initial Contracts
 
 Before implementation begins, the team should be able to explain:
 

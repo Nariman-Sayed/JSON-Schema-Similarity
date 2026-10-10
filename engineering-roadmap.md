@@ -75,4 +75,6 @@ These decisions will be revisited as research findings, project requirements, an
 
 The repository and initial project documentation have been created.
 
+The initial architecture and algorithm contracts have been drafted as Day 2 documentation. No software foundation code has been implemented yet.
+
 The next step is to establish the software foundation and coordinate the initial engineering and research tasks.

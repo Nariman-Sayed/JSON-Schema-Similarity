@@ -14,7 +14,7 @@ The project separates software engineering from algorithm research so that the s
 
 The initial software foundation will focus on:
 
-- Defining clear interfaces for fingerprinting and similarity operations.
+- Defining conceptual contracts for fingerprinting and similarity operations.
 - Providing fake implementations to validate the application workflow before research algorithms are available.
 - Establishing an API and automated tests.
 - Keeping research implementations replaceable without requiring unnecessary changes to the rest of the system.
@@ -42,5 +42,7 @@ Research will investigate suitable representations and approaches for identifyin
 ## Project Status
 
 Initial setup and software foundation planning.
+
+The initial architecture and algorithm contracts have been drafted as Day 2 documentation. No implementation code, API, or automated tests exist yet; those are planned for later phases.
 
 The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified.
