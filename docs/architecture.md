@@ -1,6 +1,7 @@
 # Initial Software Architecture
 
-**Status:** Draft — Day 2
+**Status:** Draft - Day 2
+
 **Last updated:** Day 2 of the initial engineering plan
 
 ## 1. Purpose
@@ -26,6 +27,21 @@ implemented until the corresponding code exists and has been verified.
 The software engineering team has chosen C# and ASP.NET Core for the initial
 software foundation. This reflects the team's current direction and does not
 imply formal approval by the external mentor.
+
+### Research Integration Compatibility
+
+The external mentor confirmed that the software engineering team may choose
+the language and framework it is most comfortable with. He also indicated
+that C++ research tooling can be invoked through a command-line interface
+(CLI) or integrated through native addons if needed.
+
+The initial software foundation will use C# and ASP.NET Core. The integration
+mechanism for any C++ research components remains undecided until the actual
+research implementation and its performance requirements are understood.
+
+The application should isolate research-specific integration behind
+well-defined contracts so that the integration mechanism can be changed
+without unnecessarily affecting application workflows.
 
 ## 3. Proposed Components
 
