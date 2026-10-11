@@ -1,6 +1,6 @@
 # Initial Algorithm Contracts
 
-**Status:** Draft — Day 2
+**Status:** Draft — Day 2 design; provisional contracts implemented in Day 3
 **Purpose:** Define provisional software boundaries for fingerprinting and
 similarity research.
 
@@ -76,6 +76,23 @@ Tests using fake implementations validate software behavior and integration
 boundaries, not the scientific correctness or performance of the final
 algorithms.
 
+### Current Fake Behaviour (implemented in Day 3)
+
+The current fakes live in the `JsonSchemaSimilarity.Core` library and operate on
+`JsonSchemaDocument`, which carries raw JSON text.
+
+- `FakeFingerprint` derives a deterministic token from the raw text using a
+  simple FNV-1a-style checksum. The same text always yields the same token, but
+  different text can collide to the same token. It is a placeholder, not the
+  final fingerprint, and a matching token must not be read as semantic
+  equivalence.
+- `FakeSimilarity` compares the two inputs using ordinal raw-text equality.
+  `Same` means the raw text matched exactly; it does not perform semantic JSON
+  Schema comparison, and neither input is parsed or validated.
+- Blank or whitespace-only input is reported as an `InvalidSchema` failure by
+  both fakes.
+- Neither fake parses JSON syntax or applies JSON Schema validation.
+
 ## 5. Application Boundary
 
 Application workflows should depend on contracts rather than concrete
@@ -142,3 +159,21 @@ Before implementation begins, the team should be able to explain:
 
 No final algorithm, scoring model, persistence strategy, or concurrency model
 is selected by this document.
+
+## 9. Implementation Status (Day 3)
+
+The provisional contracts and fakes are implemented in the Core library:
+
+- `src/JsonSchemaSimilarity.Core/Contracts/` defines `IFingerprint`, `ISimilarity`,
+  `JsonSchemaDocument`, and the result, error, and classification types.
+- `src/JsonSchemaSimilarity.Core/Fakes/` defines `FakeFingerprint` and
+  `FakeSimilarity`.
+- The result factories reject undefined enum values: `SimilarityResult.Success`
+  rejects `SimilarityClassification.Unknown` and any undefined classification,
+  while `SimilarityResult.Failure` and `FingerprintResult.Failure` reject
+  undefined `SchemaInputError` values.
+- `tests/JsonSchemaSimilarity.Core.Tests/` has 23 passing tests, and the solution
+  builds with zero warnings and zero errors.
+
+No API, application workflow layer, composition root, persistence, or real
+research algorithm exists yet. The open questions in section 7 remain open.

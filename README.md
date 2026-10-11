@@ -30,7 +30,7 @@ Research will investigate suitable representations and approaches for identifyin
 
 - Backend: C# and ASP.NET Core (provisional).
 - Research integration: To be determined based on the selected research implementations and integration requirements.
-- Testing: To be determined during initial implementation.
+- Testing: xUnit (started in Day 3).
 
 ## Development Principles
 
@@ -41,8 +41,14 @@ Research will investigate suitable representations and approaches for identifyin
 
 ## Project Status
 
-Initial setup and software foundation planning.
+Phase 1 (software foundation) is in progress.
 
-The initial architecture and algorithm contracts have been drafted as Day 2 documentation. No implementation code, API, or automated tests exist yet; those are planned for later phases.
+Completed:
+
+- Day 1: repository and initial project scope.
+- Day 2: initial architecture, algorithm contracts, and research integration documentation.
+- Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus an xUnit test project with 23 passing tests. The solution builds with zero warnings and errors.
+
+No API, database, or persistence layer exists yet. The next task is Day 4: a minimal API vertical slice backed by the fake implementations.
 
 The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified.

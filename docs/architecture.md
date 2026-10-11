@@ -1,8 +1,8 @@
 # Initial Software Architecture
 
-**Status:** Draft - Day 2
+**Status:** Draft - Day 2 design; implementation status updated after Day 3
 
-**Last updated:** Day 2 of the initial engineering plan
+**Last updated:** Day 3 of the initial engineering plan
 
 ## 1. Purpose
 
@@ -60,26 +60,35 @@ The API should not contain fingerprinting or similarity algorithm logic.
 
 A proposed project boundary for application workflows and algorithm contracts.
 
+The `JsonSchemaSimilarity.Core` library now exists and contains the provisional
+algorithm contracts and the fake implementations. It does not yet contain an
+application workflow layer that coordinates use cases; that remains proposed.
+
 Responsibilities:
 
-- Coordinate application use cases.
+- Coordinate application use cases. (Proposed; not yet implemented.)
 - Define the contracts required for fingerprinting and similarity operations.
+  (Implemented.)
 - Define application-level inputs, outputs, and error outcomes where appropriate.
-- Avoid depending on ASP.NET Core-specific HTTP types.
+  (Implemented for the current operations.)
+- Avoid depending on ASP.NET Core-specific HTTP types. (Implemented; the Core
+  library has no HTTP dependencies.)
 
 Whether all these responsibilities belong in one project or need further
 separation will be revisited when implementation requirements justify it.
 
 ### 3.3 Algorithm Implementations
 
-Initial implementations will be fake and clearly identified as such.
+Initial implementations are fake and clearly identified as such.
+`FakeFingerprint` and `FakeSimilarity` are implemented in the
+`JsonSchemaSimilarity.Core` library.
 
-They will provide deterministic, controlled outcomes for testing application
+They provide deterministic, controlled outcomes for testing application
 workflows. They must not be presented as real similarity research or as
 evidence of algorithmic correctness.
 
-The API composition root will select implementations through dependency
-injection or an equivalent mechanism.
+A future API composition root is expected to select implementations through
+dependency injection or an equivalent mechanism. No composition root exists yet.
 
 The final location and packaging of real research implementations remain open.
 
@@ -100,7 +109,10 @@ flowchart TD
 The application workflow depends on contracts rather than concrete algorithm
 implementations.
 
-This is a proposed design and has not yet been implemented or tested.
+Only the contracts and the fake implementations exist today. The API, the
+application workflow layer, and the dependency-injection composition shown in
+this diagram are proposed and have not been implemented. The diagram therefore
+describes the intended dependency direction, not the current code.
 
 ## 5. Initial Algorithm Boundaries
 
@@ -110,7 +122,9 @@ Conceptually, fingerprinting accepts one JSON Schema and produces a result
 that can be consumed by subsequent application operations.
 
 The exact input type, fingerprint representation, metadata, and versioning
-requirements have not yet been finalized.
+requirements have not yet been finalized. The current fake implementation
+accepts raw JSON text and produces a deterministic placeholder token that may
+collide; it is not a final fingerprint design.
 
 ### Similarity
 
@@ -118,7 +132,9 @@ Conceptually, similarity evaluates how similar two inputs are and produces
 a result.
 
 Whether the operation accepts schemas, fingerprints, or another representation
-remains an open research-integration decision.
+remains an open research-integration decision. The current fake implementation
+compares raw JSON text ordinally and does not perform semantic JSON Schema
+comparison.
 
 The scoring method, percentage semantics, and error model are not finalized.
 
@@ -131,6 +147,10 @@ These are different responsibilities.
 
 The initial API input representation has not yet been selected. Options include
 accepting a JSON value through a request DTO or accepting raw JSON text.
+
+The current `JsonSchemaDocument` contract in the Core library carries raw JSON
+text. This is a provisional placeholder for the Core boundary; it does not decide
+the HTTP/API input representation, which remains open.
 
 No canonicalization, normalization, or semantic-equivalence behavior is assumed
 at this stage.
@@ -159,6 +179,12 @@ The initial foundation should support:
 - Verification that application workflows depend on contracts rather than
   specific fake implementations.
 
+The current test project, `JsonSchemaSimilarity.Core.Tests`, covers the
+contracts and fake implementations: deterministic fingerprinting, expected
+similarity outcomes, the distinction between success and failure, and
+invalid-input and argument edge cases (23 tests). API integration tests do not
+exist yet.
+
 Passing tests for fake implementations demonstrate software workflow behavior,
 not the correctness or scalability of the eventual research algorithms.
 
@@ -182,15 +208,26 @@ or reviewer feedback provide sufficient evidence.
 
 ## 10. Implementation Status
 
-At the time of writing:
+At the time of writing (after Day 3):
 
-- The repository and initial project documentation have been created.
-- The software engineering team has selected C# and ASP.NET Core for the
-  initial foundation.
-- The architecture described in this document is a proposal.
-- The .NET solution and API have not yet been created.
-- Algorithm contracts and fake implementations have not yet been implemented.
-- Automated tests have not yet been added or run.
+Implemented:
+
+- The repository, documentation, and a .NET 10 solution
+  (`JsonSchemaSimilarity.slnx`).
+- The `JsonSchemaSimilarity.Core` library with provisional contracts
+  (`IFingerprint`, `ISimilarity`, `JsonSchemaDocument`, and the result, error,
+  and classification types).
+- Deterministic fake implementations (`FakeFingerprint`, `FakeSimilarity`).
+- The `JsonSchemaSimilarity.Core.Tests` test project with 23 passing tests. The
+  solution builds with zero warnings and zero errors.
+
+Not yet implemented (proposed):
+
+- The ASP.NET Core API and its endpoints.
+- The application workflow layer that coordinates use cases.
+- A dependency-injection composition root.
+- Persistence, storage, concurrency, caching, and any C++ research integration.
+- Real research algorithms and their input/output representations.
 
 This section must be updated as implementation progresses. Proposed designs
 must not be described as implemented until the corresponding code exists and

@@ -16,16 +16,19 @@ The software foundation will be developed independently of the fingerprinting an
 
 ## 3. Phase 1 — Software Foundation
 
+**Status:** In progress. The solution, contracts, fake implementations, and
+initial automated tests exist; the API has not been built.
+
 **Goal:** Establish a working application before the research algorithms are finalized.
 
-Planned work:
+Work:
 
-- Define the initial application structure.
-- Define contracts for fingerprinting and similarity operations.
-- Implement fake fingerprinting and similarity components.
-- Expose the initial functionality through an API.
-- Add automated tests for application workflows.
-- Document assumptions and integration points.
+- Define the initial application structure. (Done in Days 1-3.)
+- Define contracts for fingerprinting and similarity operations. (Done in Days 2-3; provisional.)
+- Implement fake fingerprinting and similarity components. (Done in Day 3.)
+- Expose the initial functionality through an API. (Not started; planned for Day 4.)
+- Add automated tests for application workflows. (Started in Day 3: 23 tests covering the contracts and fakes.)
+- Document assumptions and integration points. (Ongoing.)
 
 **Expected outcome:** A working, testable application whose algorithm implementations can be replaced without redesigning the entire system.
 
@@ -73,8 +76,29 @@ These decisions will be revisited as research findings, project requirements, an
 
 ## 7. Current Status
 
-The repository and initial project documentation have been created.
+Phase 1 (software foundation) is in progress, and planning for the foundation is complete.
 
-The initial architecture and algorithm contracts have been drafted as Day 2 documentation. No software foundation code has been implemented yet.
+Completed:
 
-The next step is to establish the software foundation and coordinate the initial engineering and research tasks.
+- Day 1: Repository and initial project scope.
+- Day 2: Initial architecture, contracts, and research integration documentation.
+- Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus the `JsonSchemaSimilarity.Core.Tests` test project. 23 tests pass, and the solution builds with zero warnings and errors.
+
+The API, application workflow layer, persistence, and real research algorithms do not exist yet.
+
+Next task:
+
+- Day 4: build the first minimal API vertical slice that exercises the existing contracts through the fake implementations. No API code exists today.
+
+### Day 4 Readiness
+
+The existing contracts are sufficient to begin a minimal vertical slice: an HTTP endpoint can depend on `IFingerprint` and/or `ISimilarity` and branch on the success/failure result types without the final research algorithms.
+
+Unresolved questions that affect the first slice (to be decided minimally and reversibly, not settled by research):
+
+- Which operation the first endpoint exposes (fingerprinting one schema, or comparing two schemas). Starting with a single operation keeps the slice small.
+- The HTTP input representation for a schema. The Core contract currently carries raw JSON text; the HTTP representation remains open.
+- How `SchemaInputError` maps to HTTP status codes.
+- How the opaque fingerprint is serialized in a response, if it is returned at all.
+- Whether an application workflow layer is introduced in the Core library, and how the fake implementations are registered (no composition root exists yet).
+- Whether similarity consumes schemas or fingerprints in the workflow. This remains a research-integration question and should not be locked in by the first slice.
