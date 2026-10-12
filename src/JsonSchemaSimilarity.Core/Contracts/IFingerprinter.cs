@@ -10,7 +10,7 @@ namespace JsonSchemaSimilarity.Core.Contracts;
 /// implementation can replace the fake implementation later without changing
 /// application workflows.
 /// </remarks>
-public interface IFingerprint
+public interface IFingerprinter
 {
     /// <summary>
     /// Produces a fingerprint for the supplied schema.

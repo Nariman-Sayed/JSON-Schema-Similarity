@@ -1,60 +1,74 @@
 namespace JsonSchemaSimilarity.Core.Contracts;
 
 /// <summary>
-/// The outcome of a similarity operation: either a success carrying a
-/// classification or a failure carrying an error category.
+/// The outcome of a similarity operation: either a success carrying a numeric
+/// score or a failure carrying an error category.
 /// </summary>
 /// <remarks>
-/// Exactly one of <see cref="Classification"/> and <see cref="Error"/> is
-/// non-null. Use <see cref="IsSuccess"/> to distinguish the two cases.
+/// PROVISIONAL: the range and meaning of the score are a contract decision, not a
+/// finalized research result (see docs/contracts.md). The score is a percentage
+/// between <see cref="MinimumScore"/> and <see cref="MaximumScore"/> inclusive.
+/// The numeric type and range may change once the research algorithm and its
+/// scoring model are defined.
+///
+/// Exactly one of <see cref="Score"/> and <see cref="Error"/> is non-null. Use
+/// <see cref="IsSuccess"/> to distinguish the two cases. Application workflows
+/// (and later the API layer) can branch on this result instead of relying on
+/// exceptions for expected failures.
 /// </remarks>
 public sealed class SimilarityResult
 {
-    private SimilarityResult(SimilarityClassification? classification, SchemaInputError? error)
+    /// <summary>The lowest permitted similarity score.</summary>
+    public const decimal MinimumScore = 0m;
+
+    /// <summary>The highest permitted similarity score.</summary>
+    public const decimal MaximumScore = 100m;
+
+    private SimilarityResult(decimal? score, SimilarityError? error)
     {
-        Classification = classification;
+        Score = score;
         Error = error;
     }
 
     /// <summary>Gets a value indicating whether the operation succeeded.</summary>
     public bool IsSuccess => Error is null;
 
-    /// <summary>Gets the classification when <see cref="IsSuccess"/> is true; otherwise null.</summary>
-    public SimilarityClassification? Classification { get; }
+    /// <summary>Gets the score when <see cref="IsSuccess"/> is true; otherwise null.</summary>
+    public decimal? Score { get; }
 
     /// <summary>Gets the failure category when <see cref="IsSuccess"/> is false; otherwise null.</summary>
-    public SchemaInputError? Error { get; }
+    public SimilarityError? Error { get; }
 
-    /// <summary>Creates a successful result carrying <paramref name="classification"/>.</summary>
+    /// <summary>Creates a successful result carrying <paramref name="score"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">
-    /// Thrown when <paramref name="classification"/> is
-    /// <see cref="SimilarityClassification.Unknown"/> or an undefined value.
+    /// Thrown when <paramref name="score"/> is outside the range
+    /// <see cref="MinimumScore"/> to <see cref="MaximumScore"/> inclusive.
     /// </exception>
-    public static SimilarityResult Success(SimilarityClassification classification)
+    public static SimilarityResult Success(decimal score)
     {
-        if (classification == SimilarityClassification.Unknown || !Enum.IsDefined(classification))
+        if (score < MinimumScore || score > MaximumScore)
         {
             throw new ArgumentOutOfRangeException(
-                nameof(classification),
-                classification,
-                "A successful similarity result requires a defined classification other than Unknown.");
+                nameof(score),
+                score,
+                $"The similarity score must be between {MinimumScore} and {MaximumScore} inclusive.");
         }
 
-        return new SimilarityResult(classification, null);
+        return new SimilarityResult(score, null);
     }
 
     /// <summary>Creates a failed result carrying <paramref name="error"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">
     /// Thrown when <paramref name="error"/> is an undefined value.
     /// </exception>
-    public static SimilarityResult Failure(SchemaInputError error)
+    public static SimilarityResult Failure(SimilarityError error)
     {
         if (!Enum.IsDefined(error))
         {
             throw new ArgumentOutOfRangeException(
                 nameof(error),
                 error,
-                "The error category must be a defined SchemaInputError value.");
+                "The error category must be a defined SimilarityError value.");
         }
 
         return new SimilarityResult(null, error);

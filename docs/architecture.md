@@ -1,8 +1,8 @@
 # Initial Software Architecture
 
-**Status:** Draft - Day 2 design; implementation status updated after Day 3
+**Status:** Draft - Day 2 design; implementation status updated after the pre-Day 4 contract realignment
 
-**Last updated:** Day 3 of the initial engineering plan
+**Last updated:** Pre-Day 4 contract realignment
 
 ## 1. Purpose
 
@@ -80,8 +80,8 @@ separation will be revisited when implementation requirements justify it.
 ### 3.3 Algorithm Implementations
 
 Initial implementations are fake and clearly identified as such.
-`FakeFingerprint` and `FakeSimilarity` are implemented in the
-`JsonSchemaSimilarity.Core` library.
+`FakeFingerprinter`, `FakeFingerprintValue`, and `FakeSimilarityComparer` are
+implemented in the `JsonSchemaSimilarity.Core` library.
 
 They provide deterministic, controlled outcomes for testing application
 workflows. They must not be presented as real similarity research or as
@@ -98,10 +98,10 @@ The final location and packaging of real research implementations remain open.
 flowchart TD
     Client[HTTP Client] --> API[ASP.NET Core API]
     API --> APP[Core / Application Workflows]
-    APP --> FP[IFingerprint Contract]
-    APP --> SIM[ISimilarity Contract]
-    FP -. implemented by .-> FakeFP[Fake Fingerprint Implementation]
-    SIM -. implemented by .-> FakeSIM[Fake Similarity Implementation]
+    APP --> FP[IFingerprinter Contract]
+    APP --> SIM[ISimilarityComparer Contract]
+    FP -. implemented by .-> FakeFP[Fake Fingerprinter Implementation]
+    SIM -. implemented by .-> FakeSIM[Fake Similarity Comparer Implementation]
     API -. registers implementations .-> FakeFP
     API -. registers implementations .-> FakeSIM
 ```
@@ -119,21 +119,29 @@ describes the intended dependency direction, not the current code.
 ### Fingerprinting
 
 Conceptually, fingerprinting accepts one JSON Schema and produces a result
-that can be consumed by subsequent application operations.
+that can be consumed by subsequent application operations. It is expressed as
+`fingerprint(schema) -> Fingerprint`.
 
-The exact input type, fingerprint representation, metadata, and versioning
-requirements have not yet been finalized. The current fake implementation
-accepts raw JSON text and produces a deterministic placeholder token that may
-collide; it is not a final fingerprint design.
+The exact input type, the internal fingerprint representation, metadata, and
+versioning requirements have not yet been finalized. The current fake
+implementation accepts raw JSON text and produces a deterministic placeholder
+token that may collide; it is not a final fingerprint design. The `Fingerprint`
+contract exposes a stable textual `Representation` for external consumers so
+that the API does not depend on a concrete fingerprint type.
 
 ### Similarity
 
-Conceptually, similarity evaluates how similar two inputs are and produces
-a result.
+Conceptually, similarity evaluates how similar two inputs are and produces a
+result. It is expressed as `similarity(Fingerprint, Fingerprint) -> Percentage`.
 
-Whether the operation accepts schemas, fingerprints, or another representation
-remains an open research-integration decision. The current fake implementation
-compares raw JSON text ordinally and does not perform semantic JSON Schema
+Following the project direction, the operation accepts two fingerprints rather
+than two original schemas, so the expensive fingerprinting work is done once per
+schema and each comparison is cheap and independent of the size of the original
+schemas.
+
+The result is a provisional percentage score in the range 0 to 100 inclusive.
+The current fake implementation returns the maximum score for equal fake tokens
+and the minimum score otherwise; it does not perform semantic JSON Schema
 comparison.
 
 The scoring method, percentage semantics, and error model are not finalized.
@@ -143,14 +151,24 @@ The scoring method, percentage semantics, and error model are not finalized.
 The system must distinguish between receiving a schema, validating its JSON
 syntax, and applying JSON Schema-specific validation.
 
-These are different responsibilities.
+These are different responsibilities:
+
+- Empty or whitespace-only input is reported by the fingerprinting operation as
+  `SchemaInputError.EmptyInput`.
+- Invalid JSON syntax is the responsibility of the input boundary. When a future
+  HTTP API accepts raw JSON text, it must reject malformed JSON before
+  constructing a `JsonSchemaDocument`. The Core operations do not parse JSON.
+- A syntactically valid JSON document that is not a valid JSON Schema is out of
+  scope for the current operations. Successful JSON parsing must not be
+  presented as JSON Schema validation.
 
 The initial API input representation has not yet been selected. Options include
 accepting a JSON value through a request DTO or accepting raw JSON text.
 
 The current `JsonSchemaDocument` contract in the Core library carries raw JSON
-text. This is a provisional placeholder for the Core boundary; it does not decide
-the HTTP/API input representation, which remains open.
+text without parsing or validating it. This is a provisional placeholder for the
+Core boundary; it does not decide the HTTP/API input representation, which
+remains open.
 
 No canonicalization, normalization, or semantic-equivalence behavior is assumed
 at this stage.
@@ -179,11 +197,12 @@ The initial foundation should support:
 - Verification that application workflows depend on contracts rather than
   specific fake implementations.
 
-The current test project, `JsonSchemaSimilarity.Core.Tests`, covers the
-contracts and fake implementations: deterministic fingerprinting, expected
-similarity outcomes, the distinction between success and failure, and
-invalid-input and argument edge cases (23 tests). API integration tests do not
-exist yet.
+The `JsonSchemaSimilarity.Core.Tests` project covers the contracts and fake
+implementations: deterministic fingerprint vectors, similarity score boundaries,
+the distinction between success and failure, null and undefined-value guards,
+the JSON-syntax boundary, and verification that consumers work through the
+interfaces with implementations that are independent of the fakes. API
+integration tests do not exist yet.
 
 Passing tests for fake implementations demonstrate software workflow behavior,
 not the correctness or scalability of the eventual research algorithms.
@@ -208,18 +227,25 @@ or reviewer feedback provide sufficient evidence.
 
 ## 10. Implementation Status
 
-At the time of writing (after Day 3):
+At the time of writing (after the pre-Day 4 contract realignment):
 
 Implemented:
 
 - The repository, documentation, and a .NET 10 solution
   (`JsonSchemaSimilarity.slnx`).
 - The `JsonSchemaSimilarity.Core` library with provisional contracts
-  (`IFingerprint`, `ISimilarity`, `JsonSchemaDocument`, and the result, error,
-  and classification types).
-- Deterministic fake implementations (`FakeFingerprint`, `FakeSimilarity`).
-- The `JsonSchemaSimilarity.Core.Tests` test project with 23 passing tests. The
-  solution builds with zero warnings and zero errors.
+  (`IFingerprinter`, `ISimilarityComparer`, `Fingerprint` with `Representation`,
+  `JsonSchemaDocument`, the result types, and the `SchemaInputError` and
+  `SimilarityError` enums).
+- Deterministic fake implementations (`FakeFingerprinter`,
+  `FakeFingerprintValue`, `FakeSimilarityComparer`).
+- The `JsonSchemaSimilarity.Core.Tests` test project. The solution builds with
+  zero warnings and zero errors.
+
+The pre-Day 4 realignment changed `ISimilarity` (comparing two schemas, returning
+`Same`/`Different`) into `ISimilarityComparer` (comparing two fingerprints,
+returning a numeric score). This reflects the project direction that fingerprinting
+is done once per schema, so comparisons operate on fingerprints.
 
 Not yet implemented (proposed):
 

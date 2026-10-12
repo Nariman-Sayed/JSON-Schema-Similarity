@@ -17,17 +17,19 @@ The software foundation will be developed independently of the fingerprinting an
 ## 3. Phase 1 — Software Foundation
 
 **Status:** In progress. The solution, contracts, fake implementations, and
-initial automated tests exist; the API has not been built.
+automated tests exist, and the contracts were realigned before Day 4 so that
+fingerprinting produces a fingerprint and similarity compares two fingerprints;
+the API has not been built.
 
 **Goal:** Establish a working application before the research algorithms are finalized.
 
 Work:
 
 - Define the initial application structure. (Done in Days 1-3.)
-- Define contracts for fingerprinting and similarity operations. (Done in Days 2-3; provisional.)
-- Implement fake fingerprinting and similarity components. (Done in Day 3.)
+- Define contracts for fingerprinting and similarity operations. (Done in Days 2-3; realigned in the pre-Day 4 refactor so similarity compares fingerprints and returns a numeric score.)
+- Implement fake fingerprinting and similarity components. (Done in Day 3; updated in the pre-Day 4 refactor to match the realigned contracts.)
 - Expose the initial functionality through an API. (Not started; planned for Day 4.)
-- Add automated tests for application workflows. (Started in Day 3: 23 tests covering the contracts and fakes.)
+- Add automated tests for application workflows. (Done in Day 3 and the pre-Day 4 refactor, covering contract boundaries, determinism, and implementation replaceability.)
 - Document assumptions and integration points. (Ongoing.)
 
 **Expected outcome:** A working, testable application whose algorithm implementations can be replaced without redesigning the entire system.
@@ -82,7 +84,8 @@ Completed:
 
 - Day 1: Repository and initial project scope.
 - Day 2: Initial architecture, contracts, and research integration documentation.
-- Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus the `JsonSchemaSimilarity.Core.Tests` test project. 23 tests pass, and the solution builds with zero warnings and errors.
+- Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus the `JsonSchemaSimilarity.Core.Tests` test project. The solution builds with zero warnings and errors.
+- Pre-Day 4 refactor: aligned the contracts with the project direction. `IFingerprinter.Fingerprint` produces a `Fingerprint`; `ISimilarityComparer.Compare` accepts two `Fingerprint`s and returns a `SimilarityResult` carrying a provisional percentage score in the range 0-100. The `Fingerprint` contract exposes a stable textual representation, and the error model was split into `SchemaInputError` (fingerprinting input) and `SimilarityError` (incompatible fingerprints).
 
 The API, application workflow layer, persistence, and real research algorithms do not exist yet.
 
@@ -92,13 +95,12 @@ Next task:
 
 ### Day 4 Readiness
 
-The existing contracts are sufficient to begin a minimal vertical slice: an HTTP endpoint can depend on `IFingerprint` and/or `ISimilarity` and branch on the success/failure result types without the final research algorithms.
+The existing contracts are sufficient to begin a minimal vertical slice: an HTTP endpoint can depend on `IFingerprinter` and/or `ISimilarityComparer` and branch on the success/failure result types without the final research algorithms.
 
 Unresolved questions that affect the first slice (to be decided minimally and reversibly, not settled by research):
 
-- Which operation the first endpoint exposes (fingerprinting one schema, or comparing two schemas). Starting with a single operation keeps the slice small.
-- The HTTP input representation for a schema. The Core contract currently carries raw JSON text; the HTTP representation remains open.
-- How `SchemaInputError` maps to HTTP status codes.
-- How the opaque fingerprint is serialized in a response, if it is returned at all.
+- Which operation the first endpoint exposes (fingerprinting one schema, or comparing two fingerprints).
+- The HTTP input representation for a schema. The Core contract currently carries raw JSON text; the HTTP representation remains open, and it is the input boundary that must reject malformed JSON syntax.
+- How `SchemaInputError` and `SimilarityError` map to HTTP status codes.
+- How the fingerprint's textual representation is used in a response, if it is returned at all.
 - Whether an application workflow layer is introduced in the Core library, and how the fake implementations are registered (no composition root exists yet).
-- Whether similarity consumes schemas or fingerprints in the workflow. This remains a research-integration question and should not be locked in by the first slice.

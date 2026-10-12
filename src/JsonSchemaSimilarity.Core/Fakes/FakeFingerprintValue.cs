@@ -3,7 +3,7 @@ using JsonSchemaSimilarity.Core.Contracts;
 namespace JsonSchemaSimilarity.Core.Fakes;
 
 /// <summary>
-/// Concrete fingerprint produced by <see cref="FakeFingerprint"/>.
+/// Concrete fingerprint produced by <see cref="FakeFingerprinter"/>.
 /// </summary>
 /// <remarks>
 /// PROVISIONAL test data. <paramref name="Token"/> is an opaque,
@@ -12,4 +12,8 @@ namespace JsonSchemaSimilarity.Core.Fakes;
 /// semantic equivalence.
 /// </remarks>
 /// <param name="Token">The deterministic fake token.</param>
-public sealed record FakeFingerprintValue(string Token) : Fingerprint;
+public sealed record FakeFingerprintValue(string Token) : Fingerprint
+{
+    /// <inheritdoc />
+    public override string Representation => Token;
+}

@@ -3,14 +3,14 @@ using JsonSchemaSimilarity.Core.Fakes;
 
 namespace JsonSchemaSimilarity.Core.Tests;
 
-public class FakeFingerprintTests
+public class FakeFingerprinterTests
 {
     private const string SampleSchema = """{"type":"object","properties":{"id":{"type":"string"}}}""";
 
     [Fact]
     public void Fingerprint_SameInput_ProducesEqualFingerprints()
     {
-        IFingerprint fingerprinter = new FakeFingerprint();
+        IFingerprinter fingerprinter = new FakeFingerprinter();
 
         FingerprintResult first = fingerprinter.Fingerprint(new JsonSchemaDocument(SampleSchema));
         FingerprintResult second = fingerprinter.Fingerprint(new JsonSchemaDocument(SampleSchema));
@@ -25,7 +25,7 @@ public class FakeFingerprintTests
     [Fact]
     public void Fingerprint_DifferentInput_ProducesDifferentFingerprints()
     {
-        IFingerprint fingerprinter = new FakeFingerprint();
+        IFingerprinter fingerprinter = new FakeFingerprinter();
 
         FingerprintResult first = fingerprinter.Fingerprint(new JsonSchemaDocument("""{"type":"string"}"""));
         FingerprintResult second = fingerprinter.Fingerprint(new JsonSchemaDocument("""{"type":"number"}"""));
@@ -39,7 +39,7 @@ public class FakeFingerprintTests
     public void Fingerprint_SameTextWithDifferentWhitespace_ProducesDifferentFingerprints()
     {
         // Documents the fake's exact-text rule; this is NOT a semantic comparison.
-        IFingerprint fingerprinter = new FakeFingerprint();
+        IFingerprinter fingerprinter = new FakeFingerprinter();
 
         FingerprintResult first = fingerprinter.Fingerprint(new JsonSchemaDocument("""{"a":1}"""));
         FingerprintResult second = fingerprinter.Fingerprint(new JsonSchemaDocument("""{ "a": 1 }"""));
@@ -53,23 +53,62 @@ public class FakeFingerprintTests
     [InlineData("")]
     [InlineData("   ")]
     [InlineData("\t\n")]
-    public void Fingerprint_BlankInput_ReturnsInvalidSchemaFailure(string rawJson)
+    public void Fingerprint_BlankInput_ReturnsEmptyInputFailure(string rawJson)
     {
-        IFingerprint fingerprinter = new FakeFingerprint();
+        IFingerprinter fingerprinter = new FakeFingerprinter();
 
         FingerprintResult result = fingerprinter.Fingerprint(new JsonSchemaDocument(rawJson));
 
         Assert.False(result.IsSuccess);
         Assert.Null(result.Fingerprint);
-        Assert.Equal(SchemaInputError.InvalidSchema, result.Error);
+        Assert.Equal(SchemaInputError.EmptyInput, result.Error);
     }
 
     [Fact]
     public void Fingerprint_NullDocument_Throws()
     {
-        IFingerprint fingerprinter = new FakeFingerprint();
+        IFingerprinter fingerprinter = new FakeFingerprinter();
 
         Assert.Throws<ArgumentNullException>(() => fingerprinter.Fingerprint(null!));
+    }
+
+    [Fact]
+    public void Fingerprint_MalformedJsonText_IsTreatedAsOpaqueInput()
+    {
+        // The Core does not parse JSON. Rejecting malformed JSON syntax is the
+        // responsibility of the input boundary, such as an HTTP request handler.
+        IFingerprinter fingerprinter = new FakeFingerprinter();
+
+        FingerprintResult result = fingerprinter.Fingerprint(new JsonSchemaDocument("{ not valid json"));
+
+        Assert.True(result.IsSuccess);
+        Assert.NotNull(result.Fingerprint);
+    }
+
+    [Theory]
+    [InlineData("""{"type":"object"}""", "fake-fnv1a:9abfc9b4")]
+    [InlineData(SampleSchema, "fake-fnv1a:400648ad")]
+    public void Fingerprint_KnownInput_ProducesDocumentedDeterministicToken(string rawJson, string expectedRepresentation)
+    {
+        // Fixed vectors computed from the documented fake checksum. They guard the
+        // fake's determinism and the stable representation contract.
+        IFingerprinter fingerprinter = new FakeFingerprinter();
+
+        FingerprintResult result = fingerprinter.Fingerprint(new JsonSchemaDocument(rawJson));
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(expectedRepresentation, result.Fingerprint!.Representation);
+    }
+
+    [Fact]
+    public void Fingerprint_Representation_IsStableText()
+    {
+        IFingerprinter fingerprinter = new FakeFingerprinter();
+
+        FingerprintResult result = fingerprinter.Fingerprint(new JsonSchemaDocument(SampleSchema));
+
+        Assert.True(result.IsSuccess);
+        Assert.False(string.IsNullOrWhiteSpace(result.Fingerprint!.Representation));
     }
 
     [Fact]
