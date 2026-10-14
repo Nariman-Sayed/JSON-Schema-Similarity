@@ -78,11 +78,11 @@ Phase 1 (software foundation) is in progress.
 
 Completed:
 
-- Day 1: repository and initial project scope.
-- Day 2: initial architecture, algorithm contracts, and research integration documentation.
-- Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus an xUnit test project. The solution builds with zero warnings and errors.
-- Pre-Day 4 contract realignment: `IFingerprinter` produces a `Fingerprint`, `ISimilarityComparer` compares two fingerprints and returns a provisional numeric similarity score, and the fingerprint contract exposes a stable textual representation for external consumers.
-- Day 4: `JsonSchemaSimilarity.Api`, a minimal ASP.NET Core API exposing `POST /api/similarity/fingerprint` and `POST /api/similarity/compare` backed by the fake implementations, plus the `JsonSchemaSimilarity.Api.Tests` integration test project. See [docs/api.md](docs/api.md).
+- Repository setup and scope: repository and initial project scope.
+- Architecture and contracts: initial architecture, algorithm contracts, and research integration documentation.
+- Core library with fake implementations: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus an xUnit test project. The solution builds with zero warnings and errors.
+- Contract realignment: `IFingerprinter` produces a `Fingerprint`, `ISimilarityComparer` compares two fingerprints and returns a provisional numeric similarity score, and the fingerprint contract exposes a stable textual representation for external consumers.
+- Minimal API: `JsonSchemaSimilarity.Api`, a minimal ASP.NET Core API exposing `POST /api/similarity/fingerprint` and `POST /api/similarity/compare` backed by the fake implementations, plus the `JsonSchemaSimilarity.Api.Tests` integration test project. See [docs/api.md](docs/api.md).
 
 The contract realignment is a design decision of this project's foundation, not a finalized research result. The fingerprint algorithm, the meaning of a similarity score, and the storage model remain open questions.
 

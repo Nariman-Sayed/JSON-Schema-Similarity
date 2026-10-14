@@ -1,6 +1,6 @@
 # Initial Algorithm Contracts
 
-**Status:** Draft — Day 2 design; provisional contracts implemented in Day 3; realigned before Day 4
+**Status:** Draft — architecture and contracts design; provisional contracts implemented in the Core library with fake implementations milestone; realigned in the contract realignment
 **Purpose:** Define provisional software boundaries for fingerprinting and similarity research.
 
 ## 1. Context
@@ -110,7 +110,7 @@ Tests using fake implementations validate software behavior and integration
 boundaries, not the scientific correctness or performance of the final
 algorithms.
 
-### Current Fake Behaviour (implemented in Day 3, realigned before Day 4)
+### Current Fake Behaviour (implemented in the Core library with fake implementations milestone, realigned in the contract realignment)
 
 The fakes live in the `JsonSchemaSimilarity.Core` library, kept close to the
 contracts they implement. A separate fakes or test-support project does not

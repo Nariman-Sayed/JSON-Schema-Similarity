@@ -1,8 +1,8 @@
 # Initial Software Architecture
 
-**Status:** Draft - Day 2 design; implementation status updated after Day 4
+**Status:** Draft - architecture and contracts design; implementation status updated after the Minimal API milestone
 
-**Last updated:** Day 4 of the initial engineering plan
+**Last updated:** after the Minimal API milestone
 
 ## 1. Purpose
 
@@ -245,7 +245,7 @@ or reviewer feedback provide sufficient evidence.
 
 ## 10. Implementation Status
 
-At the time of writing (after Day 4):
+At the time of writing (after the Minimal API milestone):
 
 Implemented:
 
@@ -264,9 +264,9 @@ Implemented:
 - The `JsonSchemaSimilarity.Core.Tests` and `JsonSchemaSimilarity.Api.Tests`
   test projects. The solution builds with zero warnings and zero errors.
 
-The pre-Day 4 realignment changed `ISimilarity` (comparing two schemas, returning
+The contract realignment changed `ISimilarity` (comparing two schemas, returning
 `Same`/`Different`) into `ISimilarityComparer` (comparing two fingerprints,
-returning a numeric score). Day 4 built the API on top of that direction.
+returning a numeric score). The Minimal API milestone built the API on top of that direction.
 
 Not yet implemented (proposed):
 

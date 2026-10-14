@@ -24,11 +24,11 @@ workflow layer and real research algorithms have not been built.
 
 Work:
 
-- Define the initial application structure. (Done in Days 1-3.)
-- Define contracts for fingerprinting and similarity operations. (Done in Days 2-3; realigned in the pre-Day 4 refactor so similarity compares fingerprints and returns a numeric score.)
-- Implement fake fingerprinting and similarity components. (Done in Day 3; updated in the pre-Day 4 refactor to match the realigned contracts.)
-- Expose the initial functionality through an API. (Done in Day 4: `POST /api/similarity/fingerprint` and `POST /api/similarity/compare`.)
-- Add automated tests for application workflows. (Done in Day 3 and the pre-Day 4 refactor for contract boundaries, and in Day 4 for the API endpoints end-to-end.)
+- Define the initial application structure. (Done across the Repository setup and scope, Architecture and contracts, and Core library with fake implementations milestones.)
+- Define contracts for fingerprinting and similarity operations. (Done in the Architecture and contracts and Core library with fake implementations milestones; realigned in the Contract realignment so similarity compares fingerprints and returns a numeric score.)
+- Implement fake fingerprinting and similarity components. (Done in the Core library with fake implementations milestone; updated in the Contract realignment to match the realigned contracts.)
+- Expose the initial functionality through an API. (Done in the Minimal API milestone: `POST /api/similarity/fingerprint` and `POST /api/similarity/compare`.)
+- Add automated tests for application workflows. (Done in the Core library with fake implementations milestone and the Contract realignment for contract boundaries, and in the Minimal API milestone for the API endpoints end-to-end.)
 - Document assumptions and integration points. (Ongoing.)
 
 **Expected outcome:** A working, testable application whose algorithm implementations can be replaced without redesigning the entire system.
@@ -81,28 +81,28 @@ Phase 1 (software foundation) is in progress, and planning for the foundation is
 
 Completed:
 
-- Day 1: Repository and initial project scope.
-- Day 2: Initial architecture, contracts, and research integration documentation.
-- Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus the `JsonSchemaSimilarity.Core.Tests` test project. The solution builds with zero warnings and errors.
-- Pre-Day 4 refactor: aligned the contracts with the project direction. `IFingerprinter.Fingerprint` produces a `Fingerprint`; `ISimilarityComparer.Compare` accepts two `Fingerprint`s and returns a `SimilarityResult` carrying a provisional percentage score in the range 0-100. The `Fingerprint` contract exposes a stable textual representation, and the error model was split into `SchemaInputError` (fingerprinting input) and `SimilarityError` (incompatible fingerprints).
-- Day 4: `JsonSchemaSimilarity.Api`, a minimal ASP.NET Core API with `POST /api/similarity/fingerprint` and `POST /api/similarity/compare`, backed by the fake implementations through dependency injection, plus the `JsonSchemaSimilarity.Api.Tests` integration test project. See `docs/api.md`.
+- Repository setup and scope: repository and initial project scope.
+- Architecture and contracts: initial architecture, contracts, and research integration documentation.
+- Core library with fake implementations: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus the `JsonSchemaSimilarity.Core.Tests` test project. The solution builds with zero warnings and errors.
+- Contract realignment: aligned the contracts with the project direction. `IFingerprinter.Fingerprint` produces a `Fingerprint`; `ISimilarityComparer.Compare` accepts two `Fingerprint`s and returns a `SimilarityResult` carrying a provisional percentage score in the range 0-100. The `Fingerprint` contract exposes a stable textual representation, and the error model was split into `SchemaInputError` (fingerprinting input) and `SimilarityError` (incompatible fingerprints).
+- Minimal API: `JsonSchemaSimilarity.Api`, a minimal ASP.NET Core API with `POST /api/similarity/fingerprint` and `POST /api/similarity/compare`, backed by the fake implementations through dependency injection, plus the `JsonSchemaSimilarity.Api.Tests` integration test project. See `docs/api.md`.
 
 The application workflow layer, persistence, and real research algorithms do not exist yet.
 
 Next task:
 
-- Day 5: to be defined.
+- Design review and test hardening (to be defined).
 
-### Day 4 Outcome
+### Minimal API Outcome
 
-Day 4 added the first API vertical slice: two endpoints that depend only on `IFingerprinter` and `ISimilarityComparer` and branch on the success/failure result types, backed by the fake implementations through dependency injection. The following were decided minimally and remain reversible, not settled by research:
+The Minimal API milestone added the first API vertical slice: two endpoints that depend only on `IFingerprinter` and `ISimilarityComparer` and branch on the success/failure result types, backed by the fake implementations through dependency injection. The following were decided minimally and remain reversible, not settled by research:
 
 - The fingerprinting endpoint returns the fingerprint's textual representation; the compare endpoint fingerprints both schemas and returns the numeric score.
 - Each schema is carried as raw text; the API rejects malformed HTTP request JSON but treats the schema text as opaque, consistent with the Core boundary.
 - Boundary validation and `SchemaInputError.EmptyInput` map to HTTP 400, and `SimilarityError.IncompatibleFingerprints` maps to HTTP 422, as Problem Details.
 - A per-request body limit of 1 MiB is applied.
 
-Still unresolved (unchanged by Day 4):
+Still unresolved (unchanged by the Minimal API milestone):
 
 - The final HTTP input representation for a schema.
 - The final API endpoints and request/response contracts.
