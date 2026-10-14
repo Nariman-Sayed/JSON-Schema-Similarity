@@ -1,0 +1,189 @@
+# HTTP API
+
+**Status:** Provisional. The endpoints, request/response contracts, and error
+mappings are a first vertical slice and may change as research and requirements
+become clearer.
+
+## 1. Purpose and Scope
+
+`JsonSchemaSimilarity.Api` is a minimal ASP.NET Core Web API that exposes the
+current Core workflow over HTTP through two operations:
+
+1. Fingerprint a schema.
+2. Compare two schemas, using the current fingerprinting and similarity
+   abstractions.
+
+The API validates the HTTP boundary, constructs Core input objects, and maps Core
+results to HTTP responses. It contains no algorithm logic and delegates to
+`IFingerprinter` and `ISimilarityComparer`, which are registered through
+dependency injection. The current registrations are the fake implementations
+(`FakeFingerprinter`, `FakeSimilarityComparer`); they are development and test
+placeholders, not research algorithms.
+
+Out of scope for this slice: persistence, authentication, caching, background
+processing, a real JSON Schema parser or validator, and real similarity
+algorithms.
+
+## 2. Endpoints
+
+### 2.1 Fingerprint a schema
+
+`POST /api/similarity/fingerprint`
+
+Request body:
+
+```json
+{
+  "schema": "{\"type\":\"object\"}"
+}
+```
+
+- `schema` (string, required): the schema as raw text. It must be non-empty.
+
+Success response `200 OK` (for the request above):
+
+```json
+{
+  "representation": "fake-fnv1a:9abfc9b4"
+}
+```
+
+- `representation` (string): the fingerprint's textual representation as produced
+  by the fingerprinter. With the fake implementation it is a deterministic
+  placeholder token derived from the schema text, so the exact value depends on
+  the input. It is **not** a real schema fingerprint, and equal representations
+  must not be read as proof of semantic JSON Schema equivalence.
+
+### 2.2 Compare two schemas
+
+`POST /api/similarity/compare`
+
+Request body:
+
+```json
+{
+  "leftSchema": "{\"type\":\"object\"}",
+  "rightSchema": "{\"type\":\"array\"}"
+}
+```
+
+- `leftSchema` (string, required): the first schema as raw text; non-empty.
+- `rightSchema` (string, required): the second schema as raw text; non-empty.
+
+The API fingerprints each schema with `IFingerprinter`, compares the resulting
+fingerprints with `ISimilarityComparer`, and returns the similarity result.
+
+Success response `200 OK` (for the request above):
+
+```json
+{
+  "score": 0
+}
+```
+
+- `score` (number, decimal): the current similarity score in the range `0`
+  through `100` inclusive. With the fake implementation it is `100` when the fake
+  tokens match exactly and `0` otherwise; the two schemas above are different, so
+  the example returns `0`. Comparing two identical schema texts returns `100`. It
+  is **not** a semantic similarity measure and must not be presented as a research
+  result.
+
+## 3. Error Behavior
+
+All error responses use Problem Details (`application/problem+json`, RFC 7807).
+Stack traces, secrets, and internal exception details are never returned.
+
+| Condition | Status | Notes |
+| --- | --- | --- |
+| `schema` missing or blank (fingerprint) | `400 Bad Request` | Boundary validation. |
+| `leftSchema`/`rightSchema` missing or blank (compare) | `400 Bad Request` | Boundary validation. |
+| Malformed JSON in the HTTP request body | `400 Bad Request` | Rejected by the framework before binding; mapped to Problem Details. |
+| Request body is the literal JSON `null` | `400 Bad Request` | The body is required and must deserialize to the request object; rejected before the endpoint runs. |
+| Schema input failure from Core (`SchemaInputError`, currently `EmptyInput`) | `400 Bad Request` | Mapped from the Core result. |
+| Comparison failure from Core (`SimilarityError.IncompatibleFingerprints`) | `422 Unprocessable Entity` | The fingerprints cannot be compared by the configured comparer. |
+| Unknown route | `404 Not Found` | Problem Details via status code pages. |
+| `GET` on a `POST`-only route | `405 Method Not Allowed` | Framework default Problem Details; the response advertises the allowed method in the `Allow` header (for example `Allow: POST`). |
+| Request body larger than the limit | `413 Payload Too Large` | Kestrel limit of 1 MiB per request. |
+| Unexpected server error | `500 Internal Server Error` | Problem Details without internal details. |
+
+The `413` limit is enforced by Kestrel at the server level: it returns the
+framework's default Problem Details body rather than the body produced by this
+API's exception handler, and it is therefore not exercised by the
+`WebApplicationFactory` integration tests (it was verified manually against real
+Kestrel).
+
+### Malformed HTTP JSON versus schema content
+
+These are different concerns:
+
+- **Malformed JSON in the HTTP request body** is rejected by the API with
+  `400 Bad Request`. This is a transport-level concern handled at the HTTP
+  boundary.
+- **Malformed JSON in the schema text** (the value of `schema`, `leftSchema`, or
+  `rightSchema`) is opaque input. The Core boundary treats schema content as raw
+  text and does not parse or validate it, so such text is accepted. Introducing
+  JSON syntax or JSON Schema semantic validation is a separate decision and is
+  not part of this slice.
+
+## 4. Running the API Locally
+
+From the repository root:
+
+```
+dotnet run --project src/JsonSchemaSimilarity.Api
+```
+
+The `http` launch profile listens on `http://localhost:5080`.
+
+Bash (Git Bash, Linux, macOS):
+
+```bash
+curl -sS -X POST http://localhost:5080/api/similarity/fingerprint \
+  -H 'Content-Type: application/json' \
+  -d '{"schema":"{\"type\":\"object\"}"}'
+
+curl -sS -X POST http://localhost:5080/api/similarity/compare \
+  -H 'Content-Type: application/json' \
+  -d '{"leftSchema":"{\"type\":\"object\"}","rightSchema":"{\"type\":\"array\"}"}'
+```
+
+PowerShell:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:5080/api/similarity/fingerprint `
+  -ContentType 'application/json' `
+  -Body '{"schema":"{\"type\":\"object\"}"}'
+
+Invoke-RestMethod -Method Post -Uri http://localhost:5080/api/similarity/compare `
+  -ContentType 'application/json' `
+  -Body '{"leftSchema":"{\"type\":\"object\"}","rightSchema":"{\"type\":\"array\"}"}'
+```
+
+With the current fake implementations the fingerprint request returns
+`{"representation":"fake-fnv1a:9abfc9b4"}` and the compare request returns
+`{"score":0}`.
+
+## 5. Running the API Integration Tests
+
+From the repository root:
+
+```
+dotnet test tests/JsonSchemaSimilarity.Api.Tests
+```
+
+The tests use `WebApplicationFactory<Program>` to exercise the endpoints
+end-to-end. They cover successful fingerprinting and comparison, boundary
+validation, malformed HTTP JSON, missing fields, consistent Problem Details
+responses, dependency injection, and a deterministic comparison failure produced
+by a test double.
+
+## 6. Current Limitations
+
+- The registered implementations are fakes. Their output has no scientific
+  meaning and does not reflect real JSON Schema similarity.
+- The schema input representation is raw text and is provisional.
+- The API does not parse or validate JSON Schema semantics.
+- No candidate generation, indexing, or comparison-reduction strategy exists.
+  Fingerprinting once per schema reduces the per-comparison cost, but the number
+  of pairwise comparisons is unchanged; reducing it remains a separate research
+  concern, along with the fingerprint and similarity algorithms themselves.

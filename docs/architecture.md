@@ -1,8 +1,8 @@
 # Initial Software Architecture
 
-**Status:** Draft - Day 2 design; implementation status updated after the pre-Day 4 contract realignment
+**Status:** Draft - Day 2 design; implementation status updated after Day 4
 
-**Last updated:** Pre-Day 4 contract realignment
+**Last updated:** Day 4 of the initial engineering plan
 
 ## 1. Purpose
 
@@ -56,6 +56,14 @@ Responsibilities:
 
 The API should not contain fingerprinting or similarity algorithm logic.
 
+The `JsonSchemaSimilarity.Api` project now implements these responsibilities for
+two endpoints (`POST /api/similarity/fingerprint` and
+`POST /api/similarity/compare`). It validates the HTTP request boundary,
+constructs `JsonSchemaDocument` values from raw text, resolves `IFingerprinter`
+and `ISimilarityComparer` through dependency injection, and maps Core results to
+Problem Details responses. It contains no fingerprinting or similarity algorithm
+logic. See [docs/api.md](api.md).
+
 ### 3.2 Core / Application
 
 A proposed project boundary for application workflows and algorithm contracts.
@@ -88,7 +96,10 @@ workflows. They must not be presented as real similarity research or as
 evidence of algorithmic correctness.
 
 A future API composition root is expected to select implementations through
-dependency injection or an equivalent mechanism. No composition root exists yet.
+dependency injection or an equivalent mechanism. The API now has a composition
+root (`Program.cs`) that registers `FakeFingerprinter` as `IFingerprinter` and
+`FakeSimilarityComparer` as `ISimilarityComparer`, so a real implementation can
+replace the fakes without changing the endpoints.
 
 The final location and packaging of real research implementations remain open.
 
@@ -97,22 +108,22 @@ The final location and packaging of real research implementations remain open.
 ```mermaid
 flowchart TD
     Client[HTTP Client] --> API[ASP.NET Core API]
-    API --> APP[Core / Application Workflows]
-    APP --> FP[IFingerprinter Contract]
-    APP --> SIM[ISimilarityComparer Contract]
+    API --> FP[IFingerprinter Contract]
+    API --> SIM[ISimilarityComparer Contract]
     FP -. implemented by .-> FakeFP[Fake Fingerprinter Implementation]
     SIM -. implemented by .-> FakeSIM[Fake Similarity Comparer Implementation]
     API -. registers implementations .-> FakeFP
     API -. registers implementations .-> FakeSIM
 ```
 
-The application workflow depends on contracts rather than concrete algorithm
-implementations.
+The API depends on contracts rather than concrete algorithm implementations. The
+endpoints call `IFingerprinter` and `ISimilarityComparer`, and the fakes are
+selected only in the composition root.
 
-Only the contracts and the fake implementations exist today. The API, the
-application workflow layer, and the dependency-injection composition shown in
-this diagram are proposed and have not been implemented. The diagram therefore
-describes the intended dependency direction, not the current code.
+The API and the dependency-injection composition are implemented for the two
+endpoints. There is no separate application workflow layer yet; the endpoints
+orchestrate the Core operations directly. If use cases grow, that layer can be
+introduced without changing the contracts.
 
 ## 5. Initial Algorithm Boundaries
 
@@ -137,7 +148,10 @@ result. It is expressed as `similarity(Fingerprint, Fingerprint) -> Percentage`.
 Following the project direction, the operation accepts two fingerprints rather
 than two original schemas, so the expensive fingerprinting work is done once per
 schema and each comparison is cheap and independent of the size of the original
-schemas.
+schemas. This reduces the per-comparison cost; it does not reduce the number of
+comparisons. Reducing the number of pairwise comparisons (for example, through
+indexing or candidate generation) is a separate research concern that no
+contract addresses yet.
 
 The result is a provisional percentage score in the range 0 to 100 inclusive.
 The current fake implementation returns the maximum score for equal fake tokens
@@ -201,8 +215,12 @@ The `JsonSchemaSimilarity.Core.Tests` project covers the contracts and fake
 implementations: deterministic fingerprint vectors, similarity score boundaries,
 the distinction between success and failure, null and undefined-value guards,
 the JSON-syntax boundary, and verification that consumers work through the
-interfaces with implementations that are independent of the fakes. API
-integration tests do not exist yet.
+interfaces with implementations that are independent of the fakes. The
+`JsonSchemaSimilarity.Api.Tests` project covers both endpoints end-to-end through
+`WebApplicationFactory<Program>`: successful fingerprinting and comparison,
+boundary validation, malformed HTTP request JSON, missing fields, consistent
+Problem Details responses, dependency injection, and a deterministic comparison
+failure produced by a test double.
 
 Passing tests for fake implementations demonstrate software workflow behavior,
 not the correctness or scalability of the eventual research algorithms.
@@ -227,7 +245,7 @@ or reviewer feedback provide sufficient evidence.
 
 ## 10. Implementation Status
 
-At the time of writing (after the pre-Day 4 contract realignment):
+At the time of writing (after Day 4):
 
 Implemented:
 
@@ -236,24 +254,26 @@ Implemented:
 - The `JsonSchemaSimilarity.Core` library with provisional contracts
   (`IFingerprinter`, `ISimilarityComparer`, `Fingerprint` with `Representation`,
   `JsonSchemaDocument`, the result types, and the `SchemaInputError` and
-  `SimilarityError` enums).
-- Deterministic fake implementations (`FakeFingerprinter`,
-  `FakeFingerprintValue`, `FakeSimilarityComparer`).
-- The `JsonSchemaSimilarity.Core.Tests` test project. The solution builds with
-  zero warnings and zero errors.
+  `SimilarityError` enums), plus the deterministic fakes `FakeFingerprinter`,
+  `FakeFingerprintValue`, and `FakeSimilarityComparer`.
+- The `JsonSchemaSimilarity.Api` project: a minimal ASP.NET Core API with
+  `POST /api/similarity/fingerprint` and `POST /api/similarity/compare`, a
+  dependency-injection composition root that registers the fakes as
+  `IFingerprinter` and `ISimilarityComparer`, and Problem Details error
+  responses. See [docs/api.md](api.md).
+- The `JsonSchemaSimilarity.Core.Tests` and `JsonSchemaSimilarity.Api.Tests`
+  test projects. The solution builds with zero warnings and zero errors.
 
 The pre-Day 4 realignment changed `ISimilarity` (comparing two schemas, returning
 `Same`/`Different`) into `ISimilarityComparer` (comparing two fingerprints,
-returning a numeric score). This reflects the project direction that fingerprinting
-is done once per schema, so comparisons operate on fingerprints.
+returning a numeric score). Day 4 built the API on top of that direction.
 
 Not yet implemented (proposed):
 
-- The ASP.NET Core API and its endpoints.
-- The application workflow layer that coordinates use cases.
-- A dependency-injection composition root.
-- Persistence, storage, concurrency, caching, and any C++ research integration.
 - Real research algorithms and their input/output representations.
+- A separate application workflow layer that coordinates use cases, if needed.
+- Persistence, storage, concurrency, caching, and any C++ research integration.
+- Candidate generation, indexing, or comparison-reduction strategies.
 
 This section must be updated as implementation progresses. Proposed designs
 must not be described as implemented until the corresponding code exists and

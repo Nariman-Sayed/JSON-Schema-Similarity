@@ -32,6 +32,18 @@ Research will investigate suitable representations and approaches for identifyin
 - Research integration: To be determined based on the selected research implementations and integration requirements.
 - Testing: xUnit.
 
+## HTTP API
+
+A minimal ASP.NET Core API (`src/JsonSchemaSimilarity.Api`) exposes the current
+workflow over HTTP through two endpoints:
+
+- `POST /api/similarity/fingerprint` — fingerprint one schema.
+- `POST /api/similarity/compare` — compare two schemas.
+
+The endpoints delegate to the Core contracts and are currently backed by the fake
+implementations. See [docs/api.md](docs/api.md) for request/response contracts,
+error behavior, and local run instructions.
+
 ## Building and Testing
 
 Run the following from the repository root:
@@ -39,6 +51,18 @@ Run the following from the repository root:
 ```
 dotnet build JsonSchemaSimilarity.slnx
 dotnet test JsonSchemaSimilarity.slnx
+```
+
+To run the API locally:
+
+```
+dotnet run --project src/JsonSchemaSimilarity.Api
+```
+
+To run only the API integration tests:
+
+```
+dotnet test tests/JsonSchemaSimilarity.Api.Tests
 ```
 
 ## Development Principles
@@ -58,9 +82,10 @@ Completed:
 - Day 2: initial architecture, algorithm contracts, and research integration documentation.
 - Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus an xUnit test project. The solution builds with zero warnings and errors.
 - Pre-Day 4 contract realignment: `IFingerprinter` produces a `Fingerprint`, `ISimilarityComparer` compares two fingerprints and returns a provisional numeric similarity score, and the fingerprint contract exposes a stable textual representation for external consumers.
+- Day 4: `JsonSchemaSimilarity.Api`, a minimal ASP.NET Core API exposing `POST /api/similarity/fingerprint` and `POST /api/similarity/compare` backed by the fake implementations, plus the `JsonSchemaSimilarity.Api.Tests` integration test project. See [docs/api.md](docs/api.md).
 
 The contract realignment is a design decision of this project's foundation, not a finalized research result. The fingerprint algorithm, the meaning of a similarity score, and the storage model remain open questions.
 
-No API, database, or persistence layer exists yet. The next task is Day 4: a minimal API vertical slice backed by the fake implementations.
+No database or persistence layer exists yet. The schema input representation, the final API endpoints, error-to-status mappings, and candidate-generation/scalability strategies remain open decisions. Algorithm research continues independently of the API.
 
 The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified.
