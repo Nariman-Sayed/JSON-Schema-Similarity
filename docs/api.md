@@ -177,6 +177,10 @@ validation, malformed HTTP JSON, missing fields, consistent Problem Details
 responses, dependency injection, and a deterministic comparison failure produced
 by a test double.
 
+Each test class shares a single `WebApplicationFactory<Program>` host through
+`IClassFixture`; tests that replace the registered implementations build a
+dedicated host with `WithWebHostBuilder`.
+
 ## 6. Current Limitations
 
 - The registered implementations are fakes. Their output has no scientific
