@@ -10,7 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace JsonSchemaSimilarity.Api.Tests;
 
-public class SimilarityEndpointsTests
+public class SimilarityEndpointsTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private const string SchemaA = """{"type":"object"}""";
     private const string SchemaB = """{"type":"array"}""";
@@ -20,11 +20,17 @@ public class SimilarityEndpointsTests
 
     private const string ProblemJsonMediaType = "application/problem+json";
 
+    private readonly WebApplicationFactory<Program> _factory;
+
+    public SimilarityEndpointsTests(WebApplicationFactory<Program> factory)
+    {
+        _factory = factory;
+    }
+
     [Fact]
     public async Task Fingerprint_NonEmptySchema_ReturnsOkWithRepresentation()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.PostAsJsonAsync(
             FingerprintRoute,
@@ -44,8 +50,7 @@ public class SimilarityEndpointsTests
     [InlineData("\t\n")]
     public async Task Fingerprint_BlankSchema_ReturnsBadRequestProblemDetails(string schema)
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.PostAsJsonAsync(
             FingerprintRoute,
@@ -57,8 +62,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Fingerprint_MissingSchemaField_ReturnsBadRequest()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.PostAsJsonAsync(
             FingerprintRoute,
@@ -70,8 +74,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Fingerprint_MalformedRequestJson_ReturnsBadRequestProblemDetails()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         using var content = new StringContent("{ not valid json", Encoding.UTF8, "application/json");
         HttpResponseMessage response = await client.PostAsync(FingerprintRoute, content);
@@ -101,8 +104,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Compare_NonEmptySchemas_ReturnsOkWithScoreInRange()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.PostAsJsonAsync(
             CompareRoute,
@@ -122,8 +124,7 @@ public class SimilarityEndpointsTests
     [InlineData("""{"type":"object"}""", "")]
     public async Task Compare_BlankSchema_ReturnsBadRequestProblemDetails(string left, string right)
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.PostAsJsonAsync(
             CompareRoute,
@@ -135,8 +136,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Compare_MissingField_ReturnsBadRequest()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.PostAsJsonAsync(
             CompareRoute,
@@ -148,8 +148,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Compare_MalformedRequestJson_ReturnsBadRequestProblemDetails()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         using var content = new StringContent("{ not valid json", Encoding.UTF8, "application/json");
         HttpResponseMessage response = await client.PostAsync(CompareRoute, content);
@@ -219,8 +218,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task UnknownRoute_ReturnsNotFoundProblemDetails()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.GetAsync("/api/similarity/does-not-exist");
 
@@ -230,8 +228,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Fingerprint_NullRequestBody_ReturnsBadRequestProblemDetails()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         using var content = new StringContent("null", Encoding.UTF8, "application/json");
         HttpResponseMessage response = await client.PostAsync(FingerprintRoute, content);
@@ -242,8 +239,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Compare_NullRequestBody_ReturnsBadRequestProblemDetails()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         using var content = new StringContent("null", Encoding.UTF8, "application/json");
         HttpResponseMessage response = await client.PostAsync(CompareRoute, content);
@@ -254,8 +250,7 @@ public class SimilarityEndpointsTests
     [Fact]
     public async Task Fingerprint_GetOnPostOnlyRoute_ReturnsMethodNotAllowedProblemDetails()
     {
-        using WebApplicationFactory<Program> factory = new();
-        HttpClient client = factory.CreateClient();
+        HttpClient client = _factory.CreateClient();
 
         HttpResponseMessage response = await client.GetAsync(FingerprintRoute);
 
