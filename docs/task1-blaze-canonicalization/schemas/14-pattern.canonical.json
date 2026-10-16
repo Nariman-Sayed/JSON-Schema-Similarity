@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "extends": [
+    {
+      "$ref": "#/definitions/0"
+    }
+  ],
+  "definitions": {
+    "0": {
+      "type": "object",
+      "properties": {},
+      "patternProperties": {
+        "^x_": {
+          "$ref": "#/definitions/2"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "1": {},
+    "2": {
+      "type": "string",
+      "minLength": 0
+    }
+  }
+}
