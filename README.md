@@ -65,6 +65,13 @@ To run only the API integration tests:
 dotnet test tests/JsonSchemaSimilarity.Api.Tests
 ```
 
+## Continuous Integration
+
+A GitHub Actions workflow (`.github/workflows/ci.yml`) restores, builds, and tests
+the solution in Release on every push to `main` and on pull requests. Line endings
+are normalized through `.gitattributes`: Markdown, C#, project, solution, JSON, and
+YAML files are checked out with LF.
+
 ## Development Principles
 
 - Separate application logic from algorithm implementations.

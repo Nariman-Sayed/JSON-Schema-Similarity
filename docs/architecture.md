@@ -169,20 +169,23 @@ These are different responsibilities:
 
 - Empty or whitespace-only input is reported by the fingerprinting operation as
   `SchemaInputError.EmptyInput`.
-- Invalid JSON syntax is the responsibility of the input boundary. When a future
-  HTTP API accepts raw JSON text, it must reject malformed JSON before
-  constructing a `JsonSchemaDocument`. The Core operations do not parse JSON.
+- Invalid JSON syntax is the responsibility of the input boundary. The HTTP API
+  rejects malformed JSON in the request body with `400 Bad Request` and Problem
+  Details, but it treats the schema text itself as opaque input, so malformed
+  JSON inside the schema text is accepted. Whether to add JSON syntax validation
+  (for example, a new `SchemaInputError` value such as `InvalidJson`) is an open,
+  provisional decision. The Core operations do not parse JSON.
 - A syntactically valid JSON document that is not a valid JSON Schema is out of
   scope for the current operations. Successful JSON parsing must not be
   presented as JSON Schema validation.
 
-The initial API input representation has not yet been selected. Options include
-accepting a JSON value through a request DTO or accepting raw JSON text.
+The API currently carries each schema as raw JSON text in a request DTO (see
+[docs/api.md](api.md)). This is provisional.
 
 The current `JsonSchemaDocument` contract in the Core library carries raw JSON
 text without parsing or validating it. This is a provisional placeholder for the
-Core boundary; it does not decide the HTTP/API input representation, which
-remains open.
+Core boundary; the API currently uses raw text, and the final representation
+remains provisional.
 
 No canonicalization, normalization, or semantic-equivalence behavior is assumed
 at this stage.
@@ -220,7 +223,10 @@ interfaces with implementations that are independent of the fakes. The
 `WebApplicationFactory<Program>`: successful fingerprinting and comparison,
 boundary validation, malformed HTTP request JSON, missing fields, consistent
 Problem Details responses, dependency injection, and a deterministic comparison
-failure produced by a test double.
+failure produced by a test double. Each test class shares a single
+`WebApplicationFactory<Program>` host through `IClassFixture`, and tests that
+substitute the registered implementations build a dedicated host with
+`WithWebHostBuilder`.
 
 Passing tests for fake implementations demonstrate software workflow behavior,
 not the correctness or scalability of the eventual research algorithms.

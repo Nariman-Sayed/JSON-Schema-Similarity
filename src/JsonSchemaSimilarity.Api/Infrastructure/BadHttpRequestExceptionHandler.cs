@@ -26,8 +26,7 @@ internal sealed class BadHttpRequestExceptionHandler(IProblemDetailsService prob
             return false;
         }
 
-        int statusCode = badRequest.StatusCode;
-        httpContext.Response.StatusCode = statusCode;
+        httpContext.Response.StatusCode = badRequest.StatusCode;
 
         return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
@@ -35,10 +34,8 @@ internal sealed class BadHttpRequestExceptionHandler(IProblemDetailsService prob
             ProblemDetails =
             {
                 Title = "Invalid request",
-                Detail = statusCode == StatusCodes.Status413PayloadTooLarge
-                    ? "The request body exceeds the allowed size."
-                    : "The request body is missing or is not valid JSON.",
-                Status = statusCode,
+                Detail = "The request body is missing or is not valid JSON.",
+                Status = badRequest.StatusCode,
             },
         });
     }
