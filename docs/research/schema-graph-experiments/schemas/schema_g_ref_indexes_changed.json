@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "type": "object",
+  "properties": {
+    "name": {
+      "$ref": "#/definitions/2"
+    },
+    "age": {
+      "$ref": "#/definitions/1"
+    }
+  },
+  "definitions": {
+    "1": {
+      "type": "integer"
+    },
+    "2": {
+      "type": "string"
+    }
+  }
+}

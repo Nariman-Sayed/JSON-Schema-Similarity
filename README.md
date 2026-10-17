@@ -74,18 +74,12 @@ dotnet test tests/JsonSchemaSimilarity.Api.Tests
 
 ## Project Status
 
-Phase 1 (software foundation) is in progress.
+Initial exploration phase. The software foundation is in progress and is developed independently of the research algorithm.
 
-Completed:
+- Core library with provisional contracts and deterministic fake implementations (the fakes are placeholders, not real similarity).
+- Minimal HTTP API (`src/JsonSchemaSimilarity.Api`) backed by the fakes. See [docs/api.md](docs/api.md).
+- Research reports: see [docs/research](docs/research).
 
-- Repository setup and scope: repository and initial project scope.
-- Architecture and contracts: initial architecture, algorithm contracts, and research integration documentation.
-- Core library with fake implementations: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus an xUnit test project. The solution builds with zero warnings and errors.
-- Contract realignment: `IFingerprinter` produces a `Fingerprint`, `ISimilarityComparer` compares two fingerprints and returns a provisional numeric similarity score, and the fingerprint contract exposes a stable textual representation for external consumers.
-- Minimal API: `JsonSchemaSimilarity.Api`, a minimal ASP.NET Core API exposing `POST /api/similarity/fingerprint` and `POST /api/similarity/compare` backed by the fake implementations, plus the `JsonSchemaSimilarity.Api.Tests` integration test project. See [docs/api.md](docs/api.md).
-
-The contract realignment is a design decision of this project's foundation, not a finalized research result. The fingerprint algorithm, the meaning of a similarity score, and the storage model remain open questions.
-
-No database or persistence layer exists yet. The schema input representation, the final API endpoints, error-to-status mappings, and candidate-generation/scalability strategies remain open decisions. Algorithm research continues independently of the API.
+The fingerprint algorithm, the meaning of a similarity score, and the storage model remain open questions.
 
 The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified.
