@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "extends": [
+    {
+      "$ref": "#/definitions/0"
+    }
+  ],
+  "definitions": {
+    "0": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "1": {},
+    "2": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": false
+        },
+        "city": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "3": {
+      "type": "string",
+      "minLength": 0
+    }
+  }
+}
