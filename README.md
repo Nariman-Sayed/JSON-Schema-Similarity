@@ -32,6 +32,18 @@ Research will investigate suitable representations and approaches for identifyin
 - Research integration: To be determined based on the selected research implementations and integration requirements.
 - Testing: xUnit.
 
+## HTTP API
+
+A minimal ASP.NET Core API (`src/JsonSchemaSimilarity.Api`) exposes the current
+workflow over HTTP through two endpoints:
+
+- `POST /api/similarity/fingerprint` — fingerprint one schema.
+- `POST /api/similarity/compare` — compare two schemas.
+
+The endpoints delegate to the Core contracts and are currently backed by the fake
+implementations. See [docs/api.md](docs/api.md) for request/response contracts,
+error behavior, and local run instructions.
+
 ## Building and Testing
 
 Run the following from the repository root:
@@ -39,6 +51,18 @@ Run the following from the repository root:
 ```
 dotnet build JsonSchemaSimilarity.slnx
 dotnet test JsonSchemaSimilarity.slnx
+```
+
+To run the API locally:
+
+```
+dotnet run --project src/JsonSchemaSimilarity.Api
+```
+
+To run only the API integration tests:
+
+```
+dotnet test tests/JsonSchemaSimilarity.Api.Tests
 ```
 
 ## Development Principles
@@ -53,8 +77,9 @@ dotnet test JsonSchemaSimilarity.slnx
 Initial exploration phase. The software foundation is in progress and is developed independently of the research algorithm.
 
 - Core library with provisional contracts and deterministic fake implementations (the fakes are placeholders, not real similarity).
+- Minimal HTTP API (`src/JsonSchemaSimilarity.Api`) backed by the fakes. See [docs/api.md](docs/api.md).
 - Research reports: see [docs/research](docs/research).
 
 The fingerprint algorithm, the meaning of a similarity score, and the storage model remain open questions.
 
-The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified. 
+The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified.
