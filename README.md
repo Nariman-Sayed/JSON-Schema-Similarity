@@ -50,17 +50,11 @@ dotnet test JsonSchemaSimilarity.slnx
 
 ## Project Status
 
-Phase 1 (software foundation) is in progress.
+Initial exploration phase. The software foundation is in progress and is developed independently of the research algorithm.
 
-Completed:
+- Core library with provisional contracts and deterministic fake implementations (the fakes are placeholders, not real similarity).
+- Research reports: see [docs/research](docs/research).
 
-- Day 1: repository and initial project scope.
-- Day 2: initial architecture, algorithm contracts, and research integration documentation.
-- Day 3: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus an xUnit test project. The solution builds with zero warnings and errors.
-- Pre-Day 4 contract realignment: `IFingerprinter` produces a `Fingerprint`, `ISimilarityComparer` compares two fingerprints and returns a provisional numeric similarity score, and the fingerprint contract exposes a stable textual representation for external consumers.
+The fingerprint algorithm, the meaning of a similarity score, and the storage model remain open questions.
 
-The contract realignment is a design decision of this project's foundation, not a finalized research result. The fingerprint algorithm, the meaning of a similarity score, and the storage model remain open questions.
-
-No API, database, or persistence layer exists yet. The next task is Day 4: a minimal API vertical slice backed by the fake implementations.
-
-The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified.
+The repository is currently private while project organization, collaboration, and open-source publication plans are being clarified. 
