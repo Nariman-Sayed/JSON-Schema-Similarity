@@ -1,8 +1,8 @@
 # Initial Software Architecture
 
-**Status:** Draft - architecture and contracts design; implementation status updated after the Minimal API milestone
+**Status:** Draft - architecture and contracts design; implementation status updated after the Design review and test hardening milestone
 
-**Last updated:** after the Minimal API milestone
+**Last updated:** after the Design review and test hardening milestone
 
 ## 1. Purpose
 
@@ -95,11 +95,10 @@ They provide deterministic, controlled outcomes for testing application
 workflows. They must not be presented as real similarity research or as
 evidence of algorithmic correctness.
 
-A future API composition root is expected to select implementations through
-dependency injection or an equivalent mechanism. The API now has a composition
-root (`Program.cs`) that registers `FakeFingerprinter` as `IFingerprinter` and
-`FakeSimilarityComparer` as `ISimilarityComparer`, so a real implementation can
-replace the fakes without changing the endpoints.
+A composition root selects implementations through dependency injection. The API
+has a composition root (`Program.cs`) that registers `FakeFingerprinter` as
+`IFingerprinter` and `FakeSimilarityComparer` as `ISimilarityComparer`, so a real
+implementation can replace the fakes without changing the endpoints.
 
 The final location and packaging of real research implementations remain open.
 
@@ -251,7 +250,7 @@ or reviewer feedback provide sufficient evidence.
 
 ## 10. Implementation Status
 
-At the time of writing (after the Minimal API milestone):
+At the time of writing (after the Design review and test hardening milestone):
 
 Implemented:
 
