@@ -16,9 +16,11 @@ The software foundation will be developed independently of the fingerprinting an
 
 ## 3. Phase 1 — Software Foundation
 
-**Status:** In progress. The solution, contracts, fake implementations,
-automated tests, and a first minimal API vertical slice exist; the application
-workflow layer and real research algorithms have not been built.
+**Status:** In progress. The solution, provisional contracts, fake
+implementations, automated tests (Core unit tests and API integration tests), a
+minimal API vertical slice, and a continuous-integration workflow exist; the
+application workflow layer, real research algorithms, and storage or persistence
+have not been built.
 
 **Goal:** Establish a working application before the research algorithms are finalized.
 
@@ -29,6 +31,7 @@ Work:
 - Implement fake fingerprinting and similarity components. (Done in the Core library with fake implementations milestone; updated in the Contract realignment to match the realigned contracts.)
 - Expose the initial functionality through an API. (Done in the Minimal API milestone: `POST /api/similarity/fingerprint` and `POST /api/similarity/compare`.)
 - Add automated tests for application workflows. (Done in the Core library with fake implementations milestone and the Contract realignment for contract boundaries, and in the Minimal API milestone for the API endpoints end-to-end.)
+- Add continuous integration. (Done in the Design review and test hardening milestone: `.github/workflows/ci.yml` restores, builds, and tests the solution in Release on push to `main` and on pull requests.)
 - Document assumptions and integration points. (Ongoing.)
 
 **Expected outcome:** A working, testable application whose algorithm implementations can be replaced without redesigning the entire system.
@@ -46,6 +49,11 @@ Planned work:
 - Validate behavior using representative JSON Schema pairs and collections.
 
 The final algorithms and their integration mechanisms remain open decisions until research provides sufficient evidence.
+
+Exploration reports now exist under [docs/research](docs/research) (Blaze
+canonicalization, fingerprint candidates, schema graph experiments, and
+similarity investigation). They are exploration notes, not selected
+implementations, and no conclusions are drawn from them here.
 
 ## 5. Phase 3 — Evaluation and Optimization
 
@@ -72,6 +80,10 @@ The following decisions remain unresolved:
 - Integration mechanism for research implementations.
 - Performance targets and evaluation criteria.
 - Open-source publication and licensing arrangements.
+- The shape of `Fingerprint.Representation` versus a structured fingerprint payload.
+- JSON syntax validation of schema text and a possible `SchemaInputError.InvalidJson` value.
+- C++ versus C# for research implementations and the integration mechanism (for example a CLI), pending research.
+- Storage and caching strategy, pending measurements.
 
 These decisions will be revisited as research findings, project requirements, and mentor feedback become available.
 
@@ -86,12 +98,13 @@ Completed:
 - Core library with fake implementations: `JsonSchemaSimilarity.Core` with provisional contracts and deterministic fake fingerprinting and similarity implementations, plus the `JsonSchemaSimilarity.Core.Tests` test project. The solution builds with zero warnings and errors.
 - Contract realignment: aligned the contracts with the project direction. `IFingerprinter.Fingerprint` produces a `Fingerprint`; `ISimilarityComparer.Compare` accepts two `Fingerprint`s and returns a `SimilarityResult` carrying a provisional percentage score in the range 0-100. The `Fingerprint` contract exposes a stable textual representation, and the error model was split into `SchemaInputError` (fingerprinting input) and `SimilarityError` (incompatible fingerprints).
 - Minimal API: `JsonSchemaSimilarity.Api`, a minimal ASP.NET Core API with `POST /api/similarity/fingerprint` and `POST /api/similarity/compare`, backed by the fake implementations through dependency injection, plus the `JsonSchemaSimilarity.Api.Tests` integration test project. See `docs/api.md`.
+- Design review and test hardening: removed a dead `413` branch from the API exception handler, shared one `WebApplicationFactory<Program>` host per API test class through `IClassFixture`, added a root `.gitattributes` for line-ending normalization, and added a GitHub Actions workflow (`.github/workflows/ci.yml`) that builds and tests the solution in Release.
 
 The application workflow layer, persistence, and real research algorithms do not exist yet.
 
 Next task:
 
-- Design review and test hardening (to be defined).
+- Phase 2 research integration (to be defined as research findings become available).
 
 ### Minimal API Outcome
 
@@ -109,3 +122,13 @@ Still unresolved (unchanged by the Minimal API milestone):
 - Whether an application workflow layer is introduced in the Core library.
 - How the opaque fingerprint is represented in a response beyond its provisional text.
 - Candidate generation, indexing, or any comparison-reduction strategy.
+
+## 8. Proposed Additions (Not Started; Pending Team Agreement and Mentor Review)
+
+These are proposals only. They are not started, not agreed, and not approved. They are recorded here so they can be discussed and, if agreed, scheduled.
+
+- A clearly labelled baseline implementation, distinct from the selected research algorithm. It would provide an end-to-end path through the real contracts without claiming to be the final fingerprint or similarity method.
+- A benchmark harness over public schemas with a download script. SchemaStore is a temporary candidate source until the mentor's dataset is provided; licenses must be checked before any data is committed.
+- Batch processing and candidate generation to reduce the number of pairwise comparisons.
+- Architecture decision records (ADRs) for the provisional and deferred decisions.
+- A `Dockerfile`, structured logging, and a health endpoint.

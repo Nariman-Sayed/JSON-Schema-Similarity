@@ -26,6 +26,17 @@ The fingerprinting and similarity algorithms have not yet been finalized.
 
 Research will investigate suitable representations and approaches for identifying structural similarity between JSON Schemas. The software architecture will evolve as research findings and integration requirements become clearer.
 
+## Research
+
+Exploration reports are collected under [docs/research](docs/research):
+
+- [blaze-canonicalization](docs/research/blaze-canonicalization)
+- [fingerprint-candidates](docs/research/fingerprint-candidates)
+- [schema-graph-experiments](docs/research/schema-graph-experiments)
+- [similarity-investigation](docs/research/similarity-investigation)
+
+The software foundation summary is in [docs/swe-foundation-summary.md](docs/swe-foundation-summary.md); the HTTP API is documented in [docs/api.md](docs/api.md).
+
 ## Technology
 
 - Backend: C# and ASP.NET Core (provisional).
