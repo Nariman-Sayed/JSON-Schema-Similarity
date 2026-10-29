@@ -39,6 +39,9 @@ Request body:
 ```
 
 - `schema` (string, required): the schema as raw text. It must be non-empty.
+- `algorithm` (string, optional): name of the algorithm to use. Defaults to
+  `"fake"` when omitted (or null/empty/whitespace). Matching is
+  case-insensitive.
 
 Success response `200 OK` (for the request above):
 
@@ -69,6 +72,9 @@ Request body:
 
 - `leftSchema` (string, required): the first schema as raw text; non-empty.
 - `rightSchema` (string, required): the second schema as raw text; non-empty.
+- `algorithm` (string, optional): name of the algorithm to use. Defaults to
+  `"fake"` when omitted (or null/empty/whitespace). Matching is
+  case-insensitive. The same algorithm is used for both schemas.
 
 The API fingerprints each schema with `IFingerprinter`, compares the resulting
 fingerprints with `ISimilarityComparer`, and returns the similarity result.
@@ -100,6 +106,7 @@ Stack traces, secrets, and internal exception details are never returned.
 | Malformed JSON in the HTTP request body | `400 Bad Request` | Rejected by the framework before binding; mapped to Problem Details. |
 | Request body is the literal JSON `null` | `400 Bad Request` | The body is required and must deserialize to the request object; rejected before the endpoint runs. |
 | Schema input failure from Core (`SchemaInputError`, currently `EmptyInput`) | `400 Bad Request` | Mapped from the Core result. |
+| Unknown `algorithm` name | `400 Bad Request` | Problem Details with title "Unknown algorithm"; detail lists the available names. |
 | Comparison failure from Core (`SimilarityError.IncompatibleFingerprints`) | `422 Unprocessable Entity` | The fingerprints cannot be compared by the configured comparer. |
 | Unknown route | `404 Not Found` | Problem Details via status code pages. |
 | `GET` on a `POST`-only route | `405 Method Not Allowed` | Framework default Problem Details; the response advertises the allowed method in the `Allow` header (for example `Allow: POST`). |

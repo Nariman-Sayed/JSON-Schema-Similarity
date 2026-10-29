@@ -11,4 +11,8 @@ namespace JsonSchemaSimilarity.Api.Contracts;
 /// body</em> is a different concern and is rejected before this type is bound.
 /// </remarks>
 /// <param name="Schema">The schema as raw text; required and non-empty.</param>
-public sealed record FingerprintSchemaRequest(string? Schema);
+/// <param name="Algorithm">
+/// Optional name of the algorithm to use. When omitted (or null/empty/whitespace),
+/// the default algorithm ("fake") is used. Matching is case-insensitive.
+/// </param>
+public sealed record FingerprintSchemaRequest(string? Schema, string? Algorithm = null);

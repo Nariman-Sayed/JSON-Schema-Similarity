@@ -12,4 +12,8 @@ namespace JsonSchemaSimilarity.Api.Contracts;
 /// </remarks>
 /// <param name="LeftSchema">The first schema as raw text; required and non-empty.</param>
 /// <param name="RightSchema">The second schema as raw text; required and non-empty.</param>
-public sealed record CompareSchemasRequest(string? LeftSchema, string? RightSchema);
+/// <param name="Algorithm">
+/// Optional name of the algorithm to use. When omitted (or null/empty/whitespace),
+/// the default algorithm ("fake") is used. Matching is case-insensitive.
+/// </param>
+public sealed record CompareSchemasRequest(string? LeftSchema, string? RightSchema, string? Algorithm = null);

@@ -30,6 +30,14 @@ builder.Services.AddExceptionHandler<BadHttpRequestExceptionHandler>();
 builder.Services.AddSingleton<IFingerprinter, FakeFingerprinter>();
 builder.Services.AddSingleton<ISimilarityComparer, FakeSimilarityComparer>();
 
+// Algorithm selection: the registry's default algorithm is backed by the
+// IFingerprinter and ISimilarityComparer resolved from DI, so test overrides
+// of those contracts still flow into the default algorithm.
+builder.Services.AddSingleton<AlgorithmRegistry>(sp =>
+    new AlgorithmRegistry(
+        sp.GetRequiredService<IFingerprinter>(),
+        sp.GetRequiredService<ISimilarityComparer>()));
+
 var app = builder.Build();
 
 app.UseExceptionHandler();

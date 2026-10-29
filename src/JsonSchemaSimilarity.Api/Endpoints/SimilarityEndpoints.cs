@@ -1,4 +1,5 @@
 using JsonSchemaSimilarity.Api.Contracts;
+using JsonSchemaSimilarity.Api.Infrastructure;
 using JsonSchemaSimilarity.Core.Contracts;
 
 namespace JsonSchemaSimilarity.Api.Endpoints;
@@ -19,13 +20,18 @@ internal static class SimilarityEndpoints
         return endpoints;
     }
 
-    private static IResult Fingerprint(FingerprintSchemaRequest request, IFingerprinter fingerprinter)
+    private static IResult Fingerprint(FingerprintSchemaRequest request, AlgorithmRegistry registry)
     {
         if (string.IsNullOrWhiteSpace(request.Schema))
         {
             return InvalidRequest(
                 "Missing schema",
                 "A non-empty 'schema' field is required.");
+        }
+
+        if (!registry.TryResolve(request.Algorithm, out IFingerprinter fingerprinter, out _))
+        {
+            return UnknownAlgorithm(request.Algorithm, registry.Names);
         }
 
         FingerprintResult result = fingerprinter.Fingerprint(new JsonSchemaDocument(request.Schema));
@@ -40,14 +46,18 @@ internal static class SimilarityEndpoints
 
     private static IResult Compare(
         CompareSchemasRequest request,
-        IFingerprinter fingerprinter,
-        ISimilarityComparer comparer)
+        AlgorithmRegistry registry)
     {
         if (string.IsNullOrWhiteSpace(request.LeftSchema) || string.IsNullOrWhiteSpace(request.RightSchema))
         {
             return InvalidRequest(
                 "Missing schema",
                 "Both 'leftSchema' and 'rightSchema' are required and must be non-empty.");
+        }
+
+        if (!registry.TryResolve(request.Algorithm, out IFingerprinter fingerprinter, out ISimilarityComparer comparer))
+        {
+            return UnknownAlgorithm(request.Algorithm, registry.Names);
         }
 
         FingerprintResult left = fingerprinter.Fingerprint(new JsonSchemaDocument(request.LeftSchema));
@@ -70,6 +80,12 @@ internal static class SimilarityEndpoints
 
         return Results.Ok(new CompareSchemasResponse(result.Score!.Value));
     }
+
+    private static IResult UnknownAlgorithm(string? name, IReadOnlyCollection<string> names) =>
+        Results.Problem(
+            title: "Unknown algorithm",
+            detail: $"Unknown algorithm '{name}'. Available algorithms: {string.Join(", ", names)}.",
+            statusCode: StatusCodes.Status400BadRequest);
 
     private static IResult InvalidRequest(string title, string detail) =>
         Results.Problem(title: title, detail: detail, statusCode: StatusCodes.Status400BadRequest);
