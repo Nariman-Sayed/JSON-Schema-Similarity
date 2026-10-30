@@ -23,7 +23,7 @@ The tool takes one schema file, runs `sourcemeta::blaze::canonicalize(...)`, for
 
 Setup (WSL Ubuntu 22.04):
 
-- Blaze commit used: `<fill in: output of git -C ~/blaze rev-parse HEAD>`.
+- Blaze commit used: `a5a019aa49139e7cd21accd52ad2c65f66afff16`.
 
 - Cloned with `git clone --depth 1 --recursive --shallow-submodules` (full-history clone failed on a slow connection).
 - Blaze requires CMake >= 3.24 (Ubuntu ships 3.22), so CMake was installed via `pip`.
