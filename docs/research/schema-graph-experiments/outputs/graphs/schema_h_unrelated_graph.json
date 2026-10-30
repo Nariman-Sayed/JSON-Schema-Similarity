@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "array",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minItems": 3,
+        "uniqueItems": false,
+        "items": {
+          "$ref": "#/definitions/1"
+        }
+      }
+    },
+    {
+      "id": "1",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "enum": [
+          false,
+          true
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "1",
+      "path": "definitions/0/items"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}

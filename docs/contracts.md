@@ -1,6 +1,6 @@
 # Initial Algorithm Contracts
 
-**Status:** Draft — Day 2 design; provisional contracts implemented in Day 3; realigned before Day 4
+**Status:** Draft — architecture and contracts design; provisional contracts implemented in the Core library with fake implementations milestone; realigned in the contract realignment
 **Purpose:** Define provisional software boundaries for fingerprinting and similarity research.
 
 ## 1. Context
@@ -65,7 +65,10 @@ is expressed as `similarity(Fingerprint, Fingerprint) -> Percentage`.
 - The operation compares two fingerprints, not two original schemas. The
   project direction splits the work so that fingerprinting is done once per
   schema and each similarity comparison is cheap and independent of the size of
-  the original schemas.
+  the original schemas. This lowers the per-comparison cost but does not reduce
+  the number of comparisons; reducing the number of pairwise comparisons is a
+  separate concern (candidate generation or indexing) that no contract addresses
+  yet.
 - `SimilarityResult` is either a success carrying a numeric score or a failure
   carrying a `SimilarityError`.
 - The score is a percentage in the range `0` through `100` inclusive, enforced
@@ -107,7 +110,7 @@ Tests using fake implementations validate software behavior and integration
 boundaries, not the scientific correctness or performance of the final
 algorithms.
 
-### Current Fake Behaviour (implemented in Day 3, realigned before Day 4)
+### Current Fake Behaviour (implemented in the Core library with fake implementations milestone, realigned in the contract realignment)
 
 The fakes live in the `JsonSchemaSimilarity.Core` library, kept close to the
 contracts they implement. A separate fakes or test-support project does not
@@ -146,6 +149,14 @@ request, should validate JSON syntax before constructing a
 `JsonSchemaDocument`. Successful JSON parsing must not be described as JSON
 Schema validation.
 
+The `JsonSchemaSimilarity.Api` project now implements this boundary for two
+endpoints. It resolves `IFingerprinter` and `ISimilarityComparer` through
+dependency injection, constructs `JsonSchemaDocument` values from the raw schema
+text, and maps Core results to Problem Details responses. It rejects malformed
+JSON in the HTTP request body (a transport concern) but treats the schema text
+itself as opaque, consistent with the Core boundary. Error mappings are
+provisional and documented in [docs/api.md](api.md).
+
 The initial project structure and the location of the contracts and fake
 implementations remain subject to review during implementation.
 
@@ -169,7 +180,7 @@ The result carries a numeric score in a documented range (`0` through `100` incl
 
 The software foundation must distinguish unsuccessful operations from successful results so that application workflows and API responses can handle failures predictably.
 
-`SchemaInputError` describes fingerprinting input problems (currently only empty or whitespace-only input). `SimilarityError` describes similarity failures (currently only incompatible fingerprints). The exact mapping to HTTP status codes will be defined when the API is built. Research-specific failure cases must be revisited when the algorithm contracts become clearer.
+`SchemaInputError` describes fingerprinting input problems (currently only empty or whitespace-only input). `SimilarityError` describes similarity failures (currently only incompatible fingerprints). The provisional HTTP mapping is: boundary validation and `SchemaInputError.EmptyInput` to `400 Bad Request`, and `SimilarityError.IncompatibleFingerprints` to `422 Unprocessable Entity` (see [docs/api.md](api.md)). Research-specific failure cases must be revisited when the algorithm contracts become clearer.
 
 ### Fake Implementations
 
@@ -221,5 +232,19 @@ The provisional contracts and fakes are implemented in the Core library:
   vectors, score boundaries, null and undefined-value guards, the JSON-syntax
   boundary, similarity failure behavior, and implementation replaceability.
 
-No API, application workflow layer, composition root, persistence, or real
-research algorithm exists yet. The open questions in section 7 remain open.
+The API boundary is implemented for two endpoints:
+
+- `src/JsonSchemaSimilarity.Api/` defines `POST /api/similarity/fingerprint` and
+  `POST /api/similarity/compare`, request and response DTOs under `Contracts/`,
+  and a dependency-injection composition root that registers
+  `FakeFingerprinter` as `IFingerprinter` and `FakeSimilarityComparer` as
+  `ISimilarityComparer`. See [docs/api.md](api.md).
+- Successful operations return HTTP 200 with the fingerprint representation or
+  the similarity score. Boundary validation and `SchemaInputError.EmptyInput`
+  return HTTP 400, and `SimilarityError.IncompatibleFingerprints` returns HTTP
+  422, as Problem Details.
+- `tests/JsonSchemaSimilarity.Api.Tests/` covers both endpoints end-to-end.
+
+No application workflow layer, persistence, or real research algorithm exists
+yet. The open questions in section 7 remain open, and the schema input
+representation and error-to-status mapping are provisional.
