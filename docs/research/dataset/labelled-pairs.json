@@ -1,0 +1,84 @@
+
+{
+  "dataset_name": "JSON Schema Similarity - Evaluation",
+  "schema_draft": "2020-12",
+  "pairs": [
+    {
+      "id": "CASE-01",
+      "schema_a": "person-a.json",
+      "schema_b": "person-identical-copy.json",
+      "expected_relationship": "identical",
+      "hypothesis": "Both schemas are exactly the same."
+    },
+    {
+      "id": "CASE-02",
+      "schema_a": "person-a.json",
+      "schema_b": "person-property-order.json",
+      "expected_relationship": "equivalent",
+      "hypothesis": "Only property ordering differs."
+    },
+    {
+      "id": "CASE-03",
+      "schema_a": "address-inline.json",
+      "schema_b": "address-ref.json",
+      "expected_relationship": "equivalent",
+      "hypothesis": "Both describe the same address structure, but one uses a local reference."
+    },
+    {
+      "id": "CASE-04",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-minimum-18.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "The age property gains a minimum constraint of 18."
+    },
+    {
+      "id": "CASE-05",
+      "schema_a": "person-a.json",
+      "schema_b": "person-email-added.json",
+      "expected_relationship": "similar",
+      "hypothesis": "An optional email property is added."
+    },
+    {
+      "id": "CASE-06",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-removed.json",
+      "expected_relationship": "similar",
+      "hypothesis": "The age property is removed."
+    },
+    {
+      "id": "CASE-07",
+      "schema_a": "person-a.json",
+      "schema_b": "person-fullname-renamed.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "The name property is renamed to fullName, very similar or equivalent?"
+    },
+    {
+      "id": "CASE-08",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-number.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "The age property changes from integer to number."
+    },
+    {
+      "id": "CASE-09",
+      "schema_a": "person-a.json",
+      "schema_b": "product.json",
+      "expected_relationship": "unrelated",
+      "hypothesis": "The schemas describe different concepts and structures."
+    },
+    {
+      "id": "CASE-10",
+      "schema_a": "nested-profile-a.json",
+      "schema_b": "nested-profile-b.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "A required constraint is added to a nested contact object."
+    },
+    {
+      "id": "CASE-11",
+      "schema_a": "product.json",
+      "schema_b": "event.json",
+      "expected_relationship": "unrelated",
+      "hypothesis": "The schemas describe completely different structures."
+    }
+  ]
+}
