@@ -10,7 +10,9 @@ Status: **preliminary**. Everything marked *observed* comes from running the too
 | Tool used | `contrib/canonicalize` (built binary: `build/contrib/sourcemeta_blaze_contrib_canonicalize`) |
 | Build | WSL Ubuntu 22.04, gcc-13 (gcc 11 and clang-18 + libc++ failed to build, see the earlier exploration notes) |
 
-**Which command is the "automata transformation"?** Not confirmed. A search for `automaton` / `automata` in `src/` and `contrib/` at this commit found no matches. Juan described the transformation as "a denormalised set of nodes (schemas) + edges (references)", which matches what `canonicalize` produces for Draft 3, so it is the working assumption. Question sent to Juan (see section 6).
+**Which command is the "automata transformation"?** Confirmed by Juan (Slack): it is the `canonicalize` output with `definitions` and integer-named members, i.e. the nodes + edges form described in section 2. A search for `automaton` / `automata` in `src/` and `contrib/` at this commit found no matches, so the name is not used in the code. According to Juan, this approach is done on Blaze `main` for **Draft 3 and Draft 4**, Draft 6 is in a PR, and the other drafts will follow incrementally while the old canonicaliser is replaced. The team should stick to Draft 3 and Draft 4 for now and pull `main` occasionally.
+
+Note: all results below were produced at commit `a5a019a`. Re-running on current `main` (including Draft 4) is the next step; outputs for Draft 3 may change as the old canonicaliser is replaced.
 
 ## 2. What `canonicalize` does to a Draft 3 schema (observed)
 
@@ -37,7 +39,9 @@ Experiments 01-16 are described in the earlier exploration notes. Experiments 17
 
 Consequences (*observed*): node numbers are not stable identities, so they must not be part of a fingerprint. Property names live on edges. A small semantic change touches only one node or one edge.
 
-## 4. Other drafts (observed)
+## 4. Other drafts (observed at commit `a5a019a`)
+
+> Juan says Draft 4 is done on `main` (Draft 6 in a PR). The Draft 4 and later results below come from an older commit, so they are expected to change for Draft 4 once the checkout is updated. They are kept as a record of what that commit did.
 
 Schemas 21-25 are the same small schema (`name`, `age`, `required: ["name"]`) written for Draft 4, 6, 7, 2019-09 and 2020-12. Schemas 26 and 27 have two properties that share one `$ref` (2020-12 with `$defs`, Draft 4 with `definitions`).
 
@@ -53,16 +57,16 @@ Not yet tested for Drafts 4+: `$ref` versus the same schema written inline (the 
 ## 5. Preliminary view on suitability for fingerprinting
 
 - **Draft 3:** the output can be treated as a graph. Changing property order does not change the graph; `$ref` and inline versions of the same structure give the same graph; small changes touch few nodes. A fingerprint should use node content and **labelled edges** (property name, `required`), not node numbers.
-- **Draft 4 and later:** at this commit the tool does not produce the nodes + edges form for the cases tried. A node-level fingerprint for these drafts would need either a different Blaze command (open question for Juan) or our own flattening step.
+- **Draft 4 and later:** at commit `a5a019a` the tool does not produce the nodes + edges form for the cases tried. Juan says it is available on `main` for Draft 4 and coming for the others, so the plan is to stay on Draft 3 and Draft 4 and re-test Draft 4 after updating Blaze. No flattening step of our own is needed for now.
 - Whole-schema fingerprinting (Juan's suggested starting point) is possible for all drafts from the canonical text, but the text order of properties inside a node may follow the input order (to verify: `diff` the canonical outputs of 01 and 02). If so, tokens should be built from the graph, not from the raw text.
 
 ## 6. Open questions
 
-1. Juan: is the nodes + edges form Draft 3 specific (or tied to certain schema shapes), is `canonicalize` the transformation meant by "automata", and is there a command that gives the graph for newer drafts? *(waiting for the answer)*
+1. ~~Juan: is the nodes + edges form Draft 3 specific, is `canonicalize` the transformation meant by "automata"?~~ Answered: yes, it is `canonicalize`; done on `main` for Draft 3 and Draft 4, Draft 6 in a PR, others incrementally. Still to do on our side: update the Blaze checkout to current `main`, rebuild, re-run `run_all.sh` (Draft 3 outputs may change) and the Draft 4 experiments, then record the new commit.
 2. Does the traversal sort keys at every level, or only some? (from the exploration notes)
 3. Experiment 12 (`type: string` with a mixed `enum`) is handled differently from 08 and the cause is not understood.
 4. Should property names be part of the similarity (they are on edges)? Needs a team decision.
-5. Node serialization for Eyad (Day 3 handoff): first version done for Draft 3 (`serialize_nodes.py`, see section 8). The output format (JSON with `root` and `nodes`) has not been agreed with Eyad yet. Drafts 4 and later have no node graph in the tests so far, so they are not covered.
+5. Node serialization for Eyad (Day 3 handoff): first version done for Draft 3 (`serialize_nodes.py`, see section 8). The output format (JSON with `root` and `nodes`) has not been agreed with Eyad yet. Draft 4 is not covered yet: it will be added after the Blaze checkout is updated to `main`, and the Draft 3 specific normalisation (`required=false` on bare `$ref` properties) will be limited to Draft 3 if the Draft 4 output uses a different `required` form.
 
 ## 7. How to reproduce
 
