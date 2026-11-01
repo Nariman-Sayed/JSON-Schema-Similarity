@@ -7,13 +7,13 @@ import time
 from typing import Dict, List, Set, Tuple
 
 # ---------------------------------------------------------------------------
-# 1. Feature Extractors / Tokenizers (Raw Text & Syntactic JSON Tokens)
+# 1. Feature Extractors / Tokenizers (Syntactic & Graph-Based)
 # ---------------------------------------------------------------------------
 
 def tokenize_schema_syntactic(schema: dict) -> Set[str]:
     """
-    Extracts high-level syntactic and structural tokens from a JSON schema object:
-    - Types, property names, constraint presence, and $ref edges.
+    Extracts high-level syntactic and structural tokens from a raw JSON schema object:
+    - Types, property tokens, constraint presence, and $ref edges.
     """
     tokens = set()
 
@@ -31,7 +31,6 @@ def tokenize_schema_syntactic(schema: dict) -> Set[str]:
 
         if "properties" in node and isinstance(node["properties"], dict):
             for prop_name, prop_val in node["properties"].items():
-                # Extract normalized tokens (splitting snake_case and camelCase)
                 words = re.sub(r"([A-Z])", r" \1", prop_name).replace("_", " ").split()
                 for w in words:
                     tokens.add(f"prop_token:{w.lower()}")
@@ -57,8 +56,61 @@ def tokenize_schema_syntactic(schema: dict) -> Set[str]:
     return tokens if tokens else {"empty_schema"}
 
 
+def tokenize_mohamed_graph(graph_json_path: str) -> Set[str]:
+    """
+    Extracts structural feature tokens from Mohamed's extracted graph JSON files:
+    docs/research/schema-graph-experiments/outputs/graphs/*.json
+    """
+    with open(graph_json_path, "r", encoding="utf-8") as f:
+        graph = json.load(f)
+
+    tokens = set()
+    # 1. Node-level structural tokens
+    for node in graph.get("nodes", []):
+        node_type = node.get("type", "unknown")
+        tokens.add(f"node_type:{node_type}")
+        
+        props = node.get("properties", [])
+        if isinstance(props, list):
+            for p in props:
+                tokens.add(f"graph_prop:{p}")
+                
+        constraints = node.get("constraints", {})
+        if isinstance(constraints, dict):
+            for c_key in constraints.keys():
+                tokens.add(f"graph_constraint:{c_key}")
+
+    # 2. Edge-level topological tokens
+    for edge in graph.get("edges", []):
+        rel = edge.get("relationship", "edge")
+        tokens.add(f"edge_rel:{rel}")
+
+    return tokens if tokens else {"empty_graph"}
+
+
+def extract_node_level_tokens(schema: dict) -> Dict[str, Set[str]]:
+    """
+    Extracts individual token sets per subschema/definition node (Node-Level Fingerprinting).
+    Enables partial matching and localized sub-tree diffing.
+    """
+    node_tokens = {}
+    
+    # Root node tokens (excluding definitions)
+    root_shallow = {k: v for k, v in schema.items() if k not in ["$defs", "definitions"]}
+    node_tokens["# (root)"] = tokenize_schema_syntactic(root_shallow)
+    
+    # Defs / subschema nodes
+    defs = schema.get("$defs") or schema.get("definitions") or {}
+    if isinstance(defs, dict):
+        for def_name, def_body in defs.items():
+            if isinstance(def_body, dict):
+                node_tokens[f"#/$defs/{def_name}"] = tokenize_schema_syntactic(def_body)
+                
+    return node_tokens
+
+
 # ---------------------------------------------------------------------------
-# 2. Algorithm 1: Exact Baseline (SHA-256)
+# 2. Fingerprinting Algorithms (SHA-256, MinHash, SimHash)
 # ---------------------------------------------------------------------------
 
 class Sha256Fingerprinter:
@@ -75,19 +127,14 @@ class Sha256Fingerprinter:
 
     @staticmethod
     def size_in_bytes(fp: str) -> int:
-        return len(fp.encode("utf-8"))  # 64 hex characters = 64 bytes (or 32 bytes raw)
+        return len(fp.encode("utf-8"))
 
-
-# ---------------------------------------------------------------------------
-# 3. Algorithm 2: MinHash (Jaccard Estimation)
-# ---------------------------------------------------------------------------
 
 class MinHashFingerprinter:
     def __init__(self, num_perm: int = 128):
         self.num_perm = num_perm
         self.name = f"MinHash (K={num_perm})"
         self.prime = 2147483647  # 2^31 - 1
-        # Deterministic linear permutation parameters: h_i(x) = (a_i * x + b_i) % prime
         self.a = [(i * 10007 + 3) % self.prime for i in range(1, num_perm + 1)]
         self.b = [(i * 20011 + 7) % self.prime for i in range(1, num_perm + 1)]
 
@@ -107,12 +154,8 @@ class MinHashFingerprinter:
         return matches / float(self.num_perm)
 
     def size_in_bytes(self, fp: List[int]) -> int:
-        return len(fp) * 4  # 4 bytes per 32-bit integer
+        return len(fp) * 4
 
-
-# ---------------------------------------------------------------------------
-# 4. Algorithm 3: SimHash (Cosine / Hamming Estimation)
-# ---------------------------------------------------------------------------
 
 class SimHashFingerprinter:
     def __init__(self, bit_length: int = 64):
@@ -149,16 +192,11 @@ class SimHashFingerprinter:
 
 
 # ---------------------------------------------------------------------------
-# 5. Candidate Grouping: MinHash LSH Banding
+# 3. Candidate Grouping via MinHash LSH Banding
 # ---------------------------------------------------------------------------
 
 class MinHashLSH:
     def __init__(self, b: int = 16, r: int = 8):
-        """
-        b: Number of bands (e.g., 16)
-        r: Number of rows per band (e.g., 8)
-        Total permutations K = b * r = 128
-        """
         self.b = b
         self.r = r
         self.num_perm = b * r
@@ -188,34 +226,24 @@ class MinHashLSH:
 
 
 # ---------------------------------------------------------------------------
-# 6. Main Execution & Empirical Benchmarking
+# 4. Main Execution & Benchmarking
 # ---------------------------------------------------------------------------
 
 def run_benchmarks():
-    dataset_dir = "docs/research/dataset/schemas"
-    labelled_pairs_path = "docs/research/dataset/labelled-pairs.json"
-
-    # Fallback paths if script is run directly from repo root
-    if not os.path.exists(labelled_pairs_path):
-        labelled_pairs_path = os.path.join("JSON-Schema-Similarity", labelled_pairs_path)
-        dataset_dir = os.path.join("JSON-Schema-Similarity", dataset_dir)
+    base_dir = os.getcwd()
+    dataset_dir = os.path.join(base_dir, "docs/research/dataset/schemas")
+    labelled_pairs_path = os.path.join(base_dir, "docs/research/dataset/labelled-pairs.json")
+    mohamed_graphs_dir = os.path.join(base_dir, "docs/research/schema-graph-experiments/outputs/graphs")
 
     if not os.path.exists(labelled_pairs_path):
-        print(f"Error: Could not locate {labelled_pairs_path}. Please run from repo root.")
-        return
+        dataset_dir = os.path.join(base_dir, "JSON-Schema-Similarity/docs/research/dataset/schemas")
+        labelled_pairs_path = os.path.join(base_dir, "JSON-Schema-Similarity/docs/research/dataset/labelled-pairs.json")
+        mohamed_graphs_dir = os.path.join(base_dir, "JSON-Schema-Similarity/docs/research/schema-graph-experiments/outputs/graphs")
 
     with open(labelled_pairs_path, "r", encoding="utf-8") as f:
         raw_data = json.load(f)
 
-    # Handle dictionary wrapper vs direct list
-    if isinstance(raw_data, dict):
-        pairs = raw_data.get("pairs") or raw_data.get("test_cases") or list(raw_data.values())[0]
-    else:
-        pairs = raw_data
-
-    if not isinstance(pairs, list):
-        print(f"Error: Expected a list of pairs in {labelled_pairs_path}, got {type(pairs)}")
-        return
+    pairs = raw_data.get("pairs") if isinstance(raw_data, dict) else raw_data
 
     algorithms = [
         Sha256Fingerprinter(),
@@ -226,22 +254,14 @@ def run_benchmarks():
     ]
 
     print("\n" + "=" * 95)
-    print("PHASE 2 EMPIRICAL BENCHMARKS: FINGERPRINT SIZE & EXECUTION LATENCY")
+    print("PHASE 2 EMPIRICAL BENCHMARKS: FINGERPRINT SIZE & LATENCY")
     print("=" * 95)
 
     sample_file = os.path.join(dataset_dir, "person-a.json")
-    if not os.path.exists(sample_file):
-        available_files = [f for f in os.listdir(dataset_dir) if f.endswith(".json")]
-        if not available_files:
-            print(f"Error: No schema files found in {dataset_dir}")
-            return
-        sample_file = os.path.join(dataset_dir, available_files[0])
-
     with open(sample_file, "r", encoding="utf-8") as f:
-        sample_schema = json.load(f)
-    tokens = tokenize_schema_syntactic(sample_schema)
+        sample_tokens = tokenize_schema_syntactic(json.load(f))
 
-    print(f"Sample Schema: {os.path.basename(sample_file)} ({len(tokens)} extracted features)")
+    print(f"Sample Schema: person-a.json ({len(sample_tokens)} features)")
     print("-" * 95)
     print(f"{'Algorithm':<28} | {'FP Size (Bytes)':<18} | {'Gen Time (avg us)':<20} | {'Pair Comp Time (ns)':<20}")
     print("-" * 95)
@@ -250,23 +270,24 @@ def run_benchmarks():
         runs = 1000
         start = time.perf_counter()
         for _ in range(runs):
-            fp = algo.generate(tokens)
+            fp = algo.generate(sample_tokens)
         gen_time_us = ((time.perf_counter() - start) / runs) * 1_000_000
 
         comp_runs = 10000
-        fp2 = algo.generate(tokens)
+        fp2 = algo.generate(sample_tokens)
         start = time.perf_counter()
         for _ in range(comp_runs):
             _ = algo.compare(fp, fp2)
         comp_time_ns = ((time.perf_counter() - start) / comp_runs) * 1_000_000_000
 
-        size_b = algo.size_in_bytes(fp)
-        print(f"{algo.name:<28} | {size_b:<18} | {gen_time_us:>14.2f} us   | {comp_time_ns:>14.2f} ns")
+        print(f"{algo.name:<28} | {algo.size_in_bytes(fp):<18} | {gen_time_us:>14.2f} us   | {comp_time_ns:>14.2f} ns")
 
+    # -----------------------------------------------------------------------
+    # Labelled Pairs Evaluation
+    # -----------------------------------------------------------------------
     print("\n" + "=" * 95)
     print("EVALUATION ON LABELLED DATASET PAIRS (SIMILARITY SCORES)")
     print("=" * 95)
-
     header = f"{'Pair ID':<25} | {'Expected':<12} | {'SHA-256':<8} | {'MH-64':<8} | {'MH-128':<8} | {'SH-64':<8} | {'SH-128':<8}"
     print(header)
     print("-" * len(header))
@@ -274,20 +295,8 @@ def run_benchmarks():
     for p in pairs:
         if not isinstance(p, dict):
             continue
-
-        schema_a_name = p.get("schema_a") or p.get("schemaA") or p.get("source")
-        schema_b_name = p.get("schema_b") or p.get("schemaB") or p.get("target")
-
-        if not schema_a_name or not schema_b_name:
-            continue
-
-        file_a = os.path.join(dataset_dir, schema_a_name)
-        file_b = os.path.join(dataset_dir, schema_b_name)
-
-        if not os.path.exists(file_a) and os.path.exists(file_a + ".json"):
-            file_a += ".json"
-        if not os.path.exists(file_b) and os.path.exists(file_b + ".json"):
-            file_b += ".json"
+        file_a = os.path.join(dataset_dir, p.get("schema_a") or "")
+        file_b = os.path.join(dataset_dir, p.get("schema_b") or "")
 
         if not os.path.exists(file_a) or not os.path.exists(file_b):
             continue
@@ -297,63 +306,91 @@ def run_benchmarks():
         with open(file_b, "r", encoding="utf-8") as f:
             t_b = tokenize_schema_syntactic(json.load(f))
 
-        scores = []
-        for algo in algorithms:
-            fp_a = algo.generate(t_a)
-            fp_b = algo.generate(t_b)
-            score = algo.compare(fp_a, fp_b)
-            scores.append(f"{score:.2f}")
-
-        expected = str(p.get("expected_relationship") or p.get("expected") or "N/A")[:12]
-        pair_id = str(p.get("id") or f"{schema_a_name} vs {schema_b_name}")[:25]
-        print(f"{pair_id:<25} | {expected:<12} | {scores[0]:<8} | {scores[1]:<8} | {scores[2]:<8} | {scores[3]:<8} | {scores[4]:<8}")
+        scores = [f"{algo.compare(algo.generate(t_a), algo.generate(t_b)):.2f}" for algo in algorithms]
+        print(f"{p.get('id')[:25]:<25} | {p.get('expected_relationship')[:12]:<12} | {scores[0]:<8} | {scores[1]:<8} | {scores[2]:<8} | {scores[3]:<8} | {scores[4]:<8}")
 
     # -----------------------------------------------------------------------
-    # Run LSH Candidate Grouping Experiment
+    # Node-Level / Subschema Fingerprinting Experiment
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 95)
+    print("NODE-LEVEL (SUBSCHEMA) FINGERPRINTING DEMONSTRATION")
+    print("=" * 95)
+    nested_file = os.path.join(dataset_dir, "nested-profile-a.json")
+    if os.path.exists(nested_file):
+        with open(nested_file, "r", encoding="utf-8") as f:
+            node_map = extract_node_level_tokens(json.load(f))
+        simhash = SimHashFingerprinter(64)
+        for node_id, tokens in node_map.items():
+            node_fp = simhash.generate(tokens)
+            print(f"  Node [{node_id:<20}] -> SimHash-64: {hex(node_fp)} ({len(tokens)} tokens)")
+
+    # -----------------------------------------------------------------------
+    # Ingestion of Mohamed's Extracted Graphs
+    # -----------------------------------------------------------------------
+    print("\n" + "=" * 95)
+    print("INGESTION OF MOHAMED'S EXTRACTED GRAPH FILES (docs/research/schema-graph-experiments)")
+    print("=" * 95)
+    if os.path.exists(mohamed_graphs_dir):
+        graph_files = [f for f in sorted(os.listdir(mohamed_graphs_dir)) if f.endswith(".json")]
+        mh = MinHashFingerprinter(128)
+        sh = SimHashFingerprinter(64)
+        
+        # Test original vs renamed vs reordered graphs
+        g_orig = os.path.join(mohamed_graphs_dir, "schema_a_original_graph.json")
+        g_reorder = os.path.join(mohamed_graphs_dir, "schema_c_reordered_graph.json")
+        g_renamed = os.path.join(mohamed_graphs_dir, "schema_b_renamed_graph.json")
+        
+        if os.path.exists(g_orig) and os.path.exists(g_reorder):
+            t_orig = tokenize_mohamed_graph(g_orig)
+            t_reorder = tokenize_mohamed_graph(g_reorder)
+            t_renamed = tokenize_mohamed_graph(g_renamed) if os.path.exists(g_renamed) else set()
+            
+            sim_reorder = mh.compare(mh.generate(t_orig), mh.generate(t_reorder))
+            sim_renamed = mh.compare(mh.generate(t_orig), mh.generate(t_renamed)) if t_renamed else 0.0
+            
+            print(f"Graph Features Count: schema_a ({len(t_orig)} tokens)")
+            print(f"Graph Similarity (Original vs Reordered): MinHash = {sim_reorder:.2f} (Expected 1.00)")
+            print(f"Graph Similarity (Original vs Renamed):   MinHash = {sim_renamed:.2f}")
+
+    # -----------------------------------------------------------------------
+    # LSH Candidate Grouping
     # -----------------------------------------------------------------------
     print("\n" + "=" * 95)
     print("MINHASH LSH CANDIDATE GROUPING BENCHMARK (b=16 bands, r=8 rows)")
     print("=" * 95)
-
-    all_schema_files = [f for f in sorted(os.listdir(dataset_dir)) if f.endswith(".json")]
-    minhash128 = MinHashFingerprinter(num_perm=128)
+    all_files = [f for f in sorted(os.listdir(dataset_dir)) if f.endswith(".json")]
+    minhash128 = MinHashFingerprinter(128)
     lsh = MinHashLSH(b=16, r=8)
+    schema_fps, valid_schemas = {}, []
 
-    schema_fps = {}
-    valid_schemas = []
-
-    for filename in all_schema_files:
-        path = os.path.join(dataset_dir, filename)
-        # Skip empty files (such as ested-profile-b.json)
+    for fn in all_files:
+        path = os.path.join(dataset_dir, fn)
         if os.path.getsize(path) == 0:
             continue
         try:
             with open(path, "r", encoding="utf-8") as f:
-                content = json.load(f)
-            t = tokenize_schema_syntactic(content)
+                t = tokenize_schema_syntactic(json.load(f))
             fp = minhash128.generate(t)
-            schema_fps[filename] = fp
-            lsh.insert(filename, fp)
-            valid_schemas.append(filename)
+            schema_fps[fn] = fp
+            lsh.insert(fn, fp)
+            valid_schemas.append(fn)
         except json.JSONDecodeError:
-            print(f"Skipping corrupt/empty JSON file: {filename}")
             continue
 
     n = len(valid_schemas)
-    total_possible_pairs = (n * (n - 1)) // 2
-    candidate_pairs = lsh.get_candidate_pairs()
-    comparisons_avoided = total_possible_pairs - len(candidate_pairs)
-    reduction_pct = (comparisons_avoided / total_possible_pairs) * 100 if total_possible_pairs > 0 else 0
+    total_pairs = (n * (n - 1)) // 2
+    candidates = lsh.get_candidate_pairs()
+    avoided = total_pairs - len(candidates)
+    reduction = (avoided / total_pairs) * 100 if total_pairs > 0 else 0
 
     print(f"Total Valid Schemas Indexed:       {n}")
-    print(f"Total Possible Pairs (N*(N-1)/2):     {total_possible_pairs}")
-    print(f"Candidate Pairs Grouped by LSH:       {len(candidate_pairs)}")
-    print(f"Comparisons Avoided:                 {comparisons_avoided} ({reduction_pct:.1f}% reduction)")
+    print(f"Total Possible Pairs (N*(N-1)/2):     {total_pairs}")
+    print(f"Candidate Pairs Grouped by LSH:       {len(candidates)}")
+    print(f"Comparisons Avoided:                 {avoided} ({reduction:.1f}% reduction)")
     print("-" * 95)
     print("Candidate Pairs Retained for Detailed Comparison:")
-    for a, b in sorted(list(candidate_pairs)):
-        sim = minhash128.compare(schema_fps[a], schema_fps[b])
-        print(f"  • {a:<32} <--> {b:<32} (MinHash Sim: {sim:.2f})")
+    for a, b in sorted(list(candidates)):
+        print(f"  • {a:<32} <--> {b:<32} (MinHash: {minhash128.compare(schema_fps[a], schema_fps[b]):.2f})")
 
 
 if __name__ == "__main__":
