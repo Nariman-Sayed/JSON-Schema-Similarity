@@ -35,9 +35,9 @@ missing, null, empty, or blank name resolves to the default algorithm (`"fake"`)
    `SimilarityResult.Failure(SimilarityError.IncompatibleFingerprints)`.
 4. **Register the pair at startup.** In `Program.cs`, call
    `registry.Register(name, fingerprinter, comparer)` where the registry is
-   built (see the snippet below). Registration is a startup-only operation; the
-   registry is not thread-safe for mutation at request time, and registering a
-   duplicate name throws.
+   built (see the snippet below). Registration is a startup-only operation:
+   call `registry.Freeze()` after the last registration, and registering after
+   that throws `InvalidOperationException`; registering a duplicate name throws.
 5. **Add the contract-test subclasses.** Create two small classes in
    `tests/JsonSchemaSimilarity.Core.Tests/Contracts/` (about 10 lines each, see
    section 5) so your implementation runs the shared contract tests.
@@ -108,6 +108,7 @@ builder.Services.AddSingleton<AlgorithmRegistry>(sp =>
     // "algorithm" field; matching is case-insensitive.
     registry.Register("sample", new SampleFingerprinter(), new SampleSimilarityComparer());
 
+    registry.Freeze();
     return registry;
 });
 ```

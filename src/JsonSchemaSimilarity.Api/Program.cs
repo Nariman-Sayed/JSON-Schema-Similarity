@@ -34,9 +34,14 @@ builder.Services.AddSingleton<ISimilarityComparer, FakeSimilarityComparer>();
 // IFingerprinter and ISimilarityComparer resolved from DI, so test overrides
 // of those contracts still flow into the default algorithm.
 builder.Services.AddSingleton<AlgorithmRegistry>(sp =>
-    new AlgorithmRegistry(
+{
+    var registry = new AlgorithmRegistry(
         sp.GetRequiredService<IFingerprinter>(),
-        sp.GetRequiredService<ISimilarityComparer>()));
+        sp.GetRequiredService<ISimilarityComparer>());
+
+    registry.Freeze();
+    return registry;
+});
 
 var app = builder.Build();
 
