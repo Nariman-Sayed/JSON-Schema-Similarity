@@ -14,11 +14,22 @@ internal static class SimilarityEndpoints
 {
     public static IEndpointRouteBuilder MapSimilarityEndpoints(this IEndpointRouteBuilder endpoints)
     {
+        endpoints.MapGet("/api/similarity/algorithms", ListAlgorithms);
         endpoints.MapPost("/api/similarity/fingerprint", Fingerprint);
         endpoints.MapPost("/api/similarity/compare", Compare);
 
         return endpoints;
     }
+
+    private static IResult ListAlgorithms(AlgorithmRegistry registry) =>
+        Results.Ok(new ListAlgorithmsResponse(
+            AlgorithmRegistry.DefaultName,
+            SortedNames(registry.Names)));
+
+    // A dictionary does not guarantee enumeration order, so sort explicitly to
+    // keep both the listing response and the unknown-algorithm detail stable.
+    private static IReadOnlyList<string> SortedNames(IReadOnlyCollection<string> names) =>
+        names.OrderBy(name => name, StringComparer.OrdinalIgnoreCase).ToArray();
 
     private static IResult Fingerprint(FingerprintSchemaRequest request, AlgorithmRegistry registry)
     {
@@ -84,7 +95,7 @@ internal static class SimilarityEndpoints
     private static IResult UnknownAlgorithm(string? name, IReadOnlyCollection<string> names) =>
         Results.Problem(
             title: "Unknown algorithm",
-            detail: $"Unknown algorithm '{name}'. Available algorithms: {string.Join(", ", names)}.",
+            detail: $"Unknown algorithm '{name}'. Available algorithms: {string.Join(", ", SortedNames(names))}.",
             statusCode: StatusCodes.Status400BadRequest);
 
     private static IResult InvalidRequest(string title, string detail) =>
