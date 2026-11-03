@@ -42,6 +42,9 @@ Request body:
 - `algorithm` (string, optional): name of the algorithm to use. Defaults to
   `"fake"` when omitted (or null/empty/whitespace). Matching is
   case-insensitive.
+- `includeMetrics` (boolean, optional): when `true`, the response includes an
+  optional experimental `metrics` object. When omitted, null, or `false`, the
+  response contains no `metrics` property at all.
 
 Success response `200 OK` (for the request above):
 
@@ -56,6 +59,17 @@ Success response `200 OK` (for the request above):
   placeholder token derived from the schema text, so the exact value depends on
   the input. It is **not** a real schema fingerprint, and equal representations
   must not be read as proof of semantic JSON Schema equivalence.
+- `metrics` (object, optional): present only when `includeMetrics` is `true`.
+  The object is experimental and exists only at the HTTP API boundary; it is not
+  part of the Core contracts.
+  - `metrics.representationSizeBytes` (integer): the UTF-8 byte count of the
+    textual `representation`. This is the length of the representation text, and
+    it is **not** necessarily the fingerprint's in-memory or storage size; an
+    implementation may store its fingerprint in a different form.
+  - `metrics.fingerprintMilliseconds` (number): the wall-clock duration of the
+    single fingerprint call in the API layer. There is no warm-up or repetition,
+    so this is **not** a benchmark and must not be used for performance claims or
+    algorithm comparisons.
 
 ### 2.2 Compare two schemas
 
@@ -75,6 +89,9 @@ Request body:
 - `algorithm` (string, optional): name of the algorithm to use. Defaults to
   `"fake"` when omitted (or null/empty/whitespace). Matching is
   case-insensitive. The same algorithm is used for both schemas.
+- `includeMetrics` (boolean, optional): when `true`, the response includes an
+  optional experimental `metrics` object. When omitted, null, or `false`, the
+  response contains no `metrics` property at all.
 
 The API fingerprints each schema with `IFingerprinter`, compares the resulting
 fingerprints with `ISimilarityComparer`, and returns the similarity result.
@@ -93,6 +110,25 @@ Success response `200 OK` (for the request above):
   the example returns `0`. Comparing two identical schema texts returns `100`. It
   is **not** a semantic similarity measure and must not be presented as a research
   result.
+- `metrics` (object, optional): present only when `includeMetrics` is `true`.
+  The object is experimental and exists only at the HTTP API boundary; it is not
+  part of the Core contracts.
+  - `metrics.leftRepresentationSizeBytes` and
+    `metrics.rightRepresentationSizeBytes` (integer): the UTF-8 byte counts of
+    the left and right textual representations. These are the lengths of the
+    representation texts, and they are **not** necessarily the fingerprints'
+    in-memory or storage sizes; an implementation may store its fingerprints in a
+    different form.
+  - `metrics.fingerprintMilliseconds` (number): the combined wall-clock duration
+    of both fingerprint calls in the API layer. There is no warm-up or repetition,
+    so this is **not** a benchmark and must not be used for performance claims or
+    algorithm comparisons.
+  - `metrics.compareMilliseconds` (number): the wall-clock duration of the single
+    comparison call in the API layer. It has the same experimental, non-benchmark
+    caveats as the fingerprint timing.
+
+Error responses (including `400` and `422`) never include `metrics`, even when
+`includeMetrics` is `true`.
 
 ## 3. Error Behavior
 

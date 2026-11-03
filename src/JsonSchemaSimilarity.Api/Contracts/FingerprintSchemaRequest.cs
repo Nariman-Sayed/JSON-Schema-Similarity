@@ -15,4 +15,15 @@ namespace JsonSchemaSimilarity.Api.Contracts;
 /// Optional name of the algorithm to use. When omitted (or null/empty/whitespace),
 /// the default algorithm ("fake") is used. Matching is case-insensitive.
 /// </param>
-public sealed record FingerprintSchemaRequest(string? Schema, string? Algorithm = null);
+/// <param name="IncludeMetrics">
+/// Optional experimental flag. When true, the response includes a
+/// <c>metrics</c> object with the representation size and fingerprint timing;
+/// otherwise no metrics property is emitted. The size is the UTF-8 byte count of
+/// the textual representation, not an in-memory or storage size. The timing is a
+/// single-call wall-clock measurement in the API layer with no warm-up or
+/// repetition, so it is not a benchmark.
+/// </param>
+public sealed record FingerprintSchemaRequest(
+    string? Schema,
+    string? Algorithm = null,
+    bool? IncludeMetrics = null);
