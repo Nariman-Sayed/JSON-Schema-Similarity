@@ -7,11 +7,12 @@ become clearer.
 ## 1. Purpose and Scope
 
 `JsonSchemaSimilarity.Api` is a minimal ASP.NET Core Web API that exposes the
-current Core workflow over HTTP through two operations:
+current Core workflow over HTTP through three operations:
 
 1. Fingerprint a schema.
 2. Compare two schemas, using the current fingerprinting and similarity
    abstractions.
+3. List the registered algorithms.
 
 The API validates the HTTP boundary, constructs Core input objects, and maps Core
 results to HTTP responses. It contains no algorithm logic and delegates to
@@ -130,6 +131,26 @@ Success response `200 OK` (for the request above):
 Error responses (including `400` and `422`) never include `metrics`, even when
 `includeMetrics` is `true`.
 
+### 2.3 List algorithms
+
+`GET /api/similarity/algorithms`
+
+No request body. Success response `200 OK`:
+
+```json
+{
+  "default": "fake",
+  "algorithms": ["fake"]
+}
+```
+
+- `default` (string): the name of the algorithm used when a request omits
+  `algorithm`.
+- `algorithms` (array of strings): the names of all registered algorithms, sorted
+  with `StringComparer.OrdinalIgnoreCase`. The order is therefore stable and does
+  not depend on registration order. The "Unknown algorithm" `400` response lists
+  the names in this same order.
+
 ## 3. Error Behavior
 
 All error responses use Problem Details (`application/problem+json`, RFC 7807).
@@ -146,6 +167,7 @@ Stack traces, secrets, and internal exception details are never returned.
 | Comparison failure from Core (`SimilarityError.IncompatibleFingerprints`) | `422 Unprocessable Entity` | The fingerprints cannot be compared by the configured comparer. |
 | Unknown route | `404 Not Found` | Problem Details via status code pages. |
 | `GET` on a `POST`-only route | `405 Method Not Allowed` | Framework default Problem Details; the response advertises the allowed method in the `Allow` header (for example `Allow: POST`). |
+| `POST` on a `GET`-only route | `405 Method Not Allowed` | Framework default Problem Details; the response advertises the allowed method in the `Allow` header (for example `Allow: GET`). |
 | Request body larger than the limit | `413 Payload Too Large` | Kestrel limit of 1 MiB per request. |
 | Unexpected server error | `500 Internal Server Error` | Problem Details without internal details. |
 

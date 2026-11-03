@@ -1,0 +1,155 @@
+{
+  "dataset_name": "JSON Schema Similarity - Evaluation",
+  "algorithm": "Weighted Jaccard",
+  "weights": {
+    "nodes": 0.5,
+    "edges": 0.3,
+    "constraints": 0.2
+  },
+  "total_cases": 11,
+  "results": [
+    {
+      "case_id": "CASE-01",
+      "schema_a": "person-a.json",
+      "schema_b": "person-identical-copy.json",
+      "expected_relationship": "identical",
+      "hypothesis": "Both schemas are exactly the same.",
+      "scores": {
+        "nodeSimilarity": 100,
+        "edgeSimilarity": 100,
+        "constraintSimilarity": 100,
+        "similarity": 100
+      }
+    },
+    {
+      "case_id": "CASE-02",
+      "schema_a": "person-a.json",
+      "schema_b": "person-property-order.json",
+      "expected_relationship": "equivalent",
+      "hypothesis": "Only property ordering differs.",
+      "scores": {
+        "nodeSimilarity": 100,
+        "edgeSimilarity": 100,
+        "constraintSimilarity": 100,
+        "similarity": 100
+      }
+    },
+    {
+      "case_id": "CASE-03",
+      "schema_a": "address-inline.json",
+      "schema_b": "address-ref.json",
+      "expected_relationship": "equivalent",
+      "hypothesis": "Both describe the same address structure, but one uses a local reference.",
+      "scores": {
+        "nodeSimilarity": 14.29,
+        "edgeSimilarity": 7.69,
+        "constraintSimilarity": 0,
+        "similarity": 9.45
+      }
+    },
+    {
+      "case_id": "CASE-04",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-minimum-18.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "The age property gains a minimum constraint of 18.",
+      "scores": {
+        "nodeSimilarity": 100,
+        "edgeSimilarity": 100,
+        "constraintSimilarity": 50,
+        "similarity": 90
+      }
+    },
+    {
+      "case_id": "CASE-05",
+      "schema_a": "person-a.json",
+      "schema_b": "person-email-added.json",
+      "expected_relationship": "similar",
+      "hypothesis": "An optional email property is added.",
+      "scores": {
+        "nodeSimilarity": 71.43,
+        "edgeSimilarity": 66.67,
+        "constraintSimilarity": 50,
+        "similarity": 65.71
+      }
+    },
+    {
+      "case_id": "CASE-06",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-removed.json",
+      "expected_relationship": "similar",
+      "hypothesis": "The age property is removed.",
+      "scores": {
+        "nodeSimilarity": 60,
+        "edgeSimilarity": 50,
+        "constraintSimilarity": 100,
+        "similarity": 65
+      }
+    },
+    {
+      "case_id": "CASE-07",
+      "schema_a": "person-a.json",
+      "schema_b": "person-fullname-renamed.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "The name property is renamed to fullName, very similar or equivalent?",
+      "scores": {
+        "nodeSimilarity": 42.86,
+        "edgeSimilarity": 33.33,
+        "constraintSimilarity": 0,
+        "similarity": 31.43
+      }
+    },
+    {
+      "case_id": "CASE-08",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-number.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "The age property changes from integer to number.",
+      "scores": {
+        "nodeSimilarity": 66.67,
+        "edgeSimilarity": 60,
+        "constraintSimilarity": 100,
+        "similarity": 71.33
+      }
+    },
+    {
+      "case_id": "CASE-09",
+      "schema_a": "person-a.json",
+      "schema_b": "product.json",
+      "expected_relationship": "unrelated",
+      "hypothesis": "The schemas describe different concepts and structures.",
+      "scores": {
+        "nodeSimilarity": 9.09,
+        "edgeSimilarity": 0,
+        "constraintSimilarity": 0,
+        "similarity": 4.55
+      }
+    },
+    {
+      "case_id": "CASE-10",
+      "schema_a": "nested-profile-a.json",
+      "schema_b": "nested-profile-b.json",
+      "expected_relationship": "very_similar",
+      "hypothesis": "A required constraint is added to a nested contact object.",
+      "scores": {
+        "nodeSimilarity": 100,
+        "edgeSimilarity": 100,
+        "constraintSimilarity": 50,
+        "similarity": 90
+      }
+    },
+    {
+      "case_id": "CASE-11",
+      "schema_a": "product.json",
+      "schema_b": "event.json",
+      "expected_relationship": "unrelated",
+      "hypothesis": "The schemas describe completely different structures.",
+      "scores": {
+        "nodeSimilarity": 6.67,
+        "edgeSimilarity": 0,
+        "constraintSimilarity": 0,
+        "similarity": 3.33
+      }
+    }
+  ]
+}
