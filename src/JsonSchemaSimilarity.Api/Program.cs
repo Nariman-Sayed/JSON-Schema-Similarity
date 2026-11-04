@@ -2,6 +2,7 @@ using JsonSchemaSimilarity.Api.Endpoints;
 using JsonSchemaSimilarity.Api.Infrastructure;
 using JsonSchemaSimilarity.Core.Contracts;
 using JsonSchemaSimilarity.Core.Fakes;
+using Microsoft.AspNetCore.Routing;
 
 // A schema is carried as raw text in a request body. One megabyte comfortably
 // exceeds realistic JSON Schema sizes while bounding memory per request.
@@ -24,6 +25,8 @@ builder.Services.AddProblemDetails(options =>
     };
 });
 builder.Services.AddExceptionHandler<BadHttpRequestExceptionHandler>();
+
+builder.Services.AddHealthChecks();
 
 // Composition root: the fake implementations are selected here. They can be
 // replaced by real research implementations without changing the endpoints.
@@ -48,6 +51,8 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
+app.MapHealthChecks("/health")
+    .WithMetadata(new HttpMethodMetadata(new[] { HttpMethods.Get }));
 app.MapSimilarityEndpoints();
 
 app.Run();
