@@ -100,8 +100,10 @@ curl -sS http://localhost:8080/health
 
 This returns `Healthy`.
 
-> Not verified: Docker was not available when this section was written, so the
-> image was not built or run here.
+> Built and run locally with Docker Desktop on Windows: `GET /health` returns
+> `Healthy`, the container listens on port 8080, and the image is configured to
+> run as a non-root user. Not verified: building the image in CI or on other
+> platforms.
 
 ## Continuous Integration
 
