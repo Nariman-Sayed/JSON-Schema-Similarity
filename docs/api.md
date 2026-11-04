@@ -94,6 +94,13 @@ Success response `200 OK` (for the request above):
   is **not** a semantic similarity measure and must not be presented as a research
   result.
 
+### 2.3 Health check
+
+`GET /health` uses the built-in ASP.NET Core health checks (with no custom
+checks) and returns `200 OK` with the default plain-text body `Healthy`. It does
+not exercise the similarity workflow and accepts only `GET`; other methods are
+rejected with `405 Method Not Allowed`.
+
 ## 3. Error Behavior
 
 All error responses use Problem Details (`application/problem+json`, RFC 7807).

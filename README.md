@@ -76,6 +76,33 @@ To run only the API integration tests:
 dotnet test tests/JsonSchemaSimilarity.Api.Tests
 ```
 
+## Run with Docker
+
+Build the image from the repository root:
+
+```
+docker build -t jsonschema-similarity-api .
+```
+
+Run it, mapping host port 8080 to the container port:
+
+```
+docker run --rm -p 8080:8080 jsonschema-similarity-api
+```
+
+The .NET 10 ASP.NET runtime image sets `ASPNETCORE_HTTP_PORTS=8080`, so the API
+listens on container port 8080, and the image runs as the non-root `app` user.
+Call the health endpoint with:
+
+```
+curl -sS http://localhost:8080/health
+```
+
+This returns `Healthy`.
+
+> Not verified: Docker was not available when this section was written, so the
+> image was not built or run here.
+
 ## Continuous Integration
 
 A GitHub Actions workflow (`.github/workflows/ci.yml`) restores, builds, and tests
