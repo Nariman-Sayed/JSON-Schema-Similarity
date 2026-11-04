@@ -1,0 +1,2519 @@
+{
+  "dataset_name": "JSON Schema Similarity - Evaluation",
+  "total_cases": 11,
+  "score_source": {
+    "Weighted Jaccard": "Jaccard JavaScript baseline",
+    "MinHash-128": "reported fingerprinting results",
+    "SimHash-128": "reported fingerprinting results"
+  },
+  "comparison": {
+    "Weighted Jaccard": {
+      "ranking": {
+        "spearman": 0.6849353385754873,
+        "kendall": 0.5873285971669019
+      },
+      "threshold_evaluation": [
+        {
+          "threshold": 10,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 2,
+            "FP": 0,
+            "FN": 1
+          },
+          "precision": 100,
+          "recall": 88.89,
+          "f1": 94.12,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65.71,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 31.43,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 71.33,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 20,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 2,
+            "FP": 0,
+            "FN": 1
+          },
+          "precision": 100,
+          "recall": 88.89,
+          "f1": 94.12,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65.71,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 31.43,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 71.33,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 30,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 2,
+            "FP": 0,
+            "FN": 1
+          },
+          "precision": 100,
+          "recall": 88.89,
+          "f1": 94.12,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65.71,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 31.43,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 71.33,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 40,
+          "confusion_matrix": {
+            "TP": 7,
+            "TN": 2,
+            "FP": 0,
+            "FN": 2
+          },
+          "precision": 100,
+          "recall": 77.78,
+          "f1": 87.5,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65.71,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 31.43,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 71.33,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 50,
+          "confusion_matrix": {
+            "TP": 7,
+            "TN": 2,
+            "FP": 0,
+            "FN": 2
+          },
+          "precision": 100,
+          "recall": 77.78,
+          "f1": 87.5,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65.71,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 31.43,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 71.33,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 60,
+          "confusion_matrix": {
+            "TP": 7,
+            "TN": 2,
+            "FP": 0,
+            "FN": 2
+          },
+          "precision": 100,
+          "recall": 77.78,
+          "f1": 87.5,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65.71,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 65,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 31.43,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 71.33,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 70,
+          "confusion_matrix": {
+            "TP": 5,
+            "TN": 2,
+            "FP": 0,
+            "FN": 4
+          },
+          "precision": 100,
+          "recall": 55.56,
+          "f1": 71.43,
+          "accuracy": 63.64,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 65.71,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 65,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 31.43,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 71.33,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 80,
+          "confusion_matrix": {
+            "TP": 4,
+            "TN": 2,
+            "FP": 0,
+            "FN": 5
+          },
+          "precision": 100,
+          "recall": 44.44,
+          "f1": 61.54,
+          "accuracy": 54.55,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 65.71,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 65,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 31.43,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 71.33,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 90,
+          "confusion_matrix": {
+            "TP": 4,
+            "TN": 2,
+            "FP": 0,
+            "FN": 5
+          },
+          "precision": 100,
+          "recall": 44.44,
+          "f1": 61.54,
+          "accuracy": 54.55,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 9.45,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 65.71,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 65,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 31.43,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 71.33,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 4.55,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 90,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 3.33,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    "MinHash-128": {
+      "ranking": {
+        "spearman": 0.7115499667428347,
+        "kendall": 0.6219935742764743
+      },
+      "threshold_evaluation": [
+        {
+          "threshold": 10,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 1,
+            "FP": 1,
+            "FN": 0
+          },
+          "precision": 90,
+          "recall": 100,
+          "f1": 94.74,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 26,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 59,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 74,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 61,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 77,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 12,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 20,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 2,
+            "FP": 0,
+            "FN": 0
+          },
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "accuracy": 100,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 26,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 59,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 74,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 61,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 77,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 30,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 2,
+            "FP": 0,
+            "FN": 1
+          },
+          "precision": 100,
+          "recall": 88.89,
+          "f1": 94.12,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 26,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 59,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 74,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 61,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 77,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 40,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 2,
+            "FP": 0,
+            "FN": 1
+          },
+          "precision": 100,
+          "recall": 88.89,
+          "f1": 94.12,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 26,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 59,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 74,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 61,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 77,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 50,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 2,
+            "FP": 0,
+            "FN": 1
+          },
+          "precision": 100,
+          "recall": 88.89,
+          "f1": 94.12,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 26,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 59,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 74,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 61,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 77,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 60,
+          "confusion_matrix": {
+            "TP": 7,
+            "TN": 2,
+            "FP": 0,
+            "FN": 2
+          },
+          "precision": 100,
+          "recall": 77.78,
+          "f1": 87.5,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 26,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 59,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 74,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 61,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 77,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 70,
+          "confusion_matrix": {
+            "TP": 6,
+            "TN": 2,
+            "FP": 0,
+            "FN": 3
+          },
+          "precision": 100,
+          "recall": 66.67,
+          "f1": 80,
+          "accuracy": 72.73,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 26,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 59,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 74,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 61,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 77,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 80,
+          "confusion_matrix": {
+            "TP": 4,
+            "TN": 2,
+            "FP": 0,
+            "FN": 5
+          },
+          "precision": 100,
+          "recall": 44.44,
+          "f1": 61.54,
+          "accuracy": 54.55,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 26,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 59,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 74,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 61,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 77,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 90,
+          "confusion_matrix": {
+            "TP": 4,
+            "TN": 2,
+            "FP": 0,
+            "FN": 5
+          },
+          "precision": 100,
+          "recall": 44.44,
+          "f1": 61.54,
+          "accuracy": 54.55,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 26,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 92,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 59,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 74,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 61,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 77,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 12,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 9,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    "SimHash-128": {
+      "ranking": {
+        "spearman": 0.6440470743207316,
+        "kendall": 0.531609533071195
+      },
+      "threshold_evaluation": [
+        {
+          "threshold": 10,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 0,
+            "FP": 2,
+            "FN": 0
+          },
+          "precision": 81.82,
+          "recall": 100,
+          "f1": 90,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 67,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 73,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 60,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 50,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "threshold": 20,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 0,
+            "FP": 2,
+            "FN": 0
+          },
+          "precision": 81.82,
+          "recall": 100,
+          "f1": 90,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 67,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 73,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 60,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 50,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "threshold": 30,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 0,
+            "FP": 2,
+            "FN": 0
+          },
+          "precision": 81.82,
+          "recall": 100,
+          "f1": 90,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 67,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 73,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 60,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 50,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "threshold": 40,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 0,
+            "FP": 2,
+            "FN": 0
+          },
+          "precision": 81.82,
+          "recall": 100,
+          "f1": 90,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 67,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 73,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 60,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 50,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "threshold": 50,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 0,
+            "FP": 2,
+            "FN": 0
+          },
+          "precision": 81.82,
+          "recall": 100,
+          "f1": 90,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 67,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 73,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 60,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 50,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "threshold": 60,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 1,
+            "FP": 1,
+            "FN": 0
+          },
+          "precision": 90,
+          "recall": 100,
+          "f1": 94.74,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "related",
+              "score": 67,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 73,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "related",
+              "score": 60,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 50,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 70,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 2,
+            "FP": 0,
+            "FN": 1
+          },
+          "precision": 100,
+          "recall": 88.89,
+          "f1": 94.12,
+          "accuracy": 90.91,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 67,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "related",
+              "score": 73,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 60,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 50,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 80,
+          "confusion_matrix": {
+            "TP": 7,
+            "TN": 2,
+            "FP": 0,
+            "FN": 2
+          },
+          "precision": 100,
+          "recall": 77.78,
+          "f1": 87.5,
+          "accuracy": 81.82,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 67,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "related",
+              "score": 85,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 73,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 60,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "related",
+              "score": 84,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 50,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "threshold": 90,
+          "confusion_matrix": {
+            "TP": 4,
+            "TN": 2,
+            "FP": 0,
+            "FN": 5
+          },
+          "precision": 100,
+          "recall": 44.44,
+          "f1": 61.54,
+          "accuracy": 54.55,
+          "cases": [
+            {
+              "case_id": "CASE-01",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-02",
+              "expected": "related",
+              "predicted": "related",
+              "score": 100,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-03",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 67,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-04",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-05",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 85,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-06",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 84,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-07",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 73,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-08",
+              "expected": "related",
+              "predicted": "related",
+              "score": 91,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-09",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 60,
+              "correct": true
+            },
+            {
+              "case_id": "CASE-10",
+              "expected": "related",
+              "predicted": "unrelated",
+              "score": 84,
+              "correct": false
+            },
+            {
+              "case_id": "CASE-11",
+              "expected": "unrelated",
+              "predicted": "unrelated",
+              "score": 50,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

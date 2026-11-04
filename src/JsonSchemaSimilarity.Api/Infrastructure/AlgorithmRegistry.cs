@@ -4,9 +4,9 @@ namespace JsonSchemaSimilarity.Api.Infrastructure;
 
 /// <summary>
 /// A small startup-time registry that maps an algorithm name to the
-/// fingerprinter/comparer pair that implements it. Registration is expected at
-/// startup only; the registry is not designed for concurrent mutation at
-/// request time.
+/// fingerprinter/comparer pair that implements it. Algorithms are registered at
+/// startup and the registry is then frozen with <see cref="Freeze"/>, after
+/// which it is read-only and safe for concurrent lookups at request time.
 /// </summary>
 public sealed class AlgorithmRegistry
 {
@@ -15,6 +15,8 @@ public sealed class AlgorithmRegistry
 
     private readonly Dictionary<string, (IFingerprinter Fingerprinter, ISimilarityComparer Comparer)> _algorithms =
         new(StringComparer.OrdinalIgnoreCase);
+
+    private bool _isFrozen;
 
     /// <summary>
     /// Creates a registry whose default algorithm is backed by the supplied
@@ -32,8 +34,28 @@ public sealed class AlgorithmRegistry
     public IReadOnlyCollection<string> Names => _algorithms.Keys;
 
     /// <summary>
-    /// Registers an additional algorithm under <paramref name="name"/>.
+    /// Gets a value indicating whether the registry has been frozen and can no
+    /// longer accept new registrations.
     /// </summary>
+    public bool IsFrozen => _isFrozen;
+
+    /// <summary>
+    /// Freezes the registry so that no further algorithms can be registered.
+    /// Lookups remain available for concurrent use. Calling this method more
+    /// than once has no additional effect.
+    /// </summary>
+    public void Freeze()
+    {
+        _isFrozen = true;
+    }
+
+    /// <summary>
+    /// Registers an additional algorithm under <paramref name="name"/>. This is
+    /// a startup-only operation; the registry must not be frozen.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown when the registry has already been frozen.
+    /// </exception>
     /// <exception cref="ArgumentException">
     /// Thrown when <paramref name="name"/> is null, empty, or whitespace, or
     /// when an algorithm with the same name (case-insensitive) is already
@@ -45,6 +67,12 @@ public sealed class AlgorithmRegistry
     /// </exception>
     public void Register(string name, IFingerprinter fingerprinter, ISimilarityComparer comparer)
     {
+        if (_isFrozen)
+        {
+            throw new InvalidOperationException(
+                "The algorithm registry is frozen; no further registrations are allowed.");
+        }
+
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentNullException.ThrowIfNull(fingerprinter);
         ArgumentNullException.ThrowIfNull(comparer);

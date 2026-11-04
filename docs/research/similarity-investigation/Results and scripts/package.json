@@ -1,0 +1,16 @@
+{
+  "name": "research",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "evaluate:jaccard": "node src/evaluation/run-evaluation.js",
+  "evaluate:metrics": "node src/evaluation/run-metrics.js",
+  "evaluate:lsh": "node src/evaluation/run-lsh-evaluation.js",
+  "evaluate:compare": "node src/evaluation/run-cross-algorithm.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

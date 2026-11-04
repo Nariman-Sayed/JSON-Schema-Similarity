@@ -16,4 +16,16 @@ namespace JsonSchemaSimilarity.Api.Contracts;
 /// Optional name of the algorithm to use. When omitted (or null/empty/whitespace),
 /// the default algorithm ("fake") is used. Matching is case-insensitive.
 /// </param>
-public sealed record CompareSchemasRequest(string? LeftSchema, string? RightSchema, string? Algorithm = null);
+/// <param name="IncludeMetrics">
+/// Optional experimental flag. When true, the response includes a
+/// <c>metrics</c> object with both representation sizes and timings; otherwise no
+/// metrics property is emitted. Each size is the UTF-8 byte count of the
+/// corresponding textual representation, not an in-memory or storage size. The
+/// timings are single-call wall-clock measurements in the API layer with no
+/// warm-up or repetition, so they are not a benchmark.
+/// </param>
+public sealed record CompareSchemasRequest(
+    string? LeftSchema,
+    string? RightSchema,
+    string? Algorithm = null,
+    bool? IncludeMetrics = null);

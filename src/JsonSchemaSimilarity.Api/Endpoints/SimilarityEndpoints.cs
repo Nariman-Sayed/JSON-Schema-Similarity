@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Text;
 using JsonSchemaSimilarity.Api.Contracts;
 using JsonSchemaSimilarity.Api.Infrastructure;
 using JsonSchemaSimilarity.Core.Contracts;
@@ -14,11 +16,22 @@ internal static class SimilarityEndpoints
 {
     public static IEndpointRouteBuilder MapSimilarityEndpoints(this IEndpointRouteBuilder endpoints)
     {
+        endpoints.MapGet("/api/similarity/algorithms", ListAlgorithms);
         endpoints.MapPost("/api/similarity/fingerprint", Fingerprint);
         endpoints.MapPost("/api/similarity/compare", Compare);
 
         return endpoints;
     }
+
+    private static IResult ListAlgorithms(AlgorithmRegistry registry) =>
+        Results.Ok(new ListAlgorithmsResponse(
+            AlgorithmRegistry.DefaultName,
+            SortedNames(registry.Names)));
+
+    // A dictionary does not guarantee enumeration order, so sort explicitly to
+    // keep both the listing response and the unknown-algorithm detail stable.
+    private static IReadOnlyList<string> SortedNames(IReadOnlyCollection<string> names) =>
+        names.OrderBy(name => name, StringComparer.OrdinalIgnoreCase).ToArray();
 
     private static IResult Fingerprint(FingerprintSchemaRequest request, AlgorithmRegistry registry)
     {
@@ -34,14 +47,23 @@ internal static class SimilarityEndpoints
             return UnknownAlgorithm(request.Algorithm, registry.Names);
         }
 
-        FingerprintResult result = fingerprinter.Fingerprint(new JsonSchemaDocument(request.Schema));
+        bool includeMetrics = request.IncludeMetrics is true;
+        (FingerprintResult result, double? fingerprintMilliseconds) =
+            RunFingerprint(fingerprinter, new JsonSchemaDocument(request.Schema), includeMetrics);
 
         if (!result.IsSuccess)
         {
             return FromSchemaInputError(result.Error!.Value);
         }
 
-        return Results.Ok(new FingerprintSchemaResponse(result.Fingerprint!.Representation));
+        string representation = result.Fingerprint!.Representation;
+        FingerprintMetrics? metrics = includeMetrics
+            ? new FingerprintMetrics(
+                Encoding.UTF8.GetByteCount(representation),
+                fingerprintMilliseconds!.Value)
+            : null;
+
+        return Results.Ok(new FingerprintSchemaResponse(representation, metrics));
     }
 
     private static IResult Compare(
@@ -60,31 +82,64 @@ internal static class SimilarityEndpoints
             return UnknownAlgorithm(request.Algorithm, registry.Names);
         }
 
-        FingerprintResult left = fingerprinter.Fingerprint(new JsonSchemaDocument(request.LeftSchema));
+        bool includeMetrics = request.IncludeMetrics is true;
+
+        (FingerprintResult left, double? leftMilliseconds) =
+            RunFingerprint(fingerprinter, new JsonSchemaDocument(request.LeftSchema), includeMetrics);
         if (!left.IsSuccess)
         {
             return FromSchemaInputError(left.Error!.Value);
         }
 
-        FingerprintResult right = fingerprinter.Fingerprint(new JsonSchemaDocument(request.RightSchema));
+        (FingerprintResult right, double? rightMilliseconds) =
+            RunFingerprint(fingerprinter, new JsonSchemaDocument(request.RightSchema), includeMetrics);
         if (!right.IsSuccess)
         {
             return FromSchemaInputError(right.Error!.Value);
         }
 
+        long compareStart = includeMetrics ? Stopwatch.GetTimestamp() : 0;
         SimilarityResult result = comparer.Compare(left.Fingerprint!, right.Fingerprint!);
+        double? compareMilliseconds = includeMetrics
+            ? Stopwatch.GetElapsedTime(compareStart).TotalMilliseconds
+            : null;
+
         if (!result.IsSuccess)
         {
             return FromSimilarityError(result.Error!.Value);
         }
 
-        return Results.Ok(new CompareSchemasResponse(result.Score!.Value));
+        string leftRepresentation = left.Fingerprint!.Representation;
+        string rightRepresentation = right.Fingerprint!.Representation;
+        CompareMetrics? metrics = includeMetrics
+            ? new CompareMetrics(
+                Encoding.UTF8.GetByteCount(leftRepresentation),
+                Encoding.UTF8.GetByteCount(rightRepresentation),
+                leftMilliseconds!.Value + rightMilliseconds!.Value,
+                compareMilliseconds!.Value)
+            : null;
+
+        return Results.Ok(new CompareSchemasResponse(result.Score!.Value, metrics));
+    }
+
+    private static (FingerprintResult Result, double? ElapsedMilliseconds) RunFingerprint(
+        IFingerprinter fingerprinter,
+        JsonSchemaDocument document,
+        bool measure)
+    {
+        long start = measure ? Stopwatch.GetTimestamp() : 0;
+        FingerprintResult result = fingerprinter.Fingerprint(document);
+        double? elapsedMilliseconds = measure
+            ? Stopwatch.GetElapsedTime(start).TotalMilliseconds
+            : null;
+
+        return (result, elapsedMilliseconds);
     }
 
     private static IResult UnknownAlgorithm(string? name, IReadOnlyCollection<string> names) =>
         Results.Problem(
             title: "Unknown algorithm",
-            detail: $"Unknown algorithm '{name}'. Available algorithms: {string.Join(", ", names)}.",
+            detail: $"Unknown algorithm '{name}'. Available algorithms: {string.Join(", ", SortedNames(names))}.",
             statusCode: StatusCodes.Status400BadRequest);
 
     private static IResult InvalidRequest(string title, string detail) =>

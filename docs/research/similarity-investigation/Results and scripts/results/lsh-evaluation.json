@@ -1,0 +1,175 @@
+{
+  "algorithm": "MinHash LSH",
+  "configuration": {
+    "hash_count": 128,
+    "bands": 16,
+    "rows_per_band": 8
+  },
+  "dataset": {
+    "schemas": 14,
+    "possible_pairs": 91,
+    "labelled_cases": 11,
+    "labelled_related": 9,
+    "labelled_unrelated": 2
+  },
+  "candidate_generation": {
+    "candidates_retained": 13,
+    "comparisons_avoided": 78,
+    "comparison_reduction_percent": 85.71
+  },
+  "labelled_evaluation": {
+    "positive_pairs_retained": 6,
+    "positive_pairs_missed": 3,
+    "candidate_recall_percent": 66.67,
+    "unrelated_pairs_rejected": 2,
+    "unrelated_pairs_retained": 0,
+    "negative_rejection_percent": 100
+  },
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "schema_a": "person-a.json",
+      "schema_b": "person-identical-copy.json",
+      "expected": "identical",
+      "related": true,
+      "retained": true
+    },
+    {
+      "case_id": "CASE-02",
+      "schema_a": "person-a.json",
+      "schema_b": "person-property-order.json",
+      "expected": "equivalent",
+      "related": true,
+      "retained": true
+    },
+    {
+      "case_id": "CASE-03",
+      "schema_a": "address-inline.json",
+      "schema_b": "address-ref.json",
+      "expected": "equivalent",
+      "related": true,
+      "retained": false
+    },
+    {
+      "case_id": "CASE-04",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-minimum-18.json",
+      "expected": "very_similar",
+      "related": true,
+      "retained": true
+    },
+    {
+      "case_id": "CASE-05",
+      "schema_a": "person-a.json",
+      "schema_b": "person-email-added.json",
+      "expected": "similar",
+      "related": true,
+      "retained": true
+    },
+    {
+      "case_id": "CASE-06",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-removed.json",
+      "expected": "similar",
+      "related": true,
+      "retained": false
+    },
+    {
+      "case_id": "CASE-07",
+      "schema_a": "person-a.json",
+      "schema_b": "person-fullname-renamed.json",
+      "expected": "very_similar",
+      "related": true,
+      "retained": false
+    },
+    {
+      "case_id": "CASE-08",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-number.json",
+      "expected": "very_similar",
+      "related": true,
+      "retained": true
+    },
+    {
+      "case_id": "CASE-09",
+      "schema_a": "person-a.json",
+      "schema_b": "product.json",
+      "expected": "unrelated",
+      "related": false,
+      "retained": false
+    },
+    {
+      "case_id": "CASE-10",
+      "schema_a": "nested-profile-a.json",
+      "schema_b": "nested-profile-b.json",
+      "expected": "very_similar",
+      "related": true,
+      "retained": true
+    },
+    {
+      "case_id": "CASE-11",
+      "schema_a": "product.json",
+      "schema_b": "event.json",
+      "expected": "unrelated",
+      "related": false,
+      "retained": false
+    }
+  ],
+  "missed_positive_cases": [
+    {
+      "case_id": "CASE-03",
+      "schema_a": "address-inline.json",
+      "schema_b": "address-ref.json",
+      "expected": "equivalent",
+      "related": true,
+      "retained": false
+    },
+    {
+      "case_id": "CASE-06",
+      "schema_a": "person-a.json",
+      "schema_b": "person-age-removed.json",
+      "expected": "similar",
+      "related": true,
+      "retained": false
+    },
+    {
+      "case_id": "CASE-07",
+      "schema_a": "person-a.json",
+      "schema_b": "person-fullname-renamed.json",
+      "expected": "very_similar",
+      "related": true,
+      "retained": false
+    }
+  ],
+  "retained_labelled_unrelated_cases": [],
+  "unlabelled_candidates": [
+    [
+      "person-age-minimum-18",
+      "person-identical-copy"
+    ],
+    [
+      "person-age-minimum-18",
+      "person-property-order"
+    ],
+    [
+      "person-age-number",
+      "person-identical-copy"
+    ],
+    [
+      "person-age-number",
+      "person-property-order"
+    ],
+    [
+      "person-email-added",
+      "person-identical-copy"
+    ],
+    [
+      "person-email-added",
+      "person-property-order"
+    ],
+    [
+      "person-identical-copy",
+      "person-property-order"
+    ]
+  ]
+}
