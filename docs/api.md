@@ -158,6 +158,16 @@ checks) and returns `200 OK` with the default plain-text body `Healthy`. It does
 not exercise the similarity workflow and accepts only `GET`; other methods are
 rejected with `405 Method Not Allowed`.
 
+### 2.4 Experiment UI
+
+`GET /` serves a small experiment page from the API's own origin. It has two
+schema editors, an algorithm selector filled from `GET
+/api/similarity/algorithms`, example pairs, fingerprint and compare actions, and
+an optional size/timing display. The metrics are single-call timings, not a
+benchmark. Run `dotnet run --project src/JsonSchemaSimilarity.Api` and open
+http://localhost:5080/ (the `http` launch profile). The UI uses only same-origin
+requests and has no external dependencies.
+
 ## 3. Error Behavior
 
 All error responses use Problem Details (`application/problem+json`, RFC 7807).
