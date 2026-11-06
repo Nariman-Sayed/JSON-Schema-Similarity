@@ -1,5 +1,6 @@
 using JsonSchemaSimilarity.Api.Endpoints;
 using JsonSchemaSimilarity.Api.Infrastructure;
+using JsonSchemaSimilarity.Core.Algorithms;
 using JsonSchemaSimilarity.Core.Contracts;
 using JsonSchemaSimilarity.Core.Fakes;
 using Microsoft.AspNetCore.Routing;
@@ -41,6 +42,8 @@ builder.Services.AddSingleton<AlgorithmRegistry>(sp =>
     var registry = new AlgorithmRegistry(
         sp.GetRequiredService<IFingerprinter>(),
         sp.GetRequiredService<ISimilarityComparer>());
+
+    registry.Register("minhash", new MinHashFingerprinter(), new MinHashSimilarityComparer());
 
     registry.Freeze();
     return registry;
