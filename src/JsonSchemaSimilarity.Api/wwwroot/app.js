@@ -274,9 +274,49 @@ function toggleFingerprint(side) {
   renderFingerprint(side);
 }
 
+function clearFingerprint(side) {
+  fingerprintState[side].full = "";
+  fingerprintState[side].showAll = false;
+  renderFingerprint(side);
+
+  const metricsOutput = byId(`${side}-metrics`);
+  metricsOutput.textContent = "";
+  metricsOutput.hidden = true;
+}
+
+function clearComparison() {
+  byId("result-score").textContent = "-";
+
+  const metricsOutput = byId("result-metrics");
+  metricsOutput.textContent = "";
+  metricsOutput.hidden = true;
+}
+
+function clearResults() {
+  clearFingerprint("left");
+  clearFingerprint("right");
+  clearComparison();
+  clearError();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  byId("algorithm-select").addEventListener("change", updateFakeNote);
-  byId("example-select").addEventListener("change", applyExample);
+  byId("algorithm-select").addEventListener("change", () => {
+    updateFakeNote();
+    clearResults();
+  });
+  byId("example-select").addEventListener("change", () => {
+    applyExample();
+    clearResults();
+  });
+  byId("include-metrics").addEventListener("change", clearResults);
+  byId("left-schema").addEventListener("input", () => {
+    clearFingerprint("left");
+    clearComparison();
+  });
+  byId("right-schema").addEventListener("input", () => {
+    clearFingerprint("right");
+    clearComparison();
+  });
   byId("fingerprint-left").addEventListener("click", () => fingerprint("left"));
   byId("fingerprint-right").addEventListener("click", () => fingerprint("right"));
   byId("compare").addEventListener("click", compare);
