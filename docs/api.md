@@ -140,7 +140,7 @@ No request body. Success response `200 OK`:
 ```json
 {
   "default": "fake",
-  "algorithms": ["fake"]
+  "algorithms": ["fake", "minhash"]
 }
 ```
 
