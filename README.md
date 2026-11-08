@@ -6,7 +6,7 @@ Software foundation for large-scale JSON Schema similarity analysis, designed to
 
 This project aims to explore and build a system for identifying duplicate and near-duplicate JSON Schemas at scale.
 
-The initial use case involves a large collection of schemas, potentially exceeding 8,000 schemas, where comparing every schema against every other schema may become computationally expensive.
+The initial use case involves a large collection of schemas, potentially thousands of schemas, where comparing every schema against every other schema may become computationally expensive.
 
 The project separates software engineering from algorithm research so that the system can be developed and tested while fingerprinting and similarity approaches are still being investigated.
 
@@ -36,7 +36,7 @@ Exploration reports are collected under [docs/research](docs/research):
 - [schema-graph-experiments](docs/research/schema-graph-experiments)
 - [similarity-investigation](docs/research/similarity-investigation)
 
-The software foundation summary is in [docs/swe-foundation-summary.md](docs/swe-foundation-summary.md); the HTTP API is documented in [docs/api.md](docs/api.md). The guide for adding an algorithm is [docs/adding-an-algorithm.md](docs/adding-an-algorithm.md), and [docs/design/fingerprint-store-proposal.md](docs/design/fingerprint-store-proposal.md) is a design proposal for a fingerprint store.
+The software foundation summary is in [docs/swe-foundation-summary.md](docs/swe-foundation-summary.md); the HTTP API is documented in [docs/api.md](docs/api.md). The guide for adding an algorithm is [docs/adding-an-algorithm.md](docs/adding-an-algorithm.md), [docs/design/fingerprint-store-proposal.md](docs/design/fingerprint-store-proposal.md) is a design proposal for a fingerprint store, and [docs/design/blaze-integration-options.md](docs/design/blaze-integration-options.md) records options, not a decision.
 
 ## Technology
 
@@ -52,17 +52,24 @@ workflow over HTTP:
 - `POST /api/similarity/fingerprint` — fingerprint one schema.
 - `POST /api/similarity/compare` — compare two schemas.
 - `GET /api/similarity/algorithms` — list the registered algorithms.
+- `POST /api/similarity/fingerprints` — fingerprint a schema once and keep the fingerprint in an in-memory store.
+- `GET /api/similarity/fingerprints/{id}` and `DELETE /api/similarity/fingerprints/{id}` — read or remove a stored fingerprint.
+- `POST /api/similarity/fingerprints/compare` — compare two stored fingerprints by id.
 - `GET /health` — health check.
 
 Fingerprint and compare requests may include an optional `algorithm` field,
 which defaults to `"fake"` and is matched case-insensitively. Algorithms are
 registered by name at startup. `"fake"` is a placeholder, not a real similarity
-algorithm, so its scores say nothing about JSON Schema similarity.
+algorithm, so its scores say nothing about JSON Schema similarity. `"minhash"` is registered as a worked example of plugging in a real implementation; it is not a selected algorithm and its results have not been evaluated here.
 
 Requests may also set `includeMetrics=true` to include size and timing fields in
 the response. These are single-call timings at the API boundary, not benchmarks
 and not algorithm comparisons. See [docs/api.md](docs/api.md) for
 request/response contracts, error behavior, and local run instructions.
+
+The fingerprint store is process-local and not durable, keeps fingerprints only
+(never schema text), and is bounded by placeholder limits that are not measured
+values. See [docs/api.md](docs/api.md) for the store endpoints and limits.
 
 ## Experiment UI
 
@@ -143,6 +150,9 @@ Initial exploration phase. The software foundation is in progress and is develop
 
 - Core library with provisional contracts and deterministic fake implementations (the fakes are placeholders, not real similarity).
 - HTTP API (`src/JsonSchemaSimilarity.Api`) with named algorithm selection, algorithm listing, optional size/timing metrics, and a health endpoint. See [docs/api.md](docs/api.md).
+- In-memory fingerprint store with endpoints to store, read, delete, and compare fingerprints by id. The store is process-local and not durable, keeps fingerprints only (never schema text), and is bounded by placeholder limits that are not measured values. See [docs/api.md](docs/api.md).
+- Experiment UI served by the API for editing two schemas, choosing an algorithm, fingerprinting, comparing, and optionally showing single-call metrics.
+- MinHash registered as a worked example of plugging in a real implementation; it is not a selected algorithm and its results have not been evaluated here.
 - Contract tests and a guide for adding an algorithm: see [docs/adding-an-algorithm.md](docs/adding-an-algorithm.md).
 - Research material under [docs/research](docs/research), including prototypes and evaluation material. No algorithm has been selected.
 
