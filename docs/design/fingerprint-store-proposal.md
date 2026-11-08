@@ -1,6 +1,6 @@
 # Fingerprint Store Design Proposal
 
-**Status:** Proposal - not decided
+**Status:** Partially implemented - see Implementation status
 
 **Last updated:** 2026-11-02
 
@@ -412,3 +412,56 @@ flowchart LR
 | Limits | 1,000 entries, 64 MiB total estimated bytes, 2 MiB per entry; reject rather than evict; `507` when full. | PROPOSAL |
 | Candidate seam | Expose store enumeration only; no indexing, LSH, clustering, or comparison reduction. | PROPOSAL |
 | Lifetime | Process-local and non-durable; lost on restart. | PROPOSAL |
+
+## 7. Implementation status
+
+**Status:** Partially implemented. The decisions below were taken without review
+feedback.
+
+Implemented:
+
+- A process-local store in the API project: `IFingerprintStore`,
+  `InMemoryFingerprintStore`, `FingerprintEntry`, and store result types under
+  `src/JsonSchemaSimilarity.Api/Infrastructure/`.
+- `POST /api/similarity/fingerprints`,
+  `GET /api/similarity/fingerprints/{id:guid}`,
+  `DELETE /api/similarity/fingerprints/{id:guid}`, and
+  `POST /api/similarity/fingerprints/compare`.
+- Configurable limits through `FingerprintStoreOptions`, with defaults of 1,000
+  entries, 64 MiB total representation bytes, and 2 MiB per entry.
+- Store unit tests, API integration tests, and endpoint documentation in
+  `docs/api.md`.
+
+Decisions and deviations from the proposal:
+
+- The store interface and the in-memory implementation both live in the API
+  project, not in Core. This follows the project decision that storage is a host
+  concern for this slice.
+- A full store returns `503 Service Unavailable` with Problem Details title
+  `"Fingerprint store is full"`; the proposal recommended `507 Insufficient
+  Storage`.
+- There is no list endpoint in this slice. The store interface accordingly has no
+  `List()` member, so the proposed enumeration seam for a future candidate source
+  is not implemented yet.
+- An entry above the per-entry limit returns `413 Payload Too Large` with title
+  `"Fingerprint too large"`, rather than using the full-store status for every
+  limit.
+- Size accounting uses only the UTF-8 byte count of each representation. The
+  proposal also counted the algorithm name and a fixed per-entry overhead; this
+  implementation does not.
+- The store response uses the field name `createdUtc` rather than the proposal's
+  `createdAt`, matching the endpoint contract implemented in this slice.
+
+Unchanged from the proposal:
+
+- Server-generated GUID identifiers; duplicate submissions create separate
+  entries.
+- The entry stores the fingerprint value, the algorithm name as supplied after
+  defaulting, the UTC creation time, and the representation size. Schema text is
+  never stored.
+- Algorithm names are compared case-insensitively. Different algorithms return
+  `422 Unprocessable Entity` with a detail naming both entries and algorithms.
+- A malformed identifier returns `404` through the `{id:guid}` route constraint;
+  unknown identifiers and `DELETE` on an unknown identifier also return `404`.
+- No eviction, no durable persistence, no deduplication, and no algorithm
+  version field.
