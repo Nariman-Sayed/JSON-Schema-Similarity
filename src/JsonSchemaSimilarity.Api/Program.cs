@@ -1,8 +1,10 @@
 using JsonSchemaSimilarity.Api.Endpoints;
 using JsonSchemaSimilarity.Api.Infrastructure;
+using JsonSchemaSimilarity.Core.Algorithms;
 using JsonSchemaSimilarity.Core.Contracts;
 using JsonSchemaSimilarity.Core.Fakes;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Options;
 
 // A schema is carried as raw text in a request body. One megabyte comfortably
 // exceeds realistic JSON Schema sizes while bounding memory per request.
@@ -28,6 +30,12 @@ builder.Services.AddExceptionHandler<BadHttpRequestExceptionHandler>();
 
 builder.Services.AddHealthChecks();
 
+builder.Services.Configure<FingerprintStoreOptions>(
+    builder.Configuration.GetSection(FingerprintStoreOptions.SectionName));
+builder.Services.AddSingleton<IFingerprintStore>(sp =>
+    new InMemoryFingerprintStore(
+        sp.GetRequiredService<IOptions<FingerprintStoreOptions>>().Value));
+
 // Composition root: the fake implementations are selected here. They can be
 // replaced by real research implementations without changing the endpoints.
 builder.Services.AddSingleton<IFingerprinter, FakeFingerprinter>();
@@ -42,6 +50,8 @@ builder.Services.AddSingleton<AlgorithmRegistry>(sp =>
         sp.GetRequiredService<IFingerprinter>(),
         sp.GetRequiredService<ISimilarityComparer>());
 
+    registry.Register("minhash", new MinHashFingerprinter(), new MinHashSimilarityComparer());
+
     registry.Freeze();
     return registry;
 });
@@ -50,10 +60,13 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapHealthChecks("/health")
     .WithMetadata(new HttpMethodMetadata(new[] { HttpMethods.Get }));
 app.MapSimilarityEndpoints();
+app.MapFingerprintStoreEndpoints();
 
 app.Run();
 

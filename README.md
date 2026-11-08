@@ -64,6 +64,15 @@ the response. These are single-call timings at the API boundary, not benchmarks
 and not algorithm comparisons. See [docs/api.md](docs/api.md) for
 request/response contracts, error behavior, and local run instructions.
 
+## Experiment UI
+
+The API also serves a small experiment UI from its own origin. Run
+`dotnet run --project src/JsonSchemaSimilarity.Api` and open
+http://localhost:5080/ (the `http` launch profile). The page lets you edit two
+schemas, choose an algorithm, fingerprint each side, compare them, and optionally
+show size and timing metrics. The metrics are single-call timings, not a
+benchmark.
+
 ## Building and Testing
 
 Run the following from the repository root:

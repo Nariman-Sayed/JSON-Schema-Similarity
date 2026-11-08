@@ -173,3 +173,6 @@ section 6.
   about the quality of your similarity results — the tests check the software
   contract, not whether the scores measure JSON Schema similarity. That is a
   research question, validated separately.
+- **The MinHash example.** The repository registers `"minhash"` as a worked
+  example of the plug-in path described in this guide. Being registered does not
+  mean that MinHash was selected as the project's algorithm.

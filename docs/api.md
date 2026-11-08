@@ -7,12 +7,14 @@ become clearer.
 ## 1. Purpose and Scope
 
 `JsonSchemaSimilarity.Api` is a minimal ASP.NET Core Web API that exposes the
-current Core workflow over HTTP through three operations:
+current Core workflow over HTTP:
 
 1. Fingerprint a schema.
 2. Compare two schemas, using the current fingerprinting and similarity
    abstractions.
 3. List the registered algorithms.
+4. Fingerprint a schema once and store the fingerprint.
+5. Retrieve, delete, and compare stored fingerprints by identifier.
 
 The API validates the HTTP boundary, constructs Core input objects, and maps Core
 results to HTTP responses. It contains no algorithm logic and delegates to
@@ -21,9 +23,11 @@ dependency injection. The current registrations are the fake implementations
 (`FakeFingerprinter`, `FakeSimilarityComparer`); they are development and test
 placeholders, not research algorithms.
 
-Out of scope for this slice: persistence, authentication, caching, background
+Out of scope for this slice: durable persistence beyond the process, a list
+endpoint for stored fingerprints, authentication, caching, background
 processing, a real JSON Schema parser or validator, and real similarity
-algorithms.
+algorithms. The fingerprint store is in-memory and process-local; entries are
+lost on restart.
 
 ## 2. Endpoints
 
@@ -140,7 +144,7 @@ No request body. Success response `200 OK`:
 ```json
 {
   "default": "fake",
-  "algorithms": ["fake"]
+  "algorithms": ["fake", "minhash"]
 }
 ```
 
@@ -158,6 +162,123 @@ checks) and returns `200 OK` with the default plain-text body `Healthy`. It does
 not exercise the similarity workflow and accepts only `GET`; other methods are
 rejected with `405 Method Not Allowed`.
 
+### 2.4 Stored fingerprints
+
+The API can fingerprint a schema once, keep the fingerprint in an in-memory
+store, and later compare stored fingerprints by identifier. The store is
+process-local and not durable: entries are lost on restart. It never stores the
+schema text.
+
+#### 2.4.1 Store a fingerprint
+
+`POST /api/similarity/fingerprints`
+
+Request body:
+
+```json
+{
+  "schema": "{\"type\":\"object\"}",
+  "algorithm": "fake"
+}
+```
+
+- `schema` (string, required): the schema as raw text; non-empty.
+- `algorithm` (string, optional): name of the algorithm to use. Defaults to
+  `"fake"` when omitted (or null/empty/whitespace). Matching is case-insensitive,
+  and the name is stored as supplied after defaulting.
+- `includeMetrics` is accepted through the shared request type but is not used by
+  the store endpoints.
+
+Success response `201 Created` with a `Location` header pointing at the stored
+entry:
+
+```json
+{
+  "id": "3f1c2b4a-5d6e-4f70-8a91-0b2c3d4e5f60",
+  "algorithm": "fake",
+  "representation": "fake-fnv1a:9abfc9b4",
+  "createdUtc": "2026-11-06T12:00:00+00:00"
+}
+```
+
+- `id` (GUID): the server-generated identifier.
+- `algorithm` (string): the algorithm name stored with the entry.
+- `representation` (string): the fingerprint's textual representation.
+- `createdUtc` (timestamp): the UTC creation time.
+
+Storing the same schema twice creates two independent entries with different
+identifiers.
+
+#### 2.4.2 Retrieve a stored fingerprint
+
+`GET /api/similarity/fingerprints/{id:guid}`
+
+Returns `200 OK` with the same body shape as the store response, or `404 Not
+Found` when the identifier is unknown. A path segment that is not a GUID does
+not match the route and also returns `404 Not Found`.
+
+#### 2.4.3 Delete a stored fingerprint
+
+`DELETE /api/similarity/fingerprints/{id:guid}`
+
+Returns `204 No Content` when the entry existed, or `404 Not Found` when it did
+not. Deleting an entry frees its capacity and size budget.
+
+#### 2.4.4 Compare stored fingerprints
+
+`POST /api/similarity/fingerprints/compare`
+
+Request body:
+
+```json
+{
+  "leftId": "3f1c2b4a-5d6e-4f70-8a91-0b2c3d4e5f60",
+  "rightId": "8a7b6c5d-4e3f-4a2b-9c1d-0e1f2a3b4c5d"
+}
+```
+
+Success response `200 OK`:
+
+```json
+{
+  "score": 100,
+  "algorithm": "fake"
+}
+```
+
+The endpoint uses the comparer registered for the stored algorithm and does not
+fingerprint either schema again. Both entries must use the same algorithm,
+compared case-insensitively; otherwise the response is `422 Unprocessable
+Entity` and the Problem Details detail names both identifiers and algorithms.
+An unknown identifier returns `404 Not Found`. If the stored algorithm is no
+longer registered, the response is also `422 Unprocessable Entity`.
+
+#### 2.4.5 Store limits
+
+The store has three configurable limits, with these defaults:
+
+| Limit | Default | Meaning |
+| --- | --- | --- |
+| `MaxEntries` | 1,000 | Maximum number of stored entries. |
+| `MaxTotalBytes` | 64 MiB | Maximum summed UTF-8 byte count of all representations. |
+| `MaxEntryBytes` | 2 MiB | Maximum UTF-8 byte count of one representation. |
+
+Sizes are the UTF-8 byte counts of the textual representations, not in-memory
+or storage measurements. A full store returns `503 Service Unavailable` with
+Problem Details title `"Fingerprint store is full"`; an entry above the
+per-entry limit returns `413 Payload Too Large`. Existing entries are never
+evicted. There is no list endpoint for stored fingerprints in this slice.
+
+### 2.5 Experiment UI
+
+`GET /` serves a small experiment page from the API's own origin. It has two
+schema editors, an algorithm selector filled from `GET
+/api/similarity/algorithms`, example pairs, fingerprint and compare actions, and
+an optional size/timing display. The metrics are single-call timings, not a
+benchmark. Run `dotnet run --project src/JsonSchemaSimilarity.Api` and open
+http://localhost:5080/ (the `http` launch profile). The UI uses only same-origin
+requests and has no external dependencies.
+
 ## 3. Error Behavior
 
 All error responses use Problem Details (`application/problem+json`, RFC 7807).
@@ -172,6 +293,11 @@ Stack traces, secrets, and internal exception details are never returned.
 | Schema input failure from Core (`SchemaInputError`, currently `EmptyInput`) | `400 Bad Request` | Mapped from the Core result. |
 | Unknown `algorithm` name | `400 Bad Request` | Problem Details with title "Unknown algorithm"; detail lists the available names. |
 | Comparison failure from Core (`SimilarityError.IncompatibleFingerprints`) | `422 Unprocessable Entity` | The fingerprints cannot be compared by the configured comparer. |
+| Stored fingerprint id not found (`GET`, `DELETE`, or compare) | `404 Not Found` | Problem Details title `"Fingerprint not found"`. |
+| Malformed stored fingerprint id | `404 Not Found` | The `{id:guid}` route constraint does not match. |
+| Compare stored fingerprints from different algorithms | `422 Unprocessable Entity` | Problem Details title `"Incompatible fingerprints"`; detail names both ids and algorithms. |
+| Stored fingerprint representation exceeds the per-entry limit | `413 Payload Too Large` | Problem Details title `"Fingerprint too large"`. |
+| Fingerprint store is full | `503 Service Unavailable` | Problem Details title `"Fingerprint store is full"`. |
 | Unknown route | `404 Not Found` | Problem Details via status code pages. |
 | `GET` on a `POST`-only route | `405 Method Not Allowed` | Framework default Problem Details; the response advertises the allowed method in the `Allow` header (for example `Allow: POST`). |
 | `POST` on a `GET`-only route | `405 Method Not Allowed` | Framework default Problem Details; the response advertises the allowed method in the `Allow` header (for example `Allow: GET`). |
