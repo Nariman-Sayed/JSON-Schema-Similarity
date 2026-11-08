@@ -53,6 +53,8 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapHealthChecks("/health")
     .WithMetadata(new HttpMethodMetadata(new[] { HttpMethods.Get }));

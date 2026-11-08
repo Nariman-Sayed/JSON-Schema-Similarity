@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Schema Similarity Experiment</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>JSON Schema Similarity Experiment</h1>
+    <p class="subtitle">
+      Fingerprint schemas and compare their fingerprints with the algorithms
+      registered by the API. This is an experimental tool, not a benchmark.
+    </p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Experiment settings">
+      <div class="field">
+        <label for="algorithm-select">Algorithm</label>
+        <select id="algorithm-select">
+          <option value="">Loading algorithms…</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="example-select">Example pair</label>
+        <select id="example-select">
+          <option value="identical">Identical schemas</option>
+          <option value="reordered">Reordered properties</option>
+          <option value="changed-minimum">Changed minimum constraint</option>
+          <option value="renamed-property">Renamed property</option>
+        </select>
+      </div>
+
+      <div class="field field-inline">
+        <input type="checkbox" id="include-metrics">
+        <label for="include-metrics">
+          Include size and timing
+          <span class="hint">single-call timings, not a benchmark</span>
+        </label>
+      </div>
+
+      <p id="fake-note" class="notice" hidden>
+        Experimental tool. The fake algorithm is a placeholder; its scores say
+        nothing about real similarity.
+      </p>
+    </section>
+
+    <section class="editors" aria-label="Schema editors">
+      <div class="editor">
+        <label for="left-schema">Left schema</label>
+        <textarea id="left-schema" spellcheck="false"></textarea>
+      </div>
+      <div class="editor">
+        <label for="right-schema">Right schema</label>
+        <textarea id="right-schema" spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="Actions">
+      <button type="button" id="fingerprint-left">Fingerprint left</button>
+      <button type="button" id="fingerprint-right">Fingerprint right</button>
+      <button type="button" id="compare" class="primary">Compare</button>
+    </section>
+
+    <section id="output" aria-live="polite" aria-label="Results">
+      <p id="error-output" class="notice error" hidden></p>
+
+      <div class="results">
+        <section class="result">
+          <h2>Left fingerprint</h2>
+          <pre id="left-fingerprint">Not fingerprinted yet.</pre>
+          <button type="button" id="left-show-all" class="link-button" hidden>Show all</button>
+          <pre id="left-metrics" class="metrics" hidden></pre>
+        </section>
+
+        <section class="result">
+          <h2>Right fingerprint</h2>
+          <pre id="right-fingerprint">Not fingerprinted yet.</pre>
+          <button type="button" id="right-show-all" class="link-button" hidden>Show all</button>
+          <pre id="right-metrics" class="metrics" hidden></pre>
+        </section>
+      </div>
+
+      <section class="result comparison">
+        <h2>Comparison</h2>
+        <p>Score: <span id="result-score">-</span></p>
+        <pre id="result-metrics" hidden></pre>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
