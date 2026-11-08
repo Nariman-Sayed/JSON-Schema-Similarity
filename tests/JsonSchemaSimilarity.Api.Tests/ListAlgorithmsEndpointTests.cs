@@ -39,7 +39,7 @@ public class ListAlgorithmsEndpointTests : IClassFixture<WebApplicationFactory<P
             await response.Content.ReadFromJsonAsync<ListAlgorithmsResponse>();
         Assert.NotNull(body);
         Assert.Equal("fake", body!.Default);
-        Assert.Equal(new[] { "fake" }, body.Algorithms);
+        Assert.Equal(new[] { "fake", "minhash" }, body.Algorithms);
     }
 
     [Fact]

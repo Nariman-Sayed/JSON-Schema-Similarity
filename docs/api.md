@@ -144,7 +144,7 @@ No request body. Success response `200 OK`:
 ```json
 {
   "default": "fake",
-  "algorithms": ["fake"]
+  "algorithms": ["fake", "minhash"]
 }
 ```
 
@@ -268,6 +268,16 @@ or storage measurements. A full store returns `503 Service Unavailable` with
 Problem Details title `"Fingerprint store is full"`; an entry above the
 per-entry limit returns `413 Payload Too Large`. Existing entries are never
 evicted. There is no list endpoint for stored fingerprints in this slice.
+
+### 2.5 Experiment UI
+
+`GET /` serves a small experiment page from the API's own origin. It has two
+schema editors, an algorithm selector filled from `GET
+/api/similarity/algorithms`, example pairs, fingerprint and compare actions, and
+an optional size/timing display. The metrics are single-call timings, not a
+benchmark. Run `dotnet run --project src/JsonSchemaSimilarity.Api` and open
+http://localhost:5080/ (the `http` launch profile). The UI uses only same-origin
+requests and has no external dependencies.
 
 ## 3. Error Behavior
 
