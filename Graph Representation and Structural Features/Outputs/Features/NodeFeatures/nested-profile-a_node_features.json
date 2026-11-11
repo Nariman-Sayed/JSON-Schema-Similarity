@@ -1,0 +1,89 @@
+{
+  "schema_id": "nested-profile-a",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->object",
+        "edge:object->unspecified",
+        "edge_property:profile",
+        "node:object",
+        "optional:profile",
+        "property:profile",
+        "property_edge:profile:object->object",
+        "relationship:additionalProperties",
+        "relationship:extends",
+        "root_reference:object"
+      ],
+      "feature_count": 11
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_count": 1
+    },
+    {
+      "node_id": "2",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->object",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_property:contact",
+        "edge_property:displayName",
+        "node:object",
+        "optional:contact",
+        "optional:displayName",
+        "property:contact",
+        "property:displayName",
+        "property_edge:contact:object->object",
+        "property_edge:displayName:object->string",
+        "relationship:additionalProperties",
+        "relationship:extends"
+      ],
+      "feature_count": 15
+    },
+    {
+      "node_id": "3",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_property:email",
+        "node:object",
+        "optional:email",
+        "property:email",
+        "property_edge:email:object->string",
+        "relationship:additionalProperties",
+        "relationship:extends"
+      ],
+      "feature_count": 10
+    },
+    {
+      "node_id": "4",
+      "node_type": "string",
+      "features": [
+        "constraint:format=\"email\"",
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_count": 3
+    },
+    {
+      "node_id": "5",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_count": 2
+    }
+  ]
+}

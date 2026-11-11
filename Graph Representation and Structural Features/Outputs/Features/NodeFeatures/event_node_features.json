@@ -1,0 +1,72 @@
+{
+  "schema_id": "event",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->array",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_property:attendees",
+        "edge_property:startsAt",
+        "edge_property:title",
+        "node:object",
+        "optional:attendees",
+        "optional:startsAt",
+        "optional:title",
+        "property:attendees",
+        "property:startsAt",
+        "property:title",
+        "property_edge:attendees:object->array",
+        "property_edge:startsAt:object->string",
+        "property_edge:title:object->string",
+        "relationship:additionalProperties",
+        "relationship:extends",
+        "root_reference:object"
+      ],
+      "feature_count": 20
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_count": 1
+    },
+    {
+      "node_id": "2",
+      "node_type": "array",
+      "features": [
+        "constraint:items={\"$ref\": \"#/definitions/3\"}",
+        "constraint:minItems=0",
+        "constraint:uniqueItems=false",
+        "edge:array->string",
+        "node:array",
+        "relationship:items"
+      ],
+      "feature_count": 6
+    },
+    {
+      "node_id": "3",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_count": 2
+    },
+    {
+      "node_id": "4",
+      "node_type": "string",
+      "features": [
+        "constraint:format=\"date-time\"",
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_count": 3
+    }
+  ]
+}

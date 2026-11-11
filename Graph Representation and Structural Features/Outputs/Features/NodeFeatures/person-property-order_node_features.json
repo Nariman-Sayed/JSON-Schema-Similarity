@@ -1,0 +1,54 @@
+{
+  "schema_id": "person-property-order",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->integer",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_property:age",
+        "edge_property:name",
+        "node:object",
+        "optional:age",
+        "optional:name",
+        "property:age",
+        "property:name",
+        "property_edge:age:object->integer",
+        "property_edge:name:object->string",
+        "relationship:additionalProperties",
+        "relationship:extends",
+        "root_reference:object"
+      ],
+      "feature_count": 16
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_count": 1
+    },
+    {
+      "node_id": "2",
+      "node_type": "integer",
+      "features": [
+        "constraint:divisibleBy=1",
+        "node:integer"
+      ],
+      "feature_count": 2
+    },
+    {
+      "node_id": "3",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_count": 2
+    }
+  ]
+}
