@@ -1,0 +1,61 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "extends": [
+    {
+      "$ref": "#/definitions/0"
+    }
+  ],
+  "definitions": {
+    "0": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": false
+        },
+        "startsAt": {
+          "extends": [
+            {
+              "$ref": "#/definitions/4"
+            }
+          ],
+          "required": false
+        },
+        "attendees": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "1": {},
+    "2": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": false,
+      "items": {
+        "$ref": "#/definitions/3"
+      }
+    },
+    "3": {
+      "type": "string",
+      "minLength": 0
+    },
+    "4": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 0
+    }
+  }
+}

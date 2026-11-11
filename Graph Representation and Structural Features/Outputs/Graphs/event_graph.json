@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "object",
+      "properties": {
+        "title": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": false
+        },
+        "startsAt": {
+          "extends": [
+            {
+              "$ref": "#/definitions/4"
+            }
+          ],
+          "required": false
+        },
+        "attendees": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "1",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "2",
+      "type": "array",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minItems": 0,
+        "uniqueItems": false,
+        "items": {
+          "$ref": "#/definitions/3"
+        }
+      }
+    },
+    {
+      "id": "3",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minLength": 0
+      }
+    },
+    {
+      "id": "4",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "format": "date-time",
+        "minLength": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "3",
+      "path": "definitions/0/properties/title/extends/0"
+    },
+    {
+      "source": "0",
+      "target": "4",
+      "path": "definitions/0/properties/startsAt/extends/0"
+    },
+    {
+      "source": "0",
+      "target": "2",
+      "path": "definitions/0/properties/attendees/extends/0"
+    },
+    {
+      "source": "0",
+      "target": "1",
+      "path": "definitions/0/additionalProperties"
+    },
+    {
+      "source": "2",
+      "target": "3",
+      "path": "definitions/2/items"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}
