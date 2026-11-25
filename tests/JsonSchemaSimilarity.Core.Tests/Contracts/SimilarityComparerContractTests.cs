@@ -12,9 +12,15 @@ namespace JsonSchemaSimilarity.Core.Tests.Contracts;
 /// inclusive, and fingerprints that do not share a comparable representation
 /// fail with <see cref="SimilarityError.IncompatibleFingerprints"/>.
 ///
-/// Deliberately NOT asserted here: the meaning of a score, symmetry or any other
-/// mathematical property of the comparison, and null-argument behaviour. These
-/// are undocumented or explicitly undecided (docs/contracts.md, section 3).
+/// One score property is asserted in addition to the documented range:
+/// comparing a fingerprint with itself returns the maximum score. This is a
+/// software-facing expectation for implementations that join these contract
+/// tests, not a claim about scores of different schemas.
+///
+/// Deliberately NOT asserted here: the meaning of a score for different
+/// fingerprints, symmetry or any other mathematical property of the comparison,
+/// and null-argument behaviour. These are undocumented or explicitly undecided
+/// (docs/contracts.md, section 3).
 ///
 /// To test a new implementation, derive a small sealed subclass that overrides
 /// <see cref="CreateFingerprinter"/> and <see cref="CreateComparer"/>; xUnit runs
@@ -72,6 +78,23 @@ public abstract class SimilarityComparerContractTests
         Assert.Null(result.Error);
         Assert.NotNull(result.Score);
         Assert.InRange(result.Score.Value, SimilarityResult.MinimumScore, SimilarityResult.MaximumScore);
+    }
+
+    [Fact]
+    public void Compare_FingerprintComparedWithItself_ReturnsMaximumScore()
+    {
+        // One fingerprint compared with itself: the maximum score. This uses a
+        // single fingerprint instance for both sides, so it holds even when a
+        // comparer treats equal-value fingerprints as unequal.
+        ISimilarityComparer comparer = CreateComparer();
+        (Fingerprint fingerprint, _) = CreateCompatibleFingerprints();
+
+        SimilarityResult result = comparer.Compare(fingerprint, fingerprint);
+
+        Assert.True(result.IsSuccess);
+        Assert.Null(result.Error);
+        Assert.NotNull(result.Score);
+        Assert.Equal(SimilarityResult.MaximumScore, result.Score);
     }
 
     [Theory]
