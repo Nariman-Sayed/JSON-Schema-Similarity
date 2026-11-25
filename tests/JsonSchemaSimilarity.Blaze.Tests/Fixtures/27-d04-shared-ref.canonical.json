@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "minProperties": 0,
+  "properties": {
+    "home": {
+      "$ref": "#/definitions/address"
+    },
+    "work": {
+      "$ref": "#/definitions/address"
+    }
+  },
+  "patternProperties": {},
+  "additionalProperties": true,
+  "definitions": {
+    "address": {
+      "type": "object",
+      "minProperties": 0,
+      "properties": {
+        "city": {
+          "type": "string",
+          "minLength": 0
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": true
+    }
+  }
+}

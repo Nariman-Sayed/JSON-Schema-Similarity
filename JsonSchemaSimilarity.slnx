@@ -1,11 +1,13 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/JsonSchemaSimilarity.Api/JsonSchemaSimilarity.Api.csproj" />
+    <Project Path="src/JsonSchemaSimilarity.Blaze/JsonSchemaSimilarity.Blaze.csproj" />
     <Project Path="src/JsonSchemaSimilarity.Cli/JsonSchemaSimilarity.Cli.csproj" />
     <Project Path="src/JsonSchemaSimilarity.Core/JsonSchemaSimilarity.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/JsonSchemaSimilarity.Api.Tests/JsonSchemaSimilarity.Api.Tests.csproj" />
+    <Project Path="tests/JsonSchemaSimilarity.Blaze.Tests/JsonSchemaSimilarity.Blaze.Tests.csproj" />
     <Project Path="tests/JsonSchemaSimilarity.Cli.Tests/JsonSchemaSimilarity.Cli.Tests.csproj" />
     <Project Path="tests/JsonSchemaSimilarity.Core.Tests/JsonSchemaSimilarity.Core.Tests.csproj" />
   </Folder>
