@@ -148,3 +148,70 @@ makes no benchmark or similarity-quality claim.
 1. What node serialization format and version should the .NET layer consume?
 2. How should edge labels, `required`, shared nodes, and cycles be represented?
 3. Which draft-specific normalizations are required?
+
+## 7. Process based wrapper in .NET
+
+**FACT** - A process based wrapper now exists as a class library,
+`src/JsonSchemaSimilarity.Blaze` (net10.0, with a project reference to Core
+only). Core and the API are unchanged. The library contains:
+
+- `IBlazeCanonicalizer.Canonicalize(string schemaJson)`, which returns a
+  `BlazeCanonicalizationResult` with the canonical JSON text, the detected
+  `$schema` value as written in the input, and the `BlazeCommit` text from the
+  options when it was set.
+- `BlazeCanonicalizerOptions` with `ExecutablePath`, an `Arguments` template
+  (default `{input}`, where `{input}` is replaced by the quoted path of the
+  schema file the runner writes), a `Timeout` (default 30 seconds),
+  `SupportedDrafts` (default Draft 3 and Draft 4, following Juan's report about
+  Blaze `main`), and an optional `BlazeCommit`.
+- `IProcessRunner` with a real implementation that writes the schema text to a
+  temporary file, starts the executable, captures standard output and standard
+  error, applies the timeout, kills the process on timeout, and deletes the
+  temporary file. Unit tests use a fake runner.
+- Typed exceptions deriving from `BlazeException`: `UnsupportedDraftException`
+  (the `$schema` member is missing or declares an unsupported draft; the
+  message names the detected value, or states that the `$schema` is missing,
+  and lists the supported drafts), `InvalidSchemaException` (the text is not
+  JSON, or the JSON root is not an object), `BlazeNotFoundException`,
+  `BlazeFailedException` (carries the exit code and standard error), and
+  `BlazeTimeoutException`.
+- `CanonicalizingFingerprinter`, a decorator over `IFingerprinter`. It
+  canonicalizes first and passes the canonical JSON text, not the original
+  text, to an inner fingerprinter. `BlazeException` instances are not mapped to
+  `FingerprintResult`, because `SchemaInputError` currently has one value
+  (`EmptyInput`) and Core stays unchanged. The exceptions propagate to the
+  caller.
+
+**FACT** - The command shape follows `run_all.sh`: the canonicalize binary is
+called with one argument, the path of a schema file, and the canonical JSON is
+read from standard output. No command line flags are assumed. The argument
+template is configurable through the options.
+
+**FACT** - Draft detection reads the `$schema` member of the input document,
+ignores a trailing `#`, and treats `http` and `https` the same. A missing or
+non string `$schema` raises `UnsupportedDraftException`, and the message states
+that the `$schema` is missing.
+
+**FACT** - The end-to-end tests feed copies of the `01-basic`, `21-draft04`,
+and `27-d04-shared-ref` input and `.canonical.json` pairs from
+`docs/research/blaze-canonicalization/schemas/` through the fake runner. The
+canonical copies were produced by the Blaze `canonicalize` tool at commit
+`a5a019a` (`BLAZE_COMMIT.txt`). The end-to-end tests pair the decorator with
+the MinHash worked example from Core and assert success and determinism only.
+
+**FACT** - Juan offered a fallback if the wrapper cannot be used: a
+`canonicalize` command in his CLI. This fallback is not implemented.
+
+**PROPOSAL** - Not tested yet: the wrapper against the real Blaze binary. The
+test for the real binary runs only when the environment variable
+`JSS_BLAZE_PATH` is set to the canonicalize binary, and it asserts success and
+determinism only.
+
+**PROPOSAL** - Not recorded yet: the pinned Blaze commit after the checkout is
+moved to `main` and re-run, and the table of drafts Menna is preparing. The
+`SupportedDrafts` default follows Juan's report (Draft 3 and Draft 4 on
+`main`, Draft 6 in a pull request) and can be changed through the options.
+
+**PROPOSAL** - Nothing beyond the wrapper is decided. How the wrapper reaches
+the request path, which drafts the experiments target, and the node
+serialization contract remain open (sections 2 to 6).
