@@ -1,20 +1,21 @@
+
 import csv
 import json
-import sys
 import time
 import importlib.util
 from pathlib import Path
 from itertools import combinations
 
-
 REPO = Path(r"D:\grad\JSON-Schema-Similarity")
 SCHEMA_DIR = Path(r"D:\grad\schemastore\src\schemas\json")
-PROTOTYPE = REPO / "docs/research/fingerprint-candidates/prototype_fingerprinters.py"
-JACCARD_FILE = Path(__file__).parent / "src/baselines/jaccard.js"
+
+PROTOTYPE = (
+    REPO
+    / "docs/research/fingerprint-candidates/prototype_fingerprinters.py"
+)
+
 OUT = Path(__file__).parent / "results/schemastore"
-
 OUT.mkdir(parents=True, exist_ok=True)
-
 
 spec = importlib.util.spec_from_file_location("prototype", PROTOTYPE)
 prototype = importlib.util.module_from_spec(spec)
@@ -25,68 +26,266 @@ MinHash = prototype.MinHashFingerprinter
 SimHash = prototype.SimHashFingerprinter
 LSH = prototype.MinHashLSH
 
-
 def extract_features(schema):
     nodes = set()
     edges = set()
     constraints = set()
 
+    constraint_keys = {
+        "minLength", "maxLength",
+        "minimum", "maximum",
+        "exclusiveMinimum", "exclusiveMaximum",
+        "multipleOf",
+        "minItems", "maxItems", "uniqueItems",
+        "minProperties", "maxProperties",
+        "minContains", "maxContains",
+        "pattern", "format",
+        "enum", "const",
+        "$ref", "$dynamicRef",
+        "contentEncoding", "contentMediaType"
+    }
+
+    ignored_annotations = {
+        "$schema", "$id", "$anchor", "$dynamicAnchor",
+        "title", "description", "$comment",
+        "examples", "default", "deprecated",
+        "readOnly", "writeOnly"
+    }
+
+    named_schema_keys = {
+        "properties",
+        "patternProperties",
+        "$defs",
+        "definitions",
+        "dependentSchemas"
+    }
+
+    single_schema_keys = {
+        "additionalItems",
+        "additionalProperties",
+        "unevaluatedProperties",
+        "unevaluatedItems",
+        "contains",
+        "propertyNames",
+        "not",
+        "if",
+        "then",
+        "else",
+        "contentSchema"
+    }
+
+    multiple_schema_keys = {
+        "allOf",
+        "anyOf",
+        "oneOf",
+        "prefixItems"
+    }
+
+    def add_constraint(path, key, value):
+        if key == "enum" and isinstance(value, list):
+            value = sorted(
+                value,
+                key=lambda x: json.dumps(
+                    x,
+                    sort_keys=True,
+                    ensure_ascii=False
+                )
+            )
+
+        serialized = json.dumps(
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False
+        )
+
+        constraints.add(
+            f"constraint:{path}:{key}:{serialized}"
+        )
+
     def visit(current, path="$", parent_type=None):
+
+        if isinstance(current, bool):
+            typ = f"boolean-schema:{current}"
+
+            nodes.add(f"node:{path}:{typ}")
+
+            if parent_type is not None:
+                edges.add(
+                    f"edge:{parent_type}->{path}:{typ}"
+                )
+
+            return
+
         if not isinstance(current, dict):
             return
 
-        typ = current.get("type") or "any"
+        typ = current.get("type", "any")
+
+        if isinstance(typ, list):
+            typ = "|".join(sorted(str(t) for t in typ))
+
         nodes.add(f"node:{path}:{typ}")
 
         if parent_type is not None:
             edges.add(f"edge:{parent_type}->{path}:{typ}")
 
-        constraint_keys = [
-            "minLength", "maxLength", "minimum", "maximum",
-            "exclusiveMinimum", "exclusiveMaximum", "minItems",
-            "maxItems", "minProperties", "maxProperties",
-            "pattern", "format", "enum", "const"
-        ]
-
         for key in constraint_keys:
             if key in current:
-                value = json.dumps(
-                    current[key], separators=(",", ":"), ensure_ascii=False
-                )
-                constraints.add(f"constraint:{path}:{key}:{value}")
+                add_constraint(path, key, current[key])
 
         if isinstance(current.get("required"), list):
-            for name in current["required"]:
-                constraints.add(f"required:{path}:{name}")
+            for name in sorted(current["required"]):
+                constraints.add(
+                    f"required:{path}:{name}"
+                )
 
-        if isinstance(current.get("properties"), dict):
-            for name, child in current["properties"].items():
-                child_path = f"{path}.{name}"
-                nodes.add(f"property:{child_path}")
-                edges.add(f"property-edge:{path}->{child_path}")
-                visit(child, child_path, typ)
+        if isinstance(current.get("dependentRequired"), dict):
+            for name, required in sorted(
+                current["dependentRequired"].items()
+            ):
+                if isinstance(required, list):
+                    for dependency in sorted(required):
+                        constraints.add(
+                            f"dependent-required:{path}:"
+                            f"{name}:{dependency}"
+                        )
 
-        if isinstance(current.get("items"), dict):
-            child_path = f"{path}[]"
-            nodes.add(f"items:{child_path}")
-            edges.add(f"items-edge:{path}->{child_path}")
-            visit(current["items"], child_path, typ)
+        for key in named_schema_keys:
+            value = current.get(key)
 
-        for key in ("$defs", "definitions"):
-            if isinstance(current.get(key), dict):
-                for name, child in current[key].items():
-                    child_path = f"{path}.{key}.{name}"
-                    nodes.add(f"definition:{child_path}")
-                    edges.add(f"definition-edge:{path}->{child_path}")
+            if isinstance(value, dict):
+                for name, child in sorted(value.items()):
+                    child_path = f"{path}.{key}[{name}]"
+
+                    nodes.add(
+                        f"schema-keyword:{child_path}"
+                    )
+
+                    edges.add(
+                        f"schema-edge:{path}->{child_path}"
+                    )
+
                     visit(child, child_path, typ)
 
+        for key in single_schema_keys:
+            if key in current:
+                child = current[key]
+                child_path = f"{path}.{key}"
+
+                nodes.add(
+                    f"schema-keyword:{child_path}"
+                )
+
+                edges.add(
+                    f"schema-edge:{path}->{child_path}"
+                )
+
+                visit(child, child_path, typ)
+
+        for key in multiple_schema_keys:
+            value = current.get(key)
+
+            if isinstance(value, list):
+                children = list(value)
+
+                if key in ("allOf", "anyOf", "oneOf"):
+                    children.sort(
+                        key=lambda child: json.dumps(
+                            child,
+                            sort_keys=True,
+                            ensure_ascii=False
+                        )
+                    )
+
+                for index, child in enumerate(children):
+                    child_path = f"{path}.{key}[{index}]"
+
+                    nodes.add(
+                        f"schema-keyword:{child_path}"
+                    )
+
+                    edges.add(
+                        f"schema-edge:{path}->{child_path}"
+                    )
+
+                    visit(child, child_path, typ)
+
+        if isinstance(current.get("items"), list):
+            for index, child in enumerate(current["items"]):
+                child_path = f"{path}.items[{index}]"
+
+                nodes.add(
+                    f"schema-keyword:{child_path}"
+                )
+
+                edges.add(
+                    f"schema-edge:{path}->{child_path}"
+                )
+
+                visit(child, child_path, typ)
+
+        dependencies = current.get("dependencies")
+
+        if isinstance(dependencies, dict):
+            for name, dependency in sorted(dependencies.items()):
+                child_path = f"{path}.dependencies[{name}]"
+
+                if isinstance(dependency, dict) or isinstance(
+                    dependency, bool
+                ):
+                    nodes.add(
+                        f"schema-keyword:{child_path}"
+                    )
+
+                    edges.add(
+                        f"schema-edge:{path}->{child_path}"
+                    )
+
+                    visit(dependency, child_path, typ)
+
+                elif isinstance(dependency, list):
+                    for required_name in sorted(dependency):
+                        constraints.add(
+                            f"dependency:{path}:{name}:{required_name}"
+                        )
+
+        handled = (
+            constraint_keys
+            | ignored_annotations
+            | named_schema_keys
+            | single_schema_keys
+            | multiple_schema_keys
+            | {
+                "required",
+                "dependentRequired",
+                "dependencies",
+                "type"
+            }
+        )
+
+        for key, value in current.items():
+            if key in handled:
+                continue
+
+            if (
+                isinstance(value, (str, int, float, bool))
+                or value is None
+            ):
+                add_constraint(path, key, value)
+
     visit(schema)
+
     return nodes, edges, constraints
 
 
 def jaccard(a, b):
     union = len(a | b)
-    return len(a & b) / union if union else 1.0
+
+    if union == 0:
+        return 1.0
+
+    return len(a & b) / union
 
 
 def weighted_jaccard(a, b):
@@ -97,15 +296,17 @@ def weighted_jaccard(a, b):
     edge_score = jaccard(ae, be)
 
     if not ac and not bc:
-        return (0.5 * node_score + 0.3 * edge_score) / 0.8
+        return (
+            0.5 * node_score + 0.3 * edge_score
+        ) / 0.8
 
     constraint_score = jaccard(ac, bc)
+
     return (
         0.5 * node_score
         + 0.3 * edge_score
         + 0.2 * constraint_score
     )
-
 
 
 print("Loading SchemaStore schemas...")
@@ -116,7 +317,9 @@ for path in sorted(SCHEMA_DIR.glob("*.json")):
     try:
         with path.open("r", encoding="utf-8") as f:
             schema = json.load(f)
+
         schemas.append((path.name, schema))
+
     except Exception as exc:
         print(f"Skipped {path.name}: {exc}")
 
@@ -126,7 +329,7 @@ if len(schemas) < 2:
     raise RuntimeError("Not enough schemas were loaded.")
 
 
-print("Generating features and fingerprints...")
+print("\nGenerating features and fingerprints...")
 
 minhash = MinHash(num_perm=128)
 simhash = SimHash(bit_length=128)
@@ -134,6 +337,7 @@ simhash = SimHash(bit_length=128)
 prepared = []
 
 for name, schema in schemas:
+
     tokens = tokenize(schema)
 
     prepared.append({
@@ -143,8 +347,9 @@ for name, schema in schemas:
         "simhash": simhash.generate(tokens)
     })
 
+print(f"Prepared {len(prepared)} schemas.")
 
-print("Calculating LSH candidates...")
+print("\nCalculating LSH candidates...")
 
 lsh = LSH(b=16, r=8)
 
@@ -153,10 +358,22 @@ for item in prepared:
 
 candidates = lsh.get_candidate_pairs()
 
-total_pairs = len(prepared) * (len(prepared) - 1) // 2
+total_pairs = (
+    len(prepared) * (len(prepared) - 1) // 2
+)
+
 avoided = total_pairs - len(candidates)
 
-print("Comparing all unique pairs...")
+reduction = (
+    avoided / total_pairs * 100
+    if total_pairs
+    else 0
+)
+
+print("LSH candidate generation completed.")
+
+
+print("\nComparing all unique pairs...")
 
 rankings = {
     "Weighted Jaccard": [],
@@ -168,15 +385,21 @@ start_time = time.time()
 count = 0
 
 for a, b in combinations(prepared, 2):
+
     scores = {
         "Weighted Jaccard": weighted_jaccard(
-            a["features"], b["features"]
+            a["features"],
+            b["features"]
         ),
+
         "MinHash-128": minhash.compare(
-            a["minhash"], b["minhash"]
+            a["minhash"],
+            b["minhash"]
         ),
+
         "SimHash-128": simhash.compare(
-            a["simhash"], b["simhash"]
+            a["simhash"],
+            b["simhash"]
         )
     }
 
@@ -190,36 +413,61 @@ for a, b in combinations(prepared, 2):
     count += 1
 
     if count % 50000 == 0:
-        print(f"Compared {count:,} / {total_pairs:,} pairs")
+        print(
+            f"Compared {count:,} / {total_pairs:,} pairs"
+        )
 
 for algorithm in rankings:
     rankings[algorithm].sort(
-        key=lambda item: item["score"], reverse=True
+        key=lambda item: item["score"],
+        reverse=True
     )
 
-print(f"Comparison completed in {time.time() - start_time:.2f} seconds.")
+elapsed = time.time() - start_time
 
+print(
+    f"Comparison completed in {elapsed:.2f} seconds."
+)
+
+
+print("\nExporting ranking CSV files...")
 
 for algorithm, results in rankings.items():
+
     filename = algorithm.lower().replace(" ", "-")
 
     for limit in (20, 1000):
+
         output_file = OUT / f"{filename}-top{limit}.csv"
 
         with output_file.open(
-            "w", newline="", encoding="utf-8-sig"
+            "w",
+            newline="",
+            encoding="utf-8-sig"
         ) as f:
+
             writer = csv.DictWriter(
                 f,
-                fieldnames=["rank", "schema_a", "schema_b", "score"]
+                fieldnames=[
+                    "rank",
+                    "schema_a",
+                    "schema_b",
+                    "score"
+                ]
             )
+
             writer.writeheader()
 
-            for rank, result in enumerate(results[:limit], 1):
-                writer.writerow({"rank": rank, **result})
+            for rank, result in enumerate(
+                results[:limit], 1
+            ):
+                writer.writerow({
+                    "rank": rank,
+                    **result
+                })
 
 
-review_pairs = {}
+print("\nPreparing manual-review CSV...")
 
 score_columns = {
     "Weighted Jaccard": "weighted_jaccard_score",
@@ -227,43 +475,93 @@ score_columns = {
     "SimHash-128": "simhash_score"
 }
 
+pair_scores = {}
+
 for algorithm, results in rankings.items():
+
+    pair_scores[algorithm] = {}
+
+    for result in results:
+
+        pair = tuple(sorted((
+            result["schema_a"],
+            result["schema_b"]
+        )))
+
+        pair_scores[algorithm][pair] = result["score"]
+
+
+review_pairs = {}
+
+for algorithm, results in rankings.items():
+
     for result in results[:20]:
+
         pair = tuple(sorted((
             result["schema_a"],
             result["schema_b"]
         )))
 
         if pair not in review_pairs:
+
             review_pairs[pair] = {
                 "schema_a": pair[0],
                 "schema_b": pair[1],
+
                 "weighted_jaccard_score": "",
                 "minhash_score": "",
                 "simhash_score": "",
+
                 "reviewer_1": "",
                 "reviewer_1_decision": "",
                 "reviewer_1_notes": "",
+
                 "reviewer_2": "",
                 "reviewer_2_decision": "",
                 "reviewer_2_notes": ""
             }
 
-        review_pairs[pair][score_columns[algorithm]] = result["score"]
+
+# Populate all three scores for every selected pair.
+for pair, row in review_pairs.items():
+
+    for algorithm, column in score_columns.items():
+
+        row[column] = pair_scores[algorithm].get(
+            pair, ""
+        )
+
 
 review_file = OUT / "manual-review.csv"
 
 fields = [
-    "schema_a", "schema_b",
-    "weighted_jaccard_score", "minhash_score", "simhash_score",
-    "reviewer_1", "reviewer_1_decision", "reviewer_1_notes",
-    "reviewer_2", "reviewer_2_decision", "reviewer_2_notes"
+    "schema_a",
+    "schema_b",
+
+    "weighted_jaccard_score",
+    "minhash_score",
+    "simhash_score",
+
+    "reviewer_1",
+    "reviewer_1_decision",
+    "reviewer_1_notes",
+
+    "reviewer_2",
+    "reviewer_2_decision",
+    "reviewer_2_notes"
 ]
 
 with review_file.open(
-    "w", newline="", encoding="utf-8-sig"
+    "w",
+    newline="",
+    encoding="utf-8-sig"
 ) as f:
-    writer = csv.DictWriter(f, fieldnames=fields)
+
+    writer = csv.DictWriter(
+        f,
+        fieldnames=fields
+    )
+
     writer.writeheader()
     writer.writerows(review_pairs.values())
 
@@ -272,43 +570,108 @@ summary = {
     "dataset": "SchemaStore",
     "schema_count": len(prepared),
     "total_unique_pairs": total_pairs,
+
     "algorithms": list(rankings.keys()),
+
+    "weighted_jaccard": {
+        "feature_extraction": (
+            "Extended syntactic extraction including "
+            "patternProperties, schema combinators, "
+            "additionalProperties and other schema keywords."
+        ),
+        "weights": {
+            "nodes": 0.5,
+            "edges": 0.3,
+            "constraints": 0.2
+        }
+    },
+
+    "minhash_and_simhash": {
+        "tokenizer": (
+            "Original teammate tokenize_schema_syntactic "
+            "implementation, unchanged."
+        ),
+        "note": (
+            "Its supported schema keywords are limited. "
+            "For example, patternProperties is not traversed "
+            "by the current implementation."
+        )
+    },
+
     "top_pairs_per_algorithm": 20,
     "unique_manual_review_pairs": len(review_pairs),
     "reviewers": 2,
+
     "lsh": {
         "bands": 16,
         "rows_per_band": 8,
         "candidate_pairs": len(candidates),
         "comparisons_avoided": avoided,
-        "reduction_percent": round(
-            avoided / total_pairs * 100, 2
+        "reduction_percent": round(reduction, 2),
+        "recall_measured": False,
+        "note": (
+            "Comparison reduction measures computational "
+            "savings only. SchemaStore has no exhaustive "
+            "ground-truth labels, so candidate recall "
+            "cannot be established from this experiment."
         )
     },
+
     "manual_review_completed": False,
+
     "note": (
-        "SchemaStore pairs are unlabelled. "
-        "Manual review is required before calculating precision."
+        "SchemaStore pairs are unlabelled. The manual-review "
+        "CSV contains the union of each algorithm's top 20 "
+        "pairs and all three scores for each selected pair. "
+        "Two independent reviewers are required before "
+        "calculating Precision@20."
     )
 }
 
-with (OUT / "schemastore-evaluation-summary.json").open(
-    "w", encoding="utf-8"
+summary_file = OUT / "schemastore-evaluation-summary.json"
+
+with summary_file.open(
+    "w",
+    encoding="utf-8"
 ) as f:
+
     json.dump(summary, f, indent=2)
 
 
 print("\n========== SCHEMASTORE EVALUATION COMPLETE ==========")
+
 print("Schemas:", len(prepared))
 print("Total unique pairs:", f"{total_pairs:,}")
+
 print("LSH candidates:", f"{len(candidates):,}")
 print("Comparisons avoided:", f"{avoided:,}")
-print("LSH reduction:", summary["lsh"]["reduction_percent"], "%")
-print("Unique pairs for manual review:", len(review_pairs))
+print("LSH reduction:", f"{reduction:.2f}%")
+
+print(
+    "Unique pairs for manual review:",
+    len(review_pairs)
+)
+
+print(
+    "Comparison time:",
+    f"{elapsed:.2f} seconds"
+)
+
 print("Output folder:", OUT)
 
+print("\nTop scores:")
+
 for algorithm, results in rankings.items():
+
     print(
-        f"{algorithm} top score:",
+        f"{algorithm}:",
         results[0]["score"] if results else "N/A"
     )
+
+print("\nGenerated files:")
+
+for file in sorted(OUT.glob("*")):
+    if file.is_file():
+        print(" -", file.name)
+
+print("\n======================================================")

@@ -7,6 +7,18 @@
     "MinHash-128",
     "SimHash-128"
   ],
+  "weighted_jaccard": {
+    "feature_extraction": "Extended syntactic extraction including patternProperties, schema combinators, additionalProperties and other schema keywords.",
+    "weights": {
+      "nodes": 0.5,
+      "edges": 0.3,
+      "constraints": 0.2
+    }
+  },
+  "minhash_and_simhash": {
+    "tokenizer": "Original teammate tokenize_schema_syntactic implementation, unchanged.",
+    "note": "Its supported schema keywords are limited. For example, patternProperties is not traversed by the current implementation."
+  },
   "top_pairs_per_algorithm": 20,
   "unique_manual_review_pairs": 40,
   "reviewers": 2,
@@ -15,8 +27,10 @@
     "rows_per_band": 8,
     "candidate_pairs": 3507,
     "comparisons_avoided": 529521,
-    "reduction_percent": 99.34
+    "reduction_percent": 99.34,
+    "recall_measured": false,
+    "note": "Comparison reduction measures computational savings only. SchemaStore has no exhaustive ground-truth labels, so candidate recall cannot be established from this experiment."
   },
   "manual_review_completed": false,
-  "note": "SchemaStore pairs are unlabelled. Manual review is required before calculating precision."
+  "note": "SchemaStore pairs are unlabelled. The manual-review CSV contains the union of each algorithm's top 20 pairs and all three scores for each selected pair. Two independent reviewers are required before calculating Precision@20."
 }

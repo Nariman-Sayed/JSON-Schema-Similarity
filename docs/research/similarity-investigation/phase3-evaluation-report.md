@@ -158,28 +158,33 @@ $
 
 All three approaches were used to compare every unique pair.
 
-The highest similarity score observed for each approach was:
+The comparison completed in approximately 107.39 seconds.
 
-| Approach | Highest observed score |
+| Metric | Result |
 |---|---:|
-| Weighted Jaccard | 100% |
-| MinHash-128 | 100% |
-| SimHash-128 | 100% |
+| Number of schemas | 1,033 |
+| Total unique pairs | 533,028 |
+| Comparison time | 107.39 seconds |
+| Weighted Jaccard highest score | 100% |
+| MinHash-128 highest score | 100% |
+| SimHash-128 highest score | 100% |
 
 A 100% score indicates that at least one pair received the maximum score from the respective approach. It does not establish that the algorithms have equivalent ranking quality.
 
 ### 7.2 SchemaStore LSH Results
 
-The same LSH configuration was applied to the 1,033-schema dataset.
+MinHash LSH was also applied to the SchemaStore dataset using 128 permutations, 16 bands, and 8 rows per band.
 
 | Metric | Result |
 |---|---:|
-| Total unique pairs | 533,028 |
-| Candidate pairs | 3,507 |
+| Total possible pairs | 533,028 |
+| LSH candidate pairs | 3,507 |
 | Comparisons avoided | 529,521 |
 | Comparison reduction | 99.34% |
 
-This demonstrates a substantial reduction in the number of candidate comparisons.
+The candidate-generation process retained 3,507 pairs out of the 533,028 possible pairs, representing a potential comparison reduction of 99.34%.
+
+The exhaustive similarity evaluation and LSH candidate-generation experiment were performed separately. Therefore, the comparison reduction represents the potential savings if LSH were used to filter pairs before similarity scoring; it does not mean that the exhaustive evaluation itself avoided these comparisons.
 
 The SchemaStore dataset does not contain ground-truth labels for all possible pairs. Therefore, the 99.34% reduction measures computational savings, not recall or overall similarity-detection accuracy.
 
