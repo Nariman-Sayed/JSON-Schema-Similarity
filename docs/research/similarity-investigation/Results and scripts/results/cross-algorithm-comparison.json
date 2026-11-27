@@ -894,14 +894,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 59,
+              "score": 74,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 74,
+              "score": 59,
               "correct": true
             },
             {
@@ -986,14 +986,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 59,
+              "score": 74,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 74,
+              "score": 59,
               "correct": true
             },
             {
@@ -1078,14 +1078,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 59,
+              "score": 74,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 74,
+              "score": 59,
               "correct": true
             },
             {
@@ -1170,14 +1170,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 59,
+              "score": 74,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 74,
+              "score": 59,
               "correct": true
             },
             {
@@ -1262,14 +1262,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 59,
+              "score": 74,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 74,
+              "score": 59,
               "correct": true
             },
             {
@@ -1353,16 +1353,16 @@
             {
               "case_id": "CASE-05",
               "expected": "related",
-              "predicted": "unrelated",
-              "score": 59,
-              "correct": false
+              "predicted": "related",
+              "score": 74,
+              "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
-              "predicted": "related",
-              "score": 74,
-              "correct": true
+              "predicted": "unrelated",
+              "score": 59,
+              "correct": false
             },
             {
               "case_id": "CASE-07",
@@ -1445,16 +1445,16 @@
             {
               "case_id": "CASE-05",
               "expected": "related",
-              "predicted": "unrelated",
-              "score": 59,
-              "correct": false
+              "predicted": "related",
+              "score": 74,
+              "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
-              "predicted": "related",
-              "score": 74,
-              "correct": true
+              "predicted": "unrelated",
+              "score": 59,
+              "correct": false
             },
             {
               "case_id": "CASE-07",
@@ -1538,14 +1538,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "unrelated",
-              "score": 59,
+              "score": 74,
               "correct": false
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "unrelated",
-              "score": 74,
+              "score": 59,
               "correct": false
             },
             {
@@ -1630,14 +1630,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "unrelated",
-              "score": 59,
+              "score": 74,
               "correct": false
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "unrelated",
-              "score": 74,
+              "score": 59,
               "correct": false
             },
             {
@@ -1730,14 +1730,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -1822,14 +1822,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -1914,14 +1914,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -2006,14 +2006,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -2098,14 +2098,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -2190,14 +2190,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -2282,14 +2282,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -2374,14 +2374,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "related",
-              "score": 85,
+              "score": 84,
               "correct": true
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "related",
-              "score": 84,
+              "score": 85,
               "correct": true
             },
             {
@@ -2466,14 +2466,14 @@
               "case_id": "CASE-05",
               "expected": "related",
               "predicted": "unrelated",
-              "score": 85,
+              "score": 84,
               "correct": false
             },
             {
               "case_id": "CASE-06",
               "expected": "related",
               "predicted": "unrelated",
-              "score": 84,
+              "score": 85,
               "correct": false
             },
             {

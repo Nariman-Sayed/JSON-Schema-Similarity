@@ -46,14 +46,14 @@ const fingerprintScores = {
   },
 
   "person-a.json::person-age-removed.json": {
-    minhash: 74,
-    simhash: 84
-  },
+  minhash: 59,
+  simhash: 85
+},
 
-  "person-a.json::person-email-added.json": {
-    minhash: 59,
-    simhash: 85
-  },
+"person-a.json::person-email-added.json": {
+  minhash: 74,
+  simhash: 84
+},
 
   "person-a.json::person-fullname-renamed.json": {
     minhash: 61,

@@ -1,0 +1,22 @@
+{
+  "dataset": "SchemaStore",
+  "schema_count": 1033,
+  "total_unique_pairs": 533028,
+  "algorithms": [
+    "Weighted Jaccard",
+    "MinHash-128",
+    "SimHash-128"
+  ],
+  "top_pairs_per_algorithm": 20,
+  "unique_manual_review_pairs": 40,
+  "reviewers": 2,
+  "lsh": {
+    "bands": 16,
+    "rows_per_band": 8,
+    "candidate_pairs": 3507,
+    "comparisons_avoided": 529521,
+    "reduction_percent": 99.34
+  },
+  "manual_review_completed": false,
+  "note": "SchemaStore pairs are unlabelled. Manual review is required before calculating precision."
+}
