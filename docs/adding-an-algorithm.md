@@ -176,3 +176,35 @@ section 6.
 - **The MinHash example.** The repository registers `"minhash"` as a worked
   example of the plug-in path described in this guide. Being registered does not
   mean that MinHash was selected as the project's algorithm.
+
+## 7. Optional contract tests for compact representations and exactness
+
+Two optional contract test classes live next to the shared contract tests in
+`tests/JsonSchemaSimilarity.Core.Tests/Contracts/`. The base contracts do not
+require what they assert; an algorithm owner adds a sealed subclass for each
+one, following the pattern in section 5, only when the implementation should
+meet the stricter expectation.
+
+- `CompactFingerprintContractTests` fingerprints a corpus of schemas
+  (`{"type":"object"}`, `{}`, a schema with 300 properties, a deeply nested
+  schema, and a schema with non-ASCII property names) and asserts that every
+  fingerprint representation stays within 100 characters, counting the whole
+  string. Add a subclass when external consumers should be able to display or
+  store the representation without truncation.
+- `ExactnessContractTests` checks two score properties: the same text
+  fingerprinted twice scores 100, and two schemas that differ only in one
+  constraint value (`"minimum": 0` versus `18`, `"maxLength": 10` versus `20`)
+  score strictly below 100. Add a subclass when scores should react to a single
+  changed constraint value. The fake pair passes because the fake fingerprint
+  checksums the exact text; it does not compare JSON Schema.
+
+`ContractViolationDetectionTests` shows that both classes catch violations: it
+runs the contract test methods against a fingerprinter that returns a 150
+character representation and a comparer that returns 100 for everything, and
+asserts that they fail.
+
+The MinHash worked example does not meet the 100 character rule today, so it
+has no subclass for `CompactFingerprintContractTests`. Its pending expectations
+are recorded as skipped facts in `PendingAlgorithmExpectations`, each with the
+reason for skipping and the result of a throwaway run.
+
