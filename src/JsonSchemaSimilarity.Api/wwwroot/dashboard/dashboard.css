@@ -1,0 +1,138 @@
+/* Dashboard specific styles. Base variables, controls, and notices come from /style.css. */
+
+.metadata {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem;
+  margin: 0 0 1rem;
+  background: var(--code-background);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+}
+
+.metadata dt {
+  font-weight: 600;
+}
+
+.metadata dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#failures-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+#pairs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+#pairs-table th,
+#pairs-table td {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#pairs-table thead th {
+  background: var(--code-background);
+}
+
+#pairs-table tbody tr {
+  cursor: pointer;
+}
+
+#pairs-table tbody tr:hover {
+  background: var(--code-background);
+}
+
+#pairs-table tbody tr.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+#pairs-table td.score {
+  font-variant-numeric: tabular-nums;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.pane {
+  min-width: 0;
+}
+
+.pane h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.schema-pane {
+  max-height: 24rem;
+  overflow: auto;
+  padding: 0.5rem 0;
+  background: var(--code-background);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.schema-pane .line {
+  min-height: 1.4em;
+  padding: 0 0.6rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.schema-pane .line.marked {
+  background: var(--notice-background);
+  box-shadow: inset 3px 0 0 var(--notice-border);
+}
+
+.schema-pane .pane-message {
+  padding: 0.6rem;
+  color: var(--muted);
+}
+
+.legend {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.review {
+  padding: 1rem;
+  margin-top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.review h3 {
+  margin-top: 0;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+#decision-note {
+  min-height: 3rem;
+}
+
+@media (max-width: 600px) {
+  .schema-pane {
+    max-height: 16rem;
+  }
+}
