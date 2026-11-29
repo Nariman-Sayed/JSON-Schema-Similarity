@@ -120,3 +120,5 @@ These relationships were assigned **after** the experiments, so they are not bli
 | 01, 20 | property renamed | similar |
 | 16a, 16b | integer versus number | similar |
 | 01, 09 | different structure | different |
+
+## 9. Phase 3 – Updated Blaze Integration
