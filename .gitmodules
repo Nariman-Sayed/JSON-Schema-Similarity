@@ -1,0 +1,3 @@
+[submodule "third_party/blaze"]
+	path = third_party/blaze
+	url = https://github.com/sourcemeta/blaze.git
