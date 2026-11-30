@@ -10,9 +10,7 @@ Status: **preliminary**. Everything marked *observed* comes from running the too
 | Tool used | `contrib/canonicalize` (built binary: `build/contrib/sourcemeta_blaze_contrib_canonicalize`) |
 | Build | WSL Ubuntu 22.04, gcc-13 (gcc 11 and clang-18 + libc++ failed to build, see the earlier exploration notes) |
 
-**Which command is the "automata transformation"?** Confirmed by Juan (Slack): it is the `canonicalize` output with `definitions` and integer-named members, i.e. the nodes + edges form described in section 2. A search for `automaton` / `automata` in `src/` and `contrib/` at this commit found no matches, so the name is not used in the code. According to Juan, this approach is done on Blaze `main` for **Draft 3 and Draft 4**, Draft 6 is in a PR, and the other drafts will follow incrementally while the old canonicaliser is replaced. The team should stick to Draft 3 and Draft 4 for now and pull `main` occasionally.
-
-Note: all results below were produced at commit `a5a019a`. Re-running on current `main` (including Draft 4) is the next step; outputs for Draft 3 may change as the old canonicaliser is replaced.
+**Which command is the "automata transformation"?** Not confirmed. A search for `automaton` / `automata` in `src/` and `contrib/` at this commit found no matches. Juan described the transformation as "a denormalised set of nodes (schemas) + edges (references)", which matches what `canonicalize` produces for Draft 3, so it is the working assumption. Question sent to Juan (see section 6).
 
 ## 2. What `canonicalize` does to a Draft 3 schema (observed)
 
@@ -39,72 +37,172 @@ Experiments 01-16 are described in the earlier exploration notes. Experiments 17
 
 Consequences (*observed*): node numbers are not stable identities, so they must not be part of a fingerprint. Property names live on edges. A small semantic change touches only one node or one edge.
 
-## 4. Other drafts (observed at commit `a5a019a`)
+## 4. Other drafts (observed)
 
-> Juan says Draft 4 is done on `main` (Draft 6 in a PR). The Draft 4 and later results below come from an older commit, so they are expected to change for Draft 4 once the checkout is updated. They are kept as a record of what that commit did.
+The following table records the output shapes observed in the
+28 tested sample schemas using the rebuilt Blaze executable at
+commit `4ae44feca874fa8476f52fbbbb07dd787bf17d9f`.
 
-Schemas 21-25 are the same small schema (`name`, `age`, `required: ["name"]`) written for Draft 4, 6, 7, 2019-09 and 2020-12. Schemas 26 and 27 have two properties that share one `$ref` (2020-12 with `$defs`, Draft 4 with `definitions`).
+| Draft | Tested samples | Observed output shape |
+|---|---|---|
+| Draft 3 | 01-basic through 20-prop-renamed (21 files, including 16a and 16b) | Numbered graph |
+| Draft 4 | 21-draft04, 27-d04-shared-ref | Numbered graph |
+| Draft 6 | 22-draft06 | Numbered graph |
+| Draft 7 | 23-draft07 | Numbered graph |
+| Draft 2019-09 | 24-draft2019-09 | Inline normalized schema |
+| Draft 2020-12 | 25-draft2020-12, 26-d2020-shared-ref | Inline normalized schema |
 
-- `canonicalize` ran without error on all five drafts.
-- For Drafts 4 to 2020-12 the output is **a single normalised schema, not the numbered nodes + `$ref` graph** seen for Draft 3. Even with a shared `$ref` (26, 27), the `$ref` and the named definition (`#/$defs/address`, `#/definitions/address`) are kept as written.
-- Defaults are still made explicit (`minLength: 0`, `patternProperties: {}`, `minProperties`, `multipleOf: 1` on integers).
-- `required` is an array on the object, not a per-property flag.
-- Differences between drafts in the output: `propertyNames: true` appears from Draft 6 onwards; `additionalProperties: true` appears for Drafts 4, 6, 7 but not for 2019-09 and 2020-12; `minProperties` was `1` when `required` had one element and `0` when it had none (*inferred*: derived from `required`).
-- Keyword order in the output is the same across all these runs (*observed* on 21-27).
+All 28 tested canonicalization runs completed successfully.
 
-Not yet tested for Drafts 4+: `$ref` versus the same schema written inline (the Draft 3 experiments 05/06 showed these collapse to the same graph).
+In these samples, Drafts 3, 4, 6 and 7 produced numbered graph
+outputs, while the tested Draft 2019-09 and 2020-12 examples
+produced inline normalized outputs.
+
+This is an observation about the tested samples, not a guarantee
+that every schema using a given draft will have the same output
+shape. The output representation should be recorded per schema,
+rather than inferred from its draft version alone.
+
+References and definitions may remain in their original named form
+in inline outputs. Defaults and normalized keyword values can also
+be made explicit by canonicalization.
 
 ## 5. Preliminary view on suitability for fingerprinting
 
-- **Draft 3:** the output can be treated as a graph. Changing property order does not change the graph; `$ref` and inline versions of the same structure give the same graph; small changes touch few nodes. A fingerprint should use node content and **labelled edges** (property name, `required`), not node numbers.
-- **Draft 4 and later:** at commit `a5a019a` the tool does not produce the nodes + edges form for the cases tried. Juan says it is available on `main` for Draft 4 and coming for the others, so the plan is to stay on Draft 3 and Draft 4 and re-test Draft 4 after updating Blaze. No flattening step of our own is needed for now.
-- Whole-schema fingerprinting (Juan's suggested starting point) is possible for all drafts from the canonical text, but the text order of properties inside a node may follow the input order (to verify: `diff` the canonical outputs of 01 and 02). If so, tokens should be built from the graph, not from the raw text.
+The experiments suggest that Blaze canonicalization can provide
+a useful basis for JSON Schema similarity and fingerprinting,
+but the output representation must be handled carefully.
+
+- **Graph outputs:** When Blaze produces numbered nodes and references,
+  node content and labelled edges can be serialized separately.
+  Node numbers should not be treated as stable identities.
+- **Inline outputs:** Some schemas are returned as normalized inline
+  schemas rather than numbered graphs. The serializer handles the
+  tested inline and named-definition shapes by extracting nodes and
+  representing references as explicit edges.
+- **Output shape:** Graph versus inline output is input-dependent in
+  the tested samples. It should not be inferred from the draft version
+  alone.
+- **Serialization:** The current serializer produces deterministic
+  compact JSON strings for nodes and explicit reference edges.
+  Its format is versioned (`1.0`).
+- **SchemaStore evaluation:** Blaze canonicalization succeeded for
+  924 of 1,036 unique schemas (89.2%). The remaining 112 schemas
+  (10.8%) failed for documented reasons; see `SCHEMASTORE_REPORT.md`.
+
+These results are preliminary evidence of usefulness, not proof that
+canonical output or serialized nodes are a complete semantic
+representation of every JSON Schema. Further similarity evaluation
+and team decisions about edge labels and fingerprint construction
+are still required.
 
 ## 6. Open questions
 
-1. ~~Juan: is the nodes + edges form Draft 3 specific, is `canonicalize` the transformation meant by "automata"?~~ Answered: yes, it is `canonicalize`; done on `main` for Draft 3 and Draft 4, Draft 6 in a PR, others incrementally. Still to do on our side: update the Blaze checkout to current `main`, rebuild, re-run `run_all.sh` (Draft 3 outputs may change) and the Draft 4 experiments, then record the new commit.
-2. Does the traversal sort keys at every level, or only some? (from the exploration notes)
-3. Experiment 12 (`type: string` with a mixed `enum`) is handled differently from 08 and the cause is not understood.
-4. Should property names be part of the similarity (they are on edges)? Needs a team decision.
-5. Node serialization for Eyad (Day 3 handoff): first version done for Draft 3 (`serialize_nodes.py`, see section 8). The output format (JSON with `root` and `nodes`) has not been agreed with Eyad yet. Draft 4 is not covered yet: it will be added after the Blaze checkout is updated to `main`, and the Draft 3 specific normalisation (`required=false` on bare `$ref` properties) will be limited to Draft 3 if the Draft 4 output uses a different `required` form.
+1. Juan: is `canonicalize` the automata transformation intended
+   by the project, and are there other Blaze commands or APIs relevant
+   to this task? The tested output shapes are now known to be
+   input-dependent, but the terminology still needs confirmation.
+2. Does the traversal sort keys at every level, or only some?
+   This was inferred from experiments and has not been confirmed
+   in the source.
+3. Experiment 12 (`type: string` with a mixed `enum`) is handled
+   differently from experiment 08; the cause is not understood.
+4. Should property names and other edge labels be part of the
+   similarity calculation? This needs a team decision.
+5. How should unresolved external references be represented in
+   downstream fingerprints? The current serializer preserves their
+   original URI rather than resolving them.
+6. Should nested named definitions be recursively extracted?
+   The current serializer does not recursively extract them.
+7. What similarity and fingerprinting approach should be evaluated
+   next (for example, node-level hashing, MinHash, SimHash or LSH)?
 
 ## 7. How to reproduce
 
-```bash
-# from the folder that contains run_all.sh and schemas/
-export BLAZE=/path/to/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize
-bash run_all.sh
-```
+### Blaze canonicalization
 
-The script re-runs the tool on every schema in `schemas/` and compares the result with the saved `*.canonical.json`. Expected last line when everything matches: `SAME=<n> DIFF=0`. The Blaze commit used is in `BLAZE_COMMIT.txt`.
+Follow `BLAZE_BUILD.md` to prepare the tested Blaze build and
+canonicalizer executable.
 
-Node serialization (Draft 3 graph form only):
+The tested revisions are recorded in `BLAZE_COMMIT.txt`.
 
-```bash
-python3 serialize_nodes.py schemas/01-basic.canonical.json
-```
+From the folder containing `run_all.sh` and `schemas/`:
+
+    export BLAZE=/path/to/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize
+    bash run_all.sh
+
+The script re-runs canonicalization on the sample schemas and
+compares the output with the saved `*.canonical.json` files.
+Expected final result when all outputs match:
+
+    SAME=<n> DIFF=0
+
+### Node serialization
+
+Run the serializer on all canonicalized sample schemas:
+
+    python3 serialize_nodes.py schemas/*.canonical.json > serialization-results.json
+
+Validate the generated JSON:
+
+    python3 -m json.tool serialization-results.json > /dev/null
+
+The serializer supports the tested numbered graph, inline, and
+inline-with-named-definitions output shapes. Its output format
+is documented in `SERIALIZATION_FORMAT.md`.
 
 ## 8. Node serialization (`serialize_nodes.py`)
 
-Goal: turn each node into a string that does not contain node numbers, so it can be fed to MinHash/SimHash.
+The serializer converts Blaze canonicalized JSON Schemas into a
+versioned representation containing individual node strings and
+explicit reference edges.
 
-Rules (approach B: each edge carries the content of the node it points to):
+**Format version:** `1.0`
 
-- A bare `{"$ref": "#/definitions/N"}` is replaced by the serialized content of node N.
-- A dict is written as `{key=value;key=value}` with keys sorted alphabetically, a list as `[a,b]`, a plain value as JSON.
-- A node reached again while it is being serialized is written as `<cycle>`.
-- Output per schema: `root` (the whole schema as one string) and `nodes` (one string per node, duplicates removed).
-- Normalisation (*inferred* from experiments 05 and 06): a bare `$ref` directly under `properties` is treated as `{extends=[<ref>];required=false}`.
+For each input schema, the output contains:
 
-Observed results:
+- `file`: the input canonicalized schema path.
+- `format_version`: the serialization format version (`1.0`).
+- `root`: the root node identifier.
+- `nodes`: an object mapping node identifiers to deterministic,
+  compact JSON strings.
+- `edges`: an array of explicit reference relationships.
 
-| Check | Result |
-|---|---|
-| 01 vs 02 (property order) | identical output (only the file name differs) |
-| 05 vs 06 (`$ref` vs inline), **without** the normalisation | the node strings are identical but the root differs, only because Blaze writes the `$ref` property as a bare reference in 05 and as an `extends` wrapper with `required=false` in 06 |
-| 05 vs 06, **with** the normalisation | identical output (only the file name differs), checked on the real files |
+Each edge contains `from`, `relation`, and `to`. A `required`
+field is also included when available.
 
-Limits: Draft 3 graph form only; the root string contains the whole schema, so it can be long for large schemas; the normalisation has not been checked for a `$ref` property that also carries `required: true` in the input (Draft 3 ignores keywords next to `$ref`, so the effect is unknown).
+References represented as edges are replaced by the marker
+`<edge>` inside the serialized node strings. The actual relationship
+is preserved in the `edges` array.
+
+The serializer handles the tested Blaze output shapes:
+
+- Numbered graph outputs.
+- Inline schema outputs, using `0` as the root identifier.
+- Inline outputs containing named definitions.
+
+Shared and recursive references are represented explicitly as edges.
+Unresolved external references are retained as their original URIs.
+
+### Sample serialization results
+
+The serializer was run on the 28 canonicalized sample schemas:
+
+- Schemas processed: 28
+- Serialized nodes: 113
+- Reference edges: 105
+- Schemas containing a self-reference: 1
+- Schemas with shared reference targets: 10
+- Serialization format version: `1.0`
+
+The generated `serialization-results.json` passed JSON syntax
+validation.
+
+See `SERIALIZATION_FORMAT.md` for the complete output structure,
+usage instructions, and current limitations.
+
+Current limitations include unresolved external references and
+nested named definitions that are not recursively extracted.
 
 ## Appendix: proposed labelled pairs for the shared dataset
 

@@ -1,20 +1,40 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "type": "object",
-  "required": [ "name" ],
-  "minProperties": 1,
-  "propertyNames": true,
-  "properties": {
-    "name": {
-      "type": "string",
-      "minLength": 0
+  "allOf": [
+    {
+      "$ref": "#/definitions/0"
+    }
+  ],
+  "definitions": {
+    "0": {
+      "type": "object",
+      "required": [ "name" ],
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/definitions/1"
+      },
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/3"
+        },
+        "age": {
+          "$ref": "#/definitions/2"
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
     },
-    "age": {
+    "1": true,
+    "2": {
       "type": "integer",
       "minimum": 0,
       "multipleOf": 1
+    },
+    "3": {
+      "type": "string",
+      "minLength": 0
     }
-  },
-  "patternProperties": {},
-  "additionalProperties": true
+  }
 }
