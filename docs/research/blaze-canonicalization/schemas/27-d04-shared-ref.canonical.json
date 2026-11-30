@@ -1,29 +1,39 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "minProperties": 0,
-  "properties": {
-    "home": {
-      "$ref": "#/definitions/address"
-    },
-    "work": {
-      "$ref": "#/definitions/address"
+  "allOf": [
+    {
+      "$ref": "#/definitions/0"
     }
-  },
-  "patternProperties": {},
-  "additionalProperties": true,
+  ],
   "definitions": {
-    "address": {
+    "0": {
       "type": "object",
       "minProperties": 0,
       "properties": {
-        "city": {
-          "type": "string",
-          "minLength": 0
+        "home": {
+          "$ref": "#/definitions/1"
+        },
+        "work": {
+          "$ref": "#/definitions/1"
         }
       },
       "patternProperties": {},
       "additionalProperties": true
+    },
+    "1": {
+      "type": "object",
+      "minProperties": 0,
+      "properties": {
+        "city": {
+          "$ref": "#/definitions/2"
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": true
+    },
+    "2": {
+      "type": "string",
+      "minLength": 0
     }
   }
 }

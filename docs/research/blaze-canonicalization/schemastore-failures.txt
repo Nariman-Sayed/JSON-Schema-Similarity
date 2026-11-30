@@ -1,0 +1,1464 @@
+apollo-router-2.17.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.17.0.json']' timed out after 60 seconds
+
+apollo-router-2.8.1.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.1.json']' timed out after 60 seconds
+
+apollo-router-2.8.2.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.2.json']' timed out after 60 seconds
+
+apollo-router-2.9.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.9.0.json']' timed out after 60 seconds
+
+bitrise-step.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bitrise.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+block.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+bosh-bpm-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-cpi-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-deploy-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-job-spec.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-ops-file.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-package-spec.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+circleciconfig.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+clang-format.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+cloudfoundry-application-manifest.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+cloudify.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/cloudify.json']' timed out after 60 seconds
+
+component-detection-manifest.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+container-structure-test.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+dart-build.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+dart-test.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+databricks-asset-bundles.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+datalogic-scan2deploy-android.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+datalogic-scan2deploy-ce.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+declarative-automation-bundles.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+djlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+factorial-drupal-breakpoints-css-0.2.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gcp-blueprint-metadata.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+geojson.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gitversion.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+golangci-lint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+haxelib.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+hemtt-0.6.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+jfrog-pipelines.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.10.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.11.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.12.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.13.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.13.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.14.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.15.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.16.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.17.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.20.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.21.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.22.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.23.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.24.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.25.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.26.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.27.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.6.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.7.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.8.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.9.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.3.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+ksp-avc.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+ksp-ckan.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+kustomization.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+lychee.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+markdownlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+mboats-config-0.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+mboats-config-0.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metaschema-draft-07-unofficial-strict.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metricshub-connector.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/metricshub-connector.json']' timed out after 60 seconds
+
+minecraft-texture-mcmeta.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/minecraft-texture-mcmeta.json']' timed out after 60 seconds
+
+mkdocs-1.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+modelparams.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+neoload.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+nodehawkrc.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+ocelot.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+apollo-router-2.17.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.17.0.json']' timed out after 60 seconds
+
+apollo-router-2.8.1.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.1.json']' timed out after 60 seconds
+
+apollo-router-2.8.2.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.2.json']' timed out after 60 seconds
+
+apollo-router-2.9.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.9.0.json']' timed out after 60 seconds
+
+bitrise-step.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bitrise.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+block.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+bosh-bpm-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-cpi-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-deploy-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-job-spec.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-ops-file.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-package-spec.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+circleciconfig.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+clang-format.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+cloudfoundry-application-manifest.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+cloudify.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/cloudify.json']' timed out after 60 seconds
+
+component-detection-manifest.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+container-structure-test.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+dart-build.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+dart-test.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+databricks-asset-bundles.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+datalogic-scan2deploy-android.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+datalogic-scan2deploy-ce.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+declarative-automation-bundles.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+djlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+factorial-drupal-breakpoints-css-0.2.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gcp-blueprint-metadata.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+geojson.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gitversion.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+golangci-lint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+haxelib.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+hemtt-0.6.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+jfrog-pipelines.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+apollo-router-2.17.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.17.0.json']' timed out after 60 seconds
+
+jreleaser-1.10.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.11.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.12.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+apollo-router-2.8.1.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.1.json']' timed out after 60 seconds
+
+jreleaser-1.13.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.13.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.14.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.15.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.16.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.17.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.20.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.21.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.22.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.23.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.24.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.25.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.26.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.27.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.6.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.7.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.8.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.9.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.3.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+ksp-avc.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+ksp-ckan.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+kustomization.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+lychee.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+markdownlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+mboats-config-0.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+mboats-config-0.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metaschema-draft-07-unofficial-strict.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metricshub-connector.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/metricshub-connector.json']' timed out after 60 seconds
+
+minecraft-texture-mcmeta.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/minecraft-texture-mcmeta.json']' timed out after 60 seconds
+
+mkdocs-1.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/mkdocs-1.0.json']' timed out after 60 seconds
+
+modelparams.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/modelparams.json']' timed out after 60 seconds
+
+neoload.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/neoload.json']' timed out after 60 seconds
+
+nodehawkrc.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/nodehawkrc.json']' timed out after 60 seconds
+
+ocelot.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/ocelot.json']' timed out after 60 seconds
+
+ogen.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/ogen.json']' timed out after 60 seconds
+
+one-service-descriptor-schema-0.1.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/one-service-descriptor-schema-0.1.json']' timed out after 60 seconds
+
+partial-eslint-plugins.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/partial-eslint-plugins.json']' timed out after 60 seconds
+
+petstore-v1.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/petstore-v1.0.json']' timed out after 60 seconds
+
+poetry.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/poetry.json']' timed out after 60 seconds
+
+renovate-44.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/renovate-44.json']' timed out after 60 seconds
+
+renovate-global-schema-44.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/renovate-global-schema-44.json']' timed out after 60 seconds
+
+renovate-global-schema.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/renovate-global-schema.json']' timed out after 60 seconds
+
+renovate-inherited-schema-44.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/renovate-inherited-schema-44.json']' timed out after 60 seconds
+
+renovate-inherited-schema.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/renovate-inherited-schema.json']' timed out after 60 seconds
+
+renovate.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/renovate.json']' timed out after 60 seconds
+
+resjson.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/resjson.json']' timed out after 60 seconds
+
+schema-org-action.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/schema-org-action.json']' timed out after 60 seconds
+
+schema-org-contact-point.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/schema-org-contact-point.json']' timed out after 60 seconds
+
+schema-org-place.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/schema-org-place.json']' timed out after 60 seconds
+
+schema-org-thing.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/schema-org-thing.json']' timed out after 60 seconds
+
+scikit-build.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/scikit-build.json']' timed out after 60 seconds
+
+semgrep.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/semgrep.json']' timed out after 60 seconds
+
+setuptools.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/setuptools.json']' timed out after 60 seconds
+
+slack-app-manifest.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/slack-app-manifest.json']' timed out after 60 seconds
+
+stale.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/stale.json']' timed out after 60 seconds
+
+taskfile.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/taskfile.json']' timed out after 60 seconds
+
+theme-v1.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/theme-v1.json']' timed out after 60 seconds
+
+ti8m-cdk-concrete-environments.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/ti8m-cdk-concrete-environments.json']' timed out after 60 seconds
+
+tmlanguage.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/tmlanguage.json']' timed out after 60 seconds
+
+tslint.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/tslint.json']' timed out after 60 seconds
+
+ttheme-market.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/ttheme-market.json']' timed out after 60 seconds
+
+twee-ts.config.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/twee-ts.config.json']' timed out after 60 seconds
+
+uds-bundle.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/uds-bundle.json']' timed out after 60 seconds
+
+utcm-monitor.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/utcm-monitor.json']' timed out after 60 seconds
+
+vector.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/vector.json']' timed out after 60 seconds
+
+vhwdebugger-binding-schema.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/vhwdebugger-binding-schema.json']' timed out after 60 seconds
+
+vs-2017.3.host.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/vs-2017.3.host.json']' timed out after 60 seconds
+
+vtcfg-v19.0.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/vtcfg-v19.0.0.json']' timed out after 60 seconds
+
+xunit-2.2.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/xunit-2.2.json']' timed out after 60 seconds
+
+xunit-2.3.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/xunit-2.3.json']' timed out after 60 seconds
+
+xunit.runner.schema.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/xunit.runner.schema.json']' timed out after 60 seconds
+
+zarf.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/zarf.json']' timed out after 60 seconds
+
+apollo-router-2.17.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.17.0.json']' timed out after 60 seconds
+
+apollo-router-2.8.1.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.1.json']' timed out after 60 seconds
+
+apollo-router-2.8.2.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.2.json']' timed out after 60 seconds
+
+apollo-router-2.9.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.9.0.json']' timed out after 60 seconds
+
+bitrise-step.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bitrise-step.json']' timed out after 60 seconds
+
+bitrise.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bitrise.json']' timed out after 60 seconds
+
+block.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/block.json']' timed out after 60 seconds
+
+bosh-bpm-config.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bosh-bpm-config.json']' timed out after 60 seconds
+
+bosh-cpi-config.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bosh-cpi-config.json']' timed out after 60 seconds
+
+bosh-deploy-config.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bosh-deploy-config.json']' timed out after 60 seconds
+
+bosh-job-spec.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bosh-job-spec.json']' timed out after 60 seconds
+
+bosh-ops-file.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bosh-ops-file.json']' timed out after 60 seconds
+
+bosh-package-spec.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/bosh-package-spec.json']' timed out after 60 seconds
+
+circleciconfig.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/circleciconfig.json']' timed out after 60 seconds
+
+clang-format.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/clang-format.json']' timed out after 60 seconds
+
+cloudfoundry-application-manifest.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/cloudfoundry-application-manifest.json']' timed out after 60 seconds
+
+cloudify.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/cloudify.json']' timed out after 60 seconds
+
+component-detection-manifest.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/component-detection-manifest.json']' timed out after 60 seconds
+
+container-structure-test.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/container-structure-test.json']' timed out after 60 seconds
+
+dart-build.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/dart-build.json']' timed out after 60 seconds
+
+dart-test.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/dart-test.json']' timed out after 60 seconds
+
+databricks-asset-bundles.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/databricks-asset-bundles.json']' timed out after 60 seconds
+
+datalogic-scan2deploy-android.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+datalogic-scan2deploy-ce.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+declarative-automation-bundles.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+djlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+factorial-drupal-breakpoints-css-0.2.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gcp-blueprint-metadata.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+geojson.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gitversion.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+golangci-lint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+haxelib.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+hemtt-0.6.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+jfrog-pipelines.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.10.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.11.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.12.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.13.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.13.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.14.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.15.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.16.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.17.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.20.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.21.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.22.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.23.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.24.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.25.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.26.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.27.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.6.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.7.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.8.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.9.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.3.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+ksp-avc.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+ksp-ckan.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+kustomization.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+lychee.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+markdownlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+mboats-config-0.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+mboats-config-0.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metaschema-draft-07-unofficial-strict.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metricshub-connector.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/metricshub-connector.json']' timed out after 60 seconds
+
+minecraft-texture-mcmeta.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/minecraft-texture-mcmeta.json']' timed out after 60 seconds
+
+mkdocs-1.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+modelparams.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+neoload.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+nodehawkrc.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+ocelot.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+ogen.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+one-service-descriptor-schema-0.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+partial-eslint-plugins.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/partial-eslint-plugins.json']' timed out after 60 seconds
+
+petstore-v1.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+poetry.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+renovate-global-schema.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+renovate-inherited-schema.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+renovate.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+resjson.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+schema-org-action.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+schema-org-contact-point.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+schema-org-place.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+schema-org-thing.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+scikit-build.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+semgrep.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+setuptools.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+slack-app-manifest.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+stale.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+taskfile.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+theme-v1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+ti8m-cdk-concrete-environments.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/ti8m-cdk-concrete-environments.json']' timed out after 60 seconds
+
+tmlanguage.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+tslint.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/tslint.json']' timed out after 60 seconds
+
+ttheme-market.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+twee-ts.config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+uds-bundle.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+utcm-monitor.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/utcm-monitor.json']' timed out after 60 seconds
+
+vector.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  The reference is not a valid URI
+
+vhwdebugger-binding-schema.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+vs-2017.3.host.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+vtcfg-v19.0.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+xunit-2.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+xunit-2.3.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+xunit.runner.schema.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+zarf.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/zarf.json']' timed out after 60 seconds
+
+apollo-router-2.17.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.17.0.json']' timed out after 60 seconds
+
+apollo-router-2.8.1.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.1.json']' timed out after 60 seconds
+
+apollo-router-2.8.2.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.8.2.json']' timed out after 60 seconds
+
+apollo-router-2.9.0.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/apollo-router-2.9.0.json']' timed out after 60 seconds
+
+bitrise-step.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bitrise.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+block.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+bosh-bpm-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-cpi-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-deploy-config.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-job-spec.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-ops-file.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+bosh-package-spec.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+circleciconfig.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+clang-format.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+cloudfoundry-application-manifest.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+cloudify.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/cloudify.json']' timed out after 60 seconds
+
+component-detection-manifest.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+container-structure-test.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+dart-build.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+dart-test.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+databricks-asset-bundles.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+datalogic-scan2deploy-android.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+datalogic-scan2deploy-ce.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+declarative-automation-bundles.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+djlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+factorial-drupal-breakpoints-css-0.2.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gcp-blueprint-metadata.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+geojson.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+gitversion.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+golangci-lint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+haxelib.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+hemtt-0.6.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+jfrog-pipelines.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.10.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.11.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.12.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.13.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.13.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.14.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.15.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.16.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.17.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.20.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.21.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.22.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.23.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.24.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.25.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.26.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.27.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.6.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.7.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.8.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+jreleaser-1.9.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.18.3.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+kestra-0.19.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+ksp-avc.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+ksp-ckan.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+kustomization.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+lychee.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+markdownlint.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+mboats-config-0.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+mboats-config-0.2.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metaschema-draft-07-unofficial-strict.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+metricshub-connector.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/metricshub-connector.json']' timed out after 60 seconds
+
+minecraft-texture-mcmeta.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/minecraft-texture-mcmeta.json']' timed out after 60 seconds
+
+mkdocs-1.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+modelparams.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+neoload.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+nodehawkrc.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+ocelot.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaKeywordError'
+  what():  Invalid anchor value
+
+ogen.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+one-service-descriptor-schema-0.1.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+partial-eslint-plugins.json:
+Command '['/home/vip/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize', '/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/partial-eslint-plugins.json']' timed out after 60 seconds
+
+petstore-v1.0.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+poetry.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaError'
+  what():  Cannot canonicalise a JSON Schema Draft 7 or older with a top-level `$ref` (which overrides sibling keywords) without introducing undefined behavior
+
+renovate-global-schema.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
+renovate-inherited-schema.json:
+terminate called after throwing an instance of 'sourcemeta::core::SchemaUnknownBaseDialectError'
+  what():  Could not determine the base dialect of the schema
+
