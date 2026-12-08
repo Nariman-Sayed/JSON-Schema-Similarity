@@ -1,0 +1,67 @@
+{
+  "schema_id": "product",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->number",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_property:inStock",
+        "edge_property:price",
+        "edge_property:sku",
+        "node:object",
+        "optional:inStock",
+        "optional:price",
+        "optional:sku",
+        "property:inStock",
+        "property:price",
+        "property:sku",
+        "property_edge:inStock:object->unspecified",
+        "property_edge:price:object->number",
+        "property_edge:sku:object->string",
+        "relationship:additionalProperties",
+        "relationship:extends",
+        "root_reference:object"
+      ],
+      "feature_count": 20
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_count": 1
+    },
+    {
+      "node_id": "2",
+      "node_type": "unspecified",
+      "features": [
+        "constraint:enum=[false, true]",
+        "node:unspecified"
+      ],
+      "feature_count": 2
+    },
+    {
+      "node_id": "3",
+      "node_type": "number",
+      "features": [
+        "constraint:minimum=0",
+        "node:number"
+      ],
+      "feature_count": 2
+    },
+    {
+      "node_id": "4",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_count": 2
+    }
+  ]
+}

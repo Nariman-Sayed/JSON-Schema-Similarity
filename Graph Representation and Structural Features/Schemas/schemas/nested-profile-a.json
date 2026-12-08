@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft-03/schema",
+    "type": "object",
+    "properties": {
+      "profile": {
+        "type": "object",
+        "properties": {
+          "displayName": { "type": "string" },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email"
+              }
+            }
+          }
+        }
+      }
+    }
+}
