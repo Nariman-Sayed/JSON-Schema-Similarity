@@ -12,11 +12,17 @@ public sealed class CliOptions
 
     public required string Algorithm { get; init; }
 
-    /// <summary>Only "whole" is supported for now.</summary>
+    /// <summary>"whole" or "node".</summary>
     public string Granularity { get; init; } = "whole";
 
-    /// <summary>Only false (canonicalization off) is supported for now.</summary>
+    /// <summary>When true, the schema text is canonicalized with Blaze first.</summary>
     public bool Canonicalize { get; init; }
+
+    /// <summary>
+    /// Path of the Blaze canonicalize executable when <see cref="Canonicalize"/>
+    /// is true. Null falls back to the JSS_BLAZE_PATH environment variable.
+    /// </summary>
+    public string? BlazePath { get; init; }
 
     public int Threshold { get; init; } = 80;
 
@@ -58,8 +64,11 @@ public sealed class CliParseResult
 public static class CliOptionsParser
 {
     public const string UsageText =
-        "usage: jss --input <folder> --algorithm <name> [--granularity whole] [--canonicalize off] " +
-        "[--threshold <0-100>] [--output <file>] [--no-embed-schemas] [--repo-commit <text>] [--blaze-commit <text>]";
+        "usage: jss --input <folder> --algorithm <name> [--granularity whole|node] [--canonicalize on|off] " +
+        "[--blaze-path <file>] [--threshold <0-100>] [--output <file>] [--no-embed-schemas] " +
+        "[--repo-commit <text>] [--blaze-commit <text>]";
+
+    public const string BlazePathEnvironmentVariable = "JSS_BLAZE_PATH";
 
     public static CliParseResult Parse(string[] args)
     {
@@ -69,6 +78,7 @@ public static class CliOptionsParser
         string? algorithm = null;
         string? granularity = null;
         bool canonicalize = false;
+        string? blazePath = null;
         int? threshold = null;
         string? output = null;
         bool noEmbedSchemas = false;
@@ -132,7 +142,7 @@ public static class CliOptionsParser
                     }
                     else if (string.Equals(value, "node", StringComparison.Ordinal))
                     {
-                        return CliParseResult.Fail("not available yet", showUsage: false);
+                        granularity = "node";
                     }
                     else
                     {
@@ -156,13 +166,30 @@ public static class CliOptionsParser
                     }
                     else if (string.Equals(value, "on", StringComparison.Ordinal))
                     {
-                        return CliParseResult.Fail("not available yet", showUsage: false);
+                        canonicalize = true;
                     }
                     else
                     {
                         return CliParseResult.Fail("canonicalize must be 'on' or 'off'");
                     }
 
+                    break;
+                }
+
+                case "--blaze-path":
+                {
+                    string? value = TakeValue();
+                    if (value is null)
+                    {
+                        return CliParseResult.Fail("option '--blaze-path' needs a value");
+                    }
+
+                    if (string.IsNullOrWhiteSpace(value))
+                    {
+                        return CliParseResult.Fail("'--blaze-path' needs a file path");
+                    }
+
+                    blazePath = value;
                     break;
                 }
 
@@ -256,12 +283,29 @@ public static class CliOptionsParser
             return CliParseResult.Fail("'--output' needs a file path");
         }
 
+        string effectiveGranularity = granularity ?? "whole";
+        if (string.Equals(effectiveGranularity, "node", StringComparison.Ordinal) && !canonicalize)
+        {
+            return CliParseResult.Fail("granularity 'node' needs '--canonicalize on'");
+        }
+
+        if (canonicalize)
+        {
+            blazePath ??= Environment.GetEnvironmentVariable(BlazePathEnvironmentVariable);
+            if (string.IsNullOrWhiteSpace(blazePath))
+            {
+                return CliParseResult.Fail(
+                    $"canonicalize 'on' needs '--blaze-path' or {BlazePathEnvironmentVariable}");
+            }
+        }
+
         return CliParseResult.Ok(new CliOptions
         {
             InputFolder = input,
             Algorithm = algorithm,
-            Granularity = granularity ?? "whole",
+            Granularity = effectiveGranularity,
             Canonicalize = canonicalize,
+            BlazePath = blazePath,
             Threshold = threshold ?? 80,
             OutputPath = output ?? "pairs.json",
             NoEmbedSchemas = noEmbedSchemas,

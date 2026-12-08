@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\JsonSchemaSimilarity.Core\JsonSchemaSimilarity.Core.csproj" />
+    <ProjectReference Include="..\JsonSchemaSimilarity.Blaze\JsonSchemaSimilarity.Blaze.csproj" />
   </ItemGroup>
 
 </Project>

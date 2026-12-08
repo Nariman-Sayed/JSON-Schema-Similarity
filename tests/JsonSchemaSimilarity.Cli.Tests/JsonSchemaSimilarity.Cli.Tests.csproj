@@ -22,4 +22,13 @@
     <ProjectReference Include="..\..\src\JsonSchemaSimilarity.Cli\JsonSchemaSimilarity.Cli.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\..\docs\research\blaze-canonicalization\serialization-results.json"
+          Link="TestData\serialization-results.json"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\research\blaze-canonicalization\schemas\*.canonical.json"
+          Link="TestData\schemas\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

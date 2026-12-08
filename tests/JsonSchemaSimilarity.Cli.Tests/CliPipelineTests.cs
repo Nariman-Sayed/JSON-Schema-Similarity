@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using JsonSchemaSimilarity.Blaze;
 using JsonSchemaSimilarity.Cli;
 
 namespace JsonSchemaSimilarity.Cli.Tests;
@@ -285,21 +286,166 @@ public class CliPipelineTests
     }
 
     [Fact]
-    public void Run_GranularityNode_ReturnsExitCode2WithNotAvailableYet()
+    public void Run_GranularityNodeWithoutCanonicalize_ReturnsExitCode2WithTheReason()
     {
         (int exitCode, _, string stderr) = RunCli("--input", "whatever", "--algorithm", "fake", "--granularity", "node");
 
         Assert.Equal(2, exitCode);
-        Assert.Equal("not available yet", stderr.Trim());
+        Assert.StartsWith("granularity 'node' needs '--canonicalize on'", stderr, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Run_CanonicalizeOn_ReturnsExitCode2WithNotAvailableYet()
+    public void Run_CanonicalizeOnWithoutAnyPath_ReturnsExitCode2WhenNoEnvironmentVariableIsSet()
     {
-        (int exitCode, _, string stderr) = RunCli("--input", "whatever", "--algorithm", "fake", "--canonicalize", "on");
+        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("JSS_BLAZE_PATH")))
+        {
+            return; // The environment supplies a path, so this case cannot be checked here.
+        }
+
+        (int exitCode, _, string stderr) = RunCli(
+            "--input", "whatever", "--algorithm", "fake", "--canonicalize", "on");
 
         Assert.Equal(2, exitCode);
-        Assert.Equal("not available yet", stderr.Trim());
+        Assert.Contains("JSS_BLAZE_PATH", stderr, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Run_CanonicalizeOnWithMissingBinary_RecordsFailureAndTheRunContinues()
+    {
+        using var folders = new TempFolders();
+        string input = folders.Create("missing-blaze");
+        string output = folders.Create("missing-blaze-out");
+        WriteFile(input, "a.json", "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\"}");
+        WriteFile(input, "b.json", "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"array\"}");
+        string report = Path.Combine(output, "pairs.json");
+        string missingBinary = Path.Combine(folders.Create("no-binary"), "canonicalize");
+
+        (int exitCode, _, _) = RunCli(
+            "--input", input,
+            "--algorithm", "fake",
+            "--canonicalize", "on",
+            "--blaze-path", missingBinary,
+            "--output", report);
+
+        Assert.Equal(0, exitCode);
+
+        JsonElement root = ReadReport(report);
+        Assert.True(root.GetProperty("run").GetProperty("canonicalize").GetBoolean());
+        Assert.Equal(0, root.GetProperty("run").GetProperty("fingerprintedCount").GetInt32());
+        Assert.Equal(2, root.GetProperty("run").GetProperty("failedCount").GetInt32());
+        foreach (JsonElement failure in root.GetProperty("failures").EnumerateArray())
+        {
+            Assert.Equal("canonicalization failed: BlazeNotFoundException", failure.GetProperty("reason").GetString());
+        }
+    }
+
+    [Fact]
+    public void Run_NodeGranularity_FingerprintsEveryNodeAndComparesOnlyAcrossFiles()
+    {
+        using var folders = new TempFolders();
+        string input = folders.Create("node-mode");
+        string output = folders.Create("node-mode-out");
+        WriteFile(input, "a.json", "{\"type\":\"object\"}");
+        WriteFile(input, "b.json", "{\"type\":\"object\"}");
+        string report = Path.Combine(output, "pairs.json");
+
+        CliParseResult parsed = CliOptionsParser.Parse(
+        [
+            "--input", input,
+            "--algorithm", "fake",
+            "--granularity", "node",
+            "--canonicalize", "on",
+            "--blaze-path", "unused-because-the-fake-is-injected",
+            "--threshold", "0",
+            "--output", report,
+        ]);
+        Assert.Null(parsed.Error);
+
+        const string Canonical =
+            """{"$schema":"http://json-schema.org/draft-04/schema#","allOf":[{"$ref":"#/definitions/0"}],"definitions":{"0":{"type":"object"},"1":{"type":"string"}}}""";
+        var fake = new FixedCanonicalizer(Canonical);
+        Assert.True(AlgorithmCatalog.Default.TryResolve("fake", out AlgorithmEntry algorithm));
+
+        new FolderPipeline(new AllPairsCandidateSelector(), _ => fake).Run(parsed.Options!, algorithm);
+
+        JsonElement root = ReadReport(report);
+        JsonElement run = root.GetProperty("run");
+        Assert.Equal("node", run.GetProperty("granularity").GetString());
+        Assert.True(run.GetProperty("canonicalize").GetBoolean());
+        Assert.Equal(2, run.GetProperty("fileCount").GetInt32());
+        Assert.Equal(4, run.GetProperty("fingerprintedCount").GetInt32());
+        Assert.Equal(0, run.GetProperty("failedCount").GetInt32());
+        // Two nodes per file. Same-file pairs are skipped: 6 index pairs minus
+        // the two pairs inside a file leaves 4 cross-file comparisons.
+        Assert.Equal(4, run.GetProperty("comparedPairs").GetInt32());
+
+        string[] ids = root.GetProperty("schemas").EnumerateArray()
+            .Select(schema => schema.GetProperty("id").GetString()!)
+            .ToArray();
+        Assert.Equal(new[] { "a.json#0", "a.json#1", "b.json#0", "b.json#1" }, ids);
+
+        JsonElement schemaText = root.GetProperty("schemaText");
+        Assert.Equal("{\"type\":\"object\"}", schemaText.GetProperty("a.json#0").GetString());
+        Assert.Equal("{\"type\":\"string\"}", schemaText.GetProperty("b.json#1").GetString());
+    }
+
+    [Fact]
+    public void Run_CanonicalizeWhole_FingerprintsCanonicalTextAndEmbedsRawText()
+    {
+        using var folders = new TempFolders();
+        string input = folders.Create("canonicalize-whole");
+        string output = folders.Create("canonicalize-whole-out");
+        const string RawA = "{\"type\":\"object\",\"title\":\"A\"}";
+        const string RawB = "{\"type\":\"object\",\"title\":\"B\"}";
+        WriteFile(input, "a.json", RawA);
+        WriteFile(input, "b.json", RawB);
+        string report = Path.Combine(output, "pairs.json");
+
+        CliParseResult parsed = CliOptionsParser.Parse(
+        [
+            "--input", input,
+            "--algorithm", "fake",
+            "--canonicalize", "on",
+            "--blaze-path", "unused-because-the-fake-is-injected",
+            "--output", report,
+        ]);
+        Assert.Null(parsed.Error);
+
+        const string Canonical = """{"type":"object"}""";
+        var fake = new FixedCanonicalizer(Canonical);
+        Assert.True(AlgorithmCatalog.Default.TryResolve("fake", out AlgorithmEntry algorithm));
+
+        new FolderPipeline(new AllPairsCandidateSelector(), _ => fake).Run(parsed.Options!, algorithm);
+
+        JsonElement root = ReadReport(report);
+        Assert.Equal(2, root.GetProperty("run").GetProperty("fingerprintedCount").GetInt32());
+        JsonElement schemas = root.GetProperty("schemas");
+        Assert.Equal(
+            schemas[0].GetProperty("fingerprintLength").GetInt32(),
+            schemas[1].GetProperty("fingerprintLength").GetInt32());
+        Assert.Equal(100m, root.GetProperty("pairs")[0].GetProperty("score").GetDecimal());
+
+        JsonElement schemaText = root.GetProperty("schemaText");
+        Assert.Equal(RawA, schemaText.GetProperty("a.json").GetString());
+        Assert.Equal(RawB, schemaText.GetProperty("b.json").GetString());
+    }
+
+    [Fact]
+    public void Parse_CanonicalizeOnTakesThePathFromTheOptionBeforeTheEnvironment()
+    {
+        CliParseResult parsed = CliOptionsParser.Parse(
+        [
+            "--input", "folder",
+            "--algorithm", "compact",
+            "--canonicalize", "on",
+            "--blaze-path", "/tmp/canonicalize",
+            "--granularity", "node",
+        ]);
+
+        Assert.Null(parsed.Error);
+        Assert.True(parsed.Options!.Canonicalize);
+        Assert.Equal("/tmp/canonicalize", parsed.Options.BlazePath);
+        Assert.Equal("node", parsed.Options.Granularity);
     }
 
     [Fact]
@@ -359,6 +505,12 @@ public class CliPipelineTests
         }
 
         File.WriteAllText(path, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+    }
+
+    private sealed class FixedCanonicalizer(string canonicalJson) : IBlazeCanonicalizer
+    {
+        public BlazeCanonicalizationResult Canonicalize(string schemaJson) =>
+            new(canonicalJson, "http://json-schema.org/draft-04/schema#", null);
     }
 
     private sealed class TempFolders : IDisposable

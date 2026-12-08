@@ -1,16 +1,19 @@
 using System.Diagnostics;
 using System.Globalization;
+using JsonSchemaSimilarity.Blaze;
 using JsonSchemaSimilarity.Core.Contracts;
 
 namespace JsonSchemaSimilarity.Cli;
 
-// Runs the folder pipeline: enumerate files, fingerprint each file exactly
-// once, compare all candidate pairs, and write one JSON report. A file that
-// cannot be read, is empty, or fails fingerprinting becomes a failure entry
-// and the run continues.
+// Runs the folder pipeline: enumerate files, optionally canonicalize, split
+// into units (one per file for "whole", one per node for "node"), fingerprint
+// each unit exactly once, compare all candidate pairs, and write one JSON
+// report. A file that cannot be read, cannot be canonicalized, or fails
+// fingerprinting becomes a failure entry and the run continues.
 public sealed class FolderPipeline
 {
     private readonly ICandidateSelector _candidateSelector;
+    private readonly Func<CliOptions, IBlazeCanonicalizer>? _canonicalizerFactory;
 
     public FolderPipeline()
         : this(new AllPairsCandidateSelector())
@@ -18,10 +21,22 @@ public sealed class FolderPipeline
     }
 
     public FolderPipeline(ICandidateSelector candidateSelector)
+        : this(candidateSelector, null)
+    {
+    }
+
+    // The factory exists so tests can run node and canonicalize modes without
+    // the real Blaze binary. Program uses the default factory.
+    public FolderPipeline(
+        ICandidateSelector candidateSelector,
+        Func<CliOptions, IBlazeCanonicalizer>? canonicalizerFactory)
     {
         ArgumentNullException.ThrowIfNull(candidateSelector);
         _candidateSelector = candidateSelector;
+        _canonicalizerFactory = canonicalizerFactory;
     }
+
+    private sealed record Unit(int Owner, string Id, string FingerprintText, string EmbedText);
 
     public void Run(CliOptions options, AlgorithmEntry algorithm)
     {
@@ -36,13 +51,16 @@ public sealed class FolderPipeline
         List<(string Id, string FullPath)> entries = EnumerateFiles(options.InputFolder);
 
         int fileCount = entries.Count;
-        var fingerprints = new Fingerprint?[fileCount];
+        var workingTexts = new string?[fileCount];
         var rawTexts = new string?[fileCount];
-        var failureReasons = new string?[fileCount];
+        var fileFailureReasons = new string?[fileCount];
 
-        // 2. Fingerprint every file exactly once, in parallel with bounded
-        //    parallelism. Writes go to distinct array slots, so the loop body
-        //    needs no locking.
+        IBlazeCanonicalizer? canonicalizer = options.Canonicalize
+            ? (_canonicalizerFactory ?? CreateCanonicalizer)(options)
+            : null;
+
+        // 2. Read every file, and canonicalize it when requested, in parallel.
+        //    Writes go to distinct array slots, so the loop body needs no lock.
         Parallel.For(
             0,
             fileCount,
@@ -57,54 +75,129 @@ public sealed class FolderPipeline
                 }
                 catch (Exception)
                 {
-                    failureReasons[index] = "could not read file";
+                    fileFailureReasons[index] = "could not read file";
                     return;
                 }
 
-                FingerprintResult result = algorithm.Fingerprinter.Fingerprint(new JsonSchemaDocument(text));
-                if (result.IsSuccess && result.Fingerprint is not null)
+                rawTexts[index] = text;
+                if (canonicalizer is null)
                 {
-                    fingerprints[index] = result.Fingerprint;
-                    if (!options.NoEmbedSchemas)
-                    {
-                        rawTexts[index] = text;
-                    }
+                    workingTexts[index] = text;
+                    return;
                 }
-                else
+
+                try
                 {
-                    // The current MinHash fingerprinter maps bad JSON to the
-                    // EmptyInput error, so such files land here with that
-                    // reason. See docs/pipeline.md.
-                    failureReasons[index] = $"fingerprinting failed: {result.Error}";
+                    workingTexts[index] = canonicalizer.Canonicalize(text).CanonicalJson;
+                }
+                catch (BlazeException exception)
+                {
+                    fileFailureReasons[index] = $"canonicalization failed: {exception.GetType().Name}";
                 }
             });
 
-        var failures = new List<FailureEntry>(fileCount);
-        var fingerprintedIds = new List<string>(fileCount);
-        var fingerprintValues = new List<Fingerprint>(fileCount);
-        var schemas = new List<SchemaSummary>(fileCount);
+        // 3. Build the units that will be fingerprinted. In "whole" mode there
+        //    is one unit per readable file. In "node" mode the canonical text
+        //    is split with the format 1.0 serializer and every node becomes a
+        //    unit; skipped files are the ones that failed above.
+        var units = new List<Unit>(fileCount);
         for (int index = 0; index < fileCount; index++)
         {
-            if (failureReasons[index] is not null)
+            if (fileFailureReasons[index] is not null)
             {
-                failures.Add(new FailureEntry(entries[index].Id, failureReasons[index]!));
                 continue;
             }
 
-            fingerprintedIds.Add(entries[index].Id);
-            fingerprintValues.Add(fingerprints[index]!);
-            schemas.Add(new SchemaSummary(entries[index].Id, fingerprints[index]!.Representation.Length));
+            string id = entries[index].Id;
+            string text = workingTexts[index]!;
+            if (string.Equals(options.Granularity, "node", StringComparison.Ordinal))
+            {
+                SerializedSchema serialized;
+                try
+                {
+                    serialized = CanonicalNodeSerializer.Serialize(text, id);
+                }
+                catch (Exception exception) when (exception is FormatException or System.Text.Json.JsonException)
+                {
+                    fileFailureReasons[index] = $"serialization failed: {exception.GetType().Name}";
+                    continue;
+                }
+
+                foreach ((string nodeId, string nodeText) in serialized.Nodes)
+                {
+                    units.Add(new Unit(index, $"{id}#{nodeId}", nodeText, nodeText));
+                }
+            }
+            else
+            {
+                units.Add(new Unit(index, id, text, rawTexts[index]!));
+            }
         }
 
-        // 3. Compare pairs through the candidate selector. AllPairs compares
-        //    every pair i<j, so the number of comparisons is N(N-1)/2. A
-        //    candidate generation step can replace the selector later without
-        //    changing this loop.
+        // 4. Fingerprint every unit exactly once, in parallel.
+        var unitFingerprints = new Fingerprint?[units.Count];
+        var unitFailureReasons = new string?[units.Count];
+        Parallel.For(
+            0,
+            units.Count,
+            new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount },
+            index =>
+            {
+                FingerprintResult result = algorithm.Fingerprinter.Fingerprint(
+                    new JsonSchemaDocument(units[index].FingerprintText));
+                if (result.IsSuccess && result.Fingerprint is not null)
+                {
+                    unitFingerprints[index] = result.Fingerprint;
+                }
+                else
+                {
+                    unitFailureReasons[index] = $"fingerprinting failed: {result.Error}";
+                }
+            });
+
+        var failures = new List<FailureEntry>();
+        for (int index = 0; index < fileCount; index++)
+        {
+            if (fileFailureReasons[index] is not null)
+            {
+                failures.Add(new FailureEntry(entries[index].Id, fileFailureReasons[index]!));
+            }
+        }
+
+        var owners = new List<int>(units.Count);
+        var fingerprintedIds = new List<string>(units.Count);
+        var fingerprintValues = new List<Fingerprint>(units.Count);
+        var schemas = new List<SchemaSummary>(units.Count);
+        var embedTextById = new Dictionary<string, string>(StringComparer.Ordinal);
+        for (int index = 0; index < units.Count; index++)
+        {
+            if (unitFailureReasons[index] is not null)
+            {
+                failures.Add(new FailureEntry(units[index].Id, unitFailureReasons[index]!));
+                continue;
+            }
+
+            owners.Add(units[index].Owner);
+            fingerprintedIds.Add(units[index].Id);
+            fingerprintValues.Add(unitFingerprints[index]!);
+            schemas.Add(new SchemaSummary(units[index].Id, unitFingerprints[index]!.Representation.Length));
+            embedTextById[units[index].Id] = units[index].EmbedText;
+        }
+
+        // 5. Compare pairs through the candidate selector. AllPairs compares
+        //    every pair i<j, so the number of comparisons is N(N-1)/2. In node
+        //    mode nodes from the same file are not compared with each other.
         var pairs = new List<PairEntry>();
         int comparedPairs = 0;
         int incomparablePairs = 0;
         foreach (CandidatePair candidate in _candidateSelector.SelectCandidates(fingerprintValues.Count))
         {
+            if (string.Equals(options.Granularity, "node", StringComparison.Ordinal) &&
+                owners[candidate.LeftIndex] == owners[candidate.RightIndex])
+            {
+                continue;
+            }
+
             comparedPairs++;
 
             SimilarityResult result = algorithm.Comparer.Compare(
@@ -143,8 +236,9 @@ public sealed class FolderPipeline
             return string.CompareOrdinal(left.Right, right.Right);
         });
 
-        // 4. Embed the raw text of the ids that appear in pairs, unless the
-        //    run was started with --no-embed-schemas.
+        // 6. Embed the text of the ids that appear in pairs, unless the run was
+        //    started with --no-embed-schemas. Whole mode embeds the raw file
+        //    text; node mode embeds the node string.
         IReadOnlyDictionary<string, string>? schemaText = null;
         if (!options.NoEmbedSchemas)
         {
@@ -155,19 +249,10 @@ public sealed class FolderPipeline
                 idsInPairs.Add(pair.Right);
             }
 
-            var textById = new Dictionary<string, string>(StringComparer.Ordinal);
-            for (int index = 0; index < fileCount; index++)
-            {
-                if (rawTexts[index] is not null)
-                {
-                    textById[entries[index].Id] = rawTexts[index]!;
-                }
-            }
-
             var embedded = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (string id in idsInPairs)
             {
-                embedded[id] = textById[id];
+                embedded[id] = embedTextById[id];
             }
 
             schemaText = embedded;
@@ -207,6 +292,13 @@ public sealed class FolderPipeline
             pairs.Count,
             stopwatch.Elapsed.TotalMilliseconds.ToString("0", CultureInfo.InvariantCulture)));
     }
+
+    private static IBlazeCanonicalizer CreateCanonicalizer(CliOptions options) =>
+        new BlazeCanonicalizer(new ProcessRunner(), new BlazeCanonicalizerOptions
+        {
+            ExecutablePath = options.BlazePath!,
+            BlazeCommit = options.BlazeCommit,
+        });
 
     private static List<(string Id, string FullPath)> EnumerateFiles(string inputFolder)
     {

@@ -20,6 +20,7 @@ public sealed class AlgorithmCatalog
     {
         Add(new AlgorithmEntry("fake", new FakeFingerprinter(), new FakeSimilarityComparer()));
         Add(new AlgorithmEntry("minhash", new MinHashFingerprinter(), new MinHashSimilarityComparer()));
+        Add(new AlgorithmEntry("compact", new CompactFingerprinter(), new CompactSimilarityComparer()));
     }
 
     public bool TryResolve(string? name, out AlgorithmEntry entry)
