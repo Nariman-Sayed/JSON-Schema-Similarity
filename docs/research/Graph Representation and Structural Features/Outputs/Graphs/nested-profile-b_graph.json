@@ -1,0 +1,143 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "object",
+      "properties": {
+        "profile": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "1",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "2",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "extends": [
+            {
+              "$ref": "#/definitions/5"
+            }
+          ],
+          "required": false
+        },
+        "contact": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": [
+            "email"
+          ]
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "3",
+      "type": "object",
+      "properties": {
+        "email": {
+          "extends": [
+            {
+              "$ref": "#/definitions/4"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "4",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "format": "email",
+        "minLength": 0
+      }
+    },
+    {
+      "id": "5",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minLength": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "2",
+      "path": "definitions/0/properties/profile/extends/0"
+    },
+    {
+      "source": "0",
+      "target": "1",
+      "path": "definitions/0/additionalProperties"
+    },
+    {
+      "source": "2",
+      "target": "5",
+      "path": "definitions/2/properties/displayName/extends/0"
+    },
+    {
+      "source": "2",
+      "target": "3",
+      "path": "definitions/2/properties/contact/extends/0"
+    },
+    {
+      "source": "2",
+      "target": "1",
+      "path": "definitions/2/additionalProperties"
+    },
+    {
+      "source": "3",
+      "target": "4",
+      "path": "definitions/3/properties/email/extends/0"
+    },
+    {
+      "source": "3",
+      "target": "1",
+      "path": "definitions/3/additionalProperties"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}
