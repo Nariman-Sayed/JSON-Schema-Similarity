@@ -51,6 +51,7 @@ builder.Services.AddSingleton<AlgorithmRegistry>(sp =>
         sp.GetRequiredService<ISimilarityComparer>());
 
     registry.Register("minhash", new MinHashFingerprinter(), new MinHashSimilarityComparer());
+    registry.Register("compact", new CompactFingerprinter(), new CompactSimilarityComparer());
 
     registry.Freeze();
     return registry;

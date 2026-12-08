@@ -102,6 +102,37 @@ public class AlgorithmSelectionIntegrationTests : IClassFixture<WebApplicationFa
     }
 
     [Fact]
+    public async Task Fingerprint_CompactAlgorithm_Returns100CharacterRepresentation()
+    {
+        HttpClient client = _factory.CreateClient();
+
+        HttpResponseMessage response = await client.PostAsJsonAsync(
+            FingerprintRoute,
+            new FingerprintSchemaRequest(SchemaA, "compact"));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        FingerprintSchemaResponse? body = await response.Content.ReadFromJsonAsync<FingerprintSchemaResponse>();
+        Assert.NotNull(body);
+        Assert.Equal(100, body!.Representation.Length);
+        Assert.Contains(':', body.Representation);
+    }
+
+    [Fact]
+    public async Task Compare_CompactAlgorithm_IdenticalSchemaScoresMaximum()
+    {
+        HttpClient client = _factory.CreateClient();
+
+        HttpResponseMessage response = await client.PostAsJsonAsync(
+            CompareRoute,
+            new CompareSchemasRequest(SchemaA, SchemaA, "compact"));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        CompareSchemasResponse? body = await response.Content.ReadFromJsonAsync<CompareSchemasResponse>();
+        Assert.NotNull(body);
+        Assert.Equal(SimilarityResult.MaximumScore, body!.Score);
+    }
+
+    [Fact]
     public async Task Fingerprint_AlgorithmCaseInsensitiveFake_Works()
     {
         HttpClient client = _factory.CreateClient();
