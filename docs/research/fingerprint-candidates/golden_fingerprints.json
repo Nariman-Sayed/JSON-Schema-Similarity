@@ -1,0 +1,278 @@
+{
+  "algorithm": "compact-bbit-minhash-v1",
+  "seed": 42,
+  "b": 4,
+  "k": 132,
+  "exact_bytes": 8,
+  "max_length": 100,
+  "schemas": [
+    {
+      "id": "dataset/address-inline.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"address\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"street\": { \"type\": \"string\" },\n          \"city\": { \"type\": \"string\" }\n        },\n        \"required\": [\"street\"]\n      }\n    }\n}",
+      "token_count": 12,
+      "fingerprint": "i5xWtnAs1lQ:tGggqDLMNWJbWXo2hNnOISz2Bw-vyMhof1N2E_NnSb1hi7dCOqGzMvKSIDK5b9c5pGp0k7LHBOa_9Z9-T6xFJAWK",
+      "length": 100
+    },
+    {
+      "id": "dataset/address-ref.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"address\": {\n        \"$ref\": \"#/$defs/Address\"\n      }\n    },\n    \"$defs\": {\n      \"Address\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"street\": { \"type\": \"string\" },\n          \"city\": { \"type\": \"string\" }\n        },\n        \"required\": [\"street\"]\n      }\n    }\n}",
+      "token_count": 15,
+      "fingerprint": "UWlhs8OQAz0:xBhA9rCUE6IoVyo2jaolpwUCjQ_HuwshH5hEQFn-C7UnhGOh-dR2eX5bijEWP70Iygl9873jBJP9JdgGFsTOn7iL",
+      "length": 100
+    },
+    {
+      "id": "dataset/event.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"title\": { \"type\": \"string\" },\n      \"startsAt\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\"\n      },\n      \"attendees\": {\n        \"type\": \"array\",\n        \"items\": { \"type\": \"string\" }\n      }\n    },\n    \"required\": [\"title\", \"startsAt\"]\n}",
+      "token_count": 18,
+      "fingerprint": "k4tCkuRn_4w:0KBpXntRQxIaHrtycYYP5jAuwvm1CpdjlwOr4ca4K6wZxHNJXER70SNjRjtFb1v7wcMF6rOZCYHKlbrI-AGBJuUF",
+      "length": 100
+    },
+    {
+      "id": "dataset/nested-profile-a.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"profile\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"displayName\": { \"type\": \"string\" },\n          \"contact\": {\n            \"type\": \"object\",\n            \"properties\": {\n              \"email\": {\n                \"type\": \"string\",\n                \"format\": \"email\"\n              }\n            }\n          }\n        }\n      }\n    }\n}",
+      "token_count": 16,
+      "fingerprint": "9T6OL_LCopU:eM2wxlMbFxgg16T8892WLkjo0y9cXHHIdj_i_uHaX-RimhIrJcRx7bYAuF9tDzvZOct5A7T9Dp7NipUOrq12MY-I",
+      "length": 100
+    },
+    {
+      "id": "dataset/nested-profile-b.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"profile\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"displayName\": { \"type\": \"string\" },\n          \"contact\": {\n            \"type\": \"object\",\n            \"properties\": {\n              \"email\": {\n                \"type\": \"string\",\n                \"format\": \"email\"\n              }\n            },\n            \"required\": [\"email\"]\n          }\n        }\n      }\n    }\n}",
+      "token_count": 17,
+      "fingerprint": "Qvd0MWMyGJg:eM2wxlMbFx4j16T8892TLkjo0_9cXHFYdm_i_uHaX-RimhIrJcRx7bYAuF9tDzvZOcx5A7T9Bp7NipUOrq12Mb-I",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-a.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"name\": { \"type\": \"string\" },\n      \"age\": { \"type\": \"integer\" }\n    },\n    \"required\": [\"name\"]\n}",
+      "token_count": 9,
+      "fingerprint": "oTtc_szZgmE:omigV9zKMxreSsgKyXEkkE1utz84in2pp1OTIb8fkg5izTJ7XxRxBfIycAM13xCkriz1Y7sVAesHZaUD5_p0TBuE",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-age-minimum-18.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"name\": { \"type\": \"string\" },\n      \"age\": {\n        \"type\": \"integer\",\n        \"minimum\": 18\n      }\n    },\n    \"required\": [\"name\"]\n}",
+      "token_count": 13,
+      "fingerprint": "DQqhPFsloSc:vmigVNz6MxreSsgKyTEk8L0Ote84it2pV1OTsb8fki5iziJxHxRxe_IycAeV3xCkpywlY6sRAe5nZaUD5_B0RBuA",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-age-number.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"name\": { \"type\": \"string\" },\n      \"age\": { \"type\": \"number\" }\n    },\n    \"required\": [\"name\"]\n}",
+      "token_count": 9,
+      "fingerprint": "xGwrKpJiYl4:QmigUdLKIxq-ms0MyXEkkN1j5z84iX2pp1PTcb8flA5izTpzXxRxVfLycAM53xCurixFY7sVAecHZawDVyqkTBuE",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-age-removed.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"name\": { \"type\": \"string\" }\n    },\n    \"required\": [\"name\"]\n}",
+      "token_count": 6,
+      "fingerprint": "IfBluZpGwdc:omig4dLKIxq7RsgMyXskld1utz84iX2ppyN2IbMfRAdk7bIrnxRxtTIyMAA5_zCrrpiqo7sVAuEHZawDWCp0TBaE",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-email-added.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"name\": { \"type\": \"string\" },\n      \"age\": { \"type\": \"integer\" },\n      \"email\": {\n        \"type\": \"string\",\n        \"format\": \"email\"\n      }\n    },\n    \"required\": [\"name\"]\n}",
+      "token_count": 14,
+      "fingerprint": "1TlPOMWPWhQ:4wigV9xyMxreSsgKwXEkMF1htw842n2ZN1OTIb-vkghiwgJwVhRxBVMyPsPF3xCkziz1Y7tVAVlnRaUDZ_VzTBuE",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-fullname-renamed.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"fullName\": { \"type\": \"string\" },\n      \"age\": { \"type\": \"integer\" }\n    },\n    \"required\": [\"fullName\"]\n}",
+      "token_count": 9,
+      "fingerprint": "qczmQU1we30:S29QV9HAM-Ldj3zK0VG9cExqva9vSmc5eVMDsS8XmB5sL-92HURwCwk8cD9l3xvSuif1M73PAeqvNRULp0d5LruO",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-identical-copy.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"name\": { \"type\": \"string\" },\n      \"age\": { \"type\": \"integer\" }\n    },\n    \"required\": [\"name\"]\n}",
+      "token_count": 9,
+      "fingerprint": "oTtc_szZgmE:omigV9zKMxreSsgKyXEkkE1utz84in2pp1OTIb8fkg5izTJ7XxRxBfIycAM13xCkriz1Y7sVAesHZaUD5_p0TBuE",
+      "length": 100
+    },
+    {
+      "id": "dataset/person-property-order.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"age\": { \"type\": \"integer\" },\n      \"name\": { \"type\": \"string\" }\n    },\n    \"required\": [\"name\"]\n}",
+      "token_count": 9,
+      "fingerprint": "oTtc_szZgmE:omigV9zKMxreSsgKyXEkkE1utz84in2pp1OTIb8fkg5izTJ7XxRxBfIycAM13xCkriz1Y7sVAesHZaUD5_p0TBuE",
+      "length": 100
+    },
+    {
+      "id": "dataset/product.json",
+      "raw_json": "{\n    \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n    \"type\": \"object\",\n    \"properties\": {\n      \"sku\": { \"type\": \"string\" },\n      \"price\": {\n        \"type\": \"number\",\n        \"minimum\": 0\n      },\n      \"inStock\": { \"type\": \"boolean\" }\n    },\n    \"required\": [\"sku\", \"price\"]\n}",
+      "token_count": 17,
+      "fingerprint": "vlsTr55uOmM:CjZwvIF-YjI1XFSGgq11xyAeII8vCrHLMruQofXZNPRjFSL2fER_M-E4N2D5OLshApUsY7GJCqIF9ZsO6iKPPyGL",
+      "length": 100
+    },
+    {
+      "id": "contract:compact_object",
+      "raw_json": "{\"type\":\"object\"}",
+      "token_count": 2,
+      "fingerprint": "oseZJio848E:NfiAu3bPQzKLZsh2dGBdJdC5uk9Pz2f5p4M74ROnACdkgL-7nFR8TPs2wDuZX9uvo2xK470VAOavxYwNWCF2wwiL",
+      "length": 100
+    },
+    {
+      "id": "contract:empty_object",
+      "raw_json": "{}",
+      "token_count": 1,
+      "fingerprint": "RBNvo1WzZ4o:C7F_XmGy1oeLmMq37ovfe9Azlfvcu4eL4-Ct8xrT7IL3j5tk6qKJoTGdhx1u7HcGfiOLNySKnKjrzBx-311OvQCk",
+      "length": 100
+    },
+    {
+      "id": "contract:many_properties_300",
+      "raw_json": "{\"type\":\"object\",\"properties\":{\"property000\":{\"type\":\"string\"},\"property001\":{\"type\":\"string\"},\"property002\":{\"type\":\"string\"},\"property003\":{\"type\":\"string\"},\"property004\":{\"type\":\"string\"},\"property005\":{\"type\":\"string\"},\"property006\":{\"type\":\"string\"},\"property007\":{\"type\":\"string\"},\"property008\":{\"type\":\"string\"},\"property009\":{\"type\":\"string\"},\"property010\":{\"type\":\"string\"},\"property011\":{\"type\":\"string\"},\"property012\":{\"type\":\"string\"},\"property013\":{\"type\":\"string\"},\"property014\":{\"type\":\"string\"},\"property015\":{\"type\":\"string\"},\"property016\":{\"type\":\"string\"},\"property017\":{\"type\":\"string\"},\"property018\":{\"type\":\"string\"},\"property019\":{\"type\":\"string\"},\"property020\":{\"type\":\"string\"},\"property021\":{\"type\":\"string\"},\"property022\":{\"type\":\"string\"},\"property023\":{\"type\":\"string\"},\"property024\":{\"type\":\"string\"},\"property025\":{\"type\":\"string\"},\"property026\":{\"type\":\"string\"},\"property027\":{\"type\":\"string\"},\"property028\":{\"type\":\"string\"},\"property029\":{\"type\":\"string\"},\"property030\":{\"type\":\"string\"},\"property031\":{\"type\":\"string\"},\"property032\":{\"type\":\"string\"},\"property033\":{\"type\":\"string\"},\"property034\":{\"type\":\"string\"},\"property035\":{\"type\":\"string\"},\"property036\":{\"type\":\"string\"},\"property037\":{\"type\":\"string\"},\"property038\":{\"type\":\"string\"},\"property039\":{\"type\":\"string\"},\"property040\":{\"type\":\"string\"},\"property041\":{\"type\":\"string\"},\"property042\":{\"type\":\"string\"},\"property043\":{\"type\":\"string\"},\"property044\":{\"type\":\"string\"},\"property045\":{\"type\":\"string\"},\"property046\":{\"type\":\"string\"},\"property047\":{\"type\":\"string\"},\"property048\":{\"type\":\"string\"},\"property049\":{\"type\":\"string\"},\"property050\":{\"type\":\"string\"},\"property051\":{\"type\":\"string\"},\"property052\":{\"type\":\"string\"},\"property053\":{\"type\":\"string\"},\"property054\":{\"type\":\"string\"},\"property055\":{\"type\":\"string\"},\"property056\":{\"type\":\"string\"},\"property057\":{\"type\":\"string\"},\"property058\":{\"type\":\"string\"},\"property059\":{\"type\":\"string\"},\"property060\":{\"type\":\"string\"},\"property061\":{\"type\":\"string\"},\"property062\":{\"type\":\"string\"},\"property063\":{\"type\":\"string\"},\"property064\":{\"type\":\"string\"},\"property065\":{\"type\":\"string\"},\"property066\":{\"type\":\"string\"},\"property067\":{\"type\":\"string\"},\"property068\":{\"type\":\"string\"},\"property069\":{\"type\":\"string\"},\"property070\":{\"type\":\"string\"},\"property071\":{\"type\":\"string\"},\"property072\":{\"type\":\"string\"},\"property073\":{\"type\":\"string\"},\"property074\":{\"type\":\"string\"},\"property075\":{\"type\":\"string\"},\"property076\":{\"type\":\"string\"},\"property077\":{\"type\":\"string\"},\"property078\":{\"type\":\"string\"},\"property079\":{\"type\":\"string\"},\"property080\":{\"type\":\"string\"},\"property081\":{\"type\":\"string\"},\"property082\":{\"type\":\"string\"},\"property083\":{\"type\":\"string\"},\"property084\":{\"type\":\"string\"},\"property085\":{\"type\":\"string\"},\"property086\":{\"type\":\"string\"},\"property087\":{\"type\":\"string\"},\"property088\":{\"type\":\"string\"},\"property089\":{\"type\":\"string\"},\"property090\":{\"type\":\"string\"},\"property091\":{\"type\":\"string\"},\"property092\":{\"type\":\"string\"},\"property093\":{\"type\":\"string\"},\"property094\":{\"type\":\"string\"},\"property095\":{\"type\":\"string\"},\"property096\":{\"type\":\"string\"},\"property097\":{\"type\":\"string\"},\"property098\":{\"type\":\"string\"},\"property099\":{\"type\":\"string\"},\"property100\":{\"type\":\"string\"},\"property101\":{\"type\":\"string\"},\"property102\":{\"type\":\"string\"},\"property103\":{\"type\":\"string\"},\"property104\":{\"type\":\"string\"},\"property105\":{\"type\":\"string\"},\"property106\":{\"type\":\"string\"},\"property107\":{\"type\":\"string\"},\"property108\":{\"type\":\"string\"},\"property109\":{\"type\":\"string\"},\"property110\":{\"type\":\"string\"},\"property111\":{\"type\":\"string\"},\"property112\":{\"type\":\"string\"},\"property113\":{\"type\":\"string\"},\"property114\":{\"type\":\"string\"},\"property115\":{\"type\":\"string\"},\"property116\":{\"type\":\"string\"},\"property117\":{\"type\":\"string\"},\"property118\":{\"type\":\"string\"},\"property119\":{\"type\":\"string\"},\"property120\":{\"type\":\"string\"},\"property121\":{\"type\":\"string\"},\"property122\":{\"type\":\"string\"},\"property123\":{\"type\":\"string\"},\"property124\":{\"type\":\"string\"},\"property125\":{\"type\":\"string\"},\"property126\":{\"type\":\"string\"},\"property127\":{\"type\":\"string\"},\"property128\":{\"type\":\"string\"},\"property129\":{\"type\":\"string\"},\"property130\":{\"type\":\"string\"},\"property131\":{\"type\":\"string\"},\"property132\":{\"type\":\"string\"},\"property133\":{\"type\":\"string\"},\"property134\":{\"type\":\"string\"},\"property135\":{\"type\":\"string\"},\"property136\":{\"type\":\"string\"},\"property137\":{\"type\":\"string\"},\"property138\":{\"type\":\"string\"},\"property139\":{\"type\":\"string\"},\"property140\":{\"type\":\"string\"},\"property141\":{\"type\":\"string\"},\"property142\":{\"type\":\"string\"},\"property143\":{\"type\":\"string\"},\"property144\":{\"type\":\"string\"},\"property145\":{\"type\":\"string\"},\"property146\":{\"type\":\"string\"},\"property147\":{\"type\":\"string\"},\"property148\":{\"type\":\"string\"},\"property149\":{\"type\":\"string\"},\"property150\":{\"type\":\"string\"},\"property151\":{\"type\":\"string\"},\"property152\":{\"type\":\"string\"},\"property153\":{\"type\":\"string\"},\"property154\":{\"type\":\"string\"},\"property155\":{\"type\":\"string\"},\"property156\":{\"type\":\"string\"},\"property157\":{\"type\":\"string\"},\"property158\":{\"type\":\"string\"},\"property159\":{\"type\":\"string\"},\"property160\":{\"type\":\"string\"},\"property161\":{\"type\":\"string\"},\"property162\":{\"type\":\"string\"},\"property163\":{\"type\":\"string\"},\"property164\":{\"type\":\"string\"},\"property165\":{\"type\":\"string\"},\"property166\":{\"type\":\"string\"},\"property167\":{\"type\":\"string\"},\"property168\":{\"type\":\"string\"},\"property169\":{\"type\":\"string\"},\"property170\":{\"type\":\"string\"},\"property171\":{\"type\":\"string\"},\"property172\":{\"type\":\"string\"},\"property173\":{\"type\":\"string\"},\"property174\":{\"type\":\"string\"},\"property175\":{\"type\":\"string\"},\"property176\":{\"type\":\"string\"},\"property177\":{\"type\":\"string\"},\"property178\":{\"type\":\"string\"},\"property179\":{\"type\":\"string\"},\"property180\":{\"type\":\"string\"},\"property181\":{\"type\":\"string\"},\"property182\":{\"type\":\"string\"},\"property183\":{\"type\":\"string\"},\"property184\":{\"type\":\"string\"},\"property185\":{\"type\":\"string\"},\"property186\":{\"type\":\"string\"},\"property187\":{\"type\":\"string\"},\"property188\":{\"type\":\"string\"},\"property189\":{\"type\":\"string\"},\"property190\":{\"type\":\"string\"},\"property191\":{\"type\":\"string\"},\"property192\":{\"type\":\"string\"},\"property193\":{\"type\":\"string\"},\"property194\":{\"type\":\"string\"},\"property195\":{\"type\":\"string\"},\"property196\":{\"type\":\"string\"},\"property197\":{\"type\":\"string\"},\"property198\":{\"type\":\"string\"},\"property199\":{\"type\":\"string\"},\"property200\":{\"type\":\"string\"},\"property201\":{\"type\":\"string\"},\"property202\":{\"type\":\"string\"},\"property203\":{\"type\":\"string\"},\"property204\":{\"type\":\"string\"},\"property205\":{\"type\":\"string\"},\"property206\":{\"type\":\"string\"},\"property207\":{\"type\":\"string\"},\"property208\":{\"type\":\"string\"},\"property209\":{\"type\":\"string\"},\"property210\":{\"type\":\"string\"},\"property211\":{\"type\":\"string\"},\"property212\":{\"type\":\"string\"},\"property213\":{\"type\":\"string\"},\"property214\":{\"type\":\"string\"},\"property215\":{\"type\":\"string\"},\"property216\":{\"type\":\"string\"},\"property217\":{\"type\":\"string\"},\"property218\":{\"type\":\"string\"},\"property219\":{\"type\":\"string\"},\"property220\":{\"type\":\"string\"},\"property221\":{\"type\":\"string\"},\"property222\":{\"type\":\"string\"},\"property223\":{\"type\":\"string\"},\"property224\":{\"type\":\"string\"},\"property225\":{\"type\":\"string\"},\"property226\":{\"type\":\"string\"},\"property227\":{\"type\":\"string\"},\"property228\":{\"type\":\"string\"},\"property229\":{\"type\":\"string\"},\"property230\":{\"type\":\"string\"},\"property231\":{\"type\":\"string\"},\"property232\":{\"type\":\"string\"},\"property233\":{\"type\":\"string\"},\"property234\":{\"type\":\"string\"},\"property235\":{\"type\":\"string\"},\"property236\":{\"type\":\"string\"},\"property237\":{\"type\":\"string\"},\"property238\":{\"type\":\"string\"},\"property239\":{\"type\":\"string\"},\"property240\":{\"type\":\"string\"},\"property241\":{\"type\":\"string\"},\"property242\":{\"type\":\"string\"},\"property243\":{\"type\":\"string\"},\"property244\":{\"type\":\"string\"},\"property245\":{\"type\":\"string\"},\"property246\":{\"type\":\"string\"},\"property247\":{\"type\":\"string\"},\"property248\":{\"type\":\"string\"},\"property249\":{\"type\":\"string\"},\"property250\":{\"type\":\"string\"},\"property251\":{\"type\":\"string\"},\"property252\":{\"type\":\"string\"},\"property253\":{\"type\":\"string\"},\"property254\":{\"type\":\"string\"},\"property255\":{\"type\":\"string\"},\"property256\":{\"type\":\"string\"},\"property257\":{\"type\":\"string\"},\"property258\":{\"type\":\"string\"},\"property259\":{\"type\":\"string\"},\"property260\":{\"type\":\"string\"},\"property261\":{\"type\":\"string\"},\"property262\":{\"type\":\"string\"},\"property263\":{\"type\":\"string\"},\"property264\":{\"type\":\"string\"},\"property265\":{\"type\":\"string\"},\"property266\":{\"type\":\"string\"},\"property267\":{\"type\":\"string\"},\"property268\":{\"type\":\"string\"},\"property269\":{\"type\":\"string\"},\"property270\":{\"type\":\"string\"},\"property271\":{\"type\":\"string\"},\"property272\":{\"type\":\"string\"},\"property273\":{\"type\":\"string\"},\"property274\":{\"type\":\"string\"},\"property275\":{\"type\":\"string\"},\"property276\":{\"type\":\"string\"},\"property277\":{\"type\":\"string\"},\"property278\":{\"type\":\"string\"},\"property279\":{\"type\":\"string\"},\"property280\":{\"type\":\"string\"},\"property281\":{\"type\":\"string\"},\"property282\":{\"type\":\"string\"},\"property283\":{\"type\":\"string\"},\"property284\":{\"type\":\"string\"},\"property285\":{\"type\":\"string\"},\"property286\":{\"type\":\"string\"},\"property287\":{\"type\":\"string\"},\"property288\":{\"type\":\"string\"},\"property289\":{\"type\":\"string\"},\"property290\":{\"type\":\"string\"},\"property291\":{\"type\":\"string\"},\"property292\":{\"type\":\"string\"},\"property293\":{\"type\":\"string\"},\"property294\":{\"type\":\"string\"},\"property295\":{\"type\":\"string\"},\"property296\":{\"type\":\"string\"},\"property297\":{\"type\":\"string\"},\"property298\":{\"type\":\"string\"},\"property299\":{\"type\":\"string\"}}}",
+      "token_count": 902,
+      "fingerprint": "7Swbcj5upds:-nsK80gpTyH_FEj5mxtEe-qGX0ahyiJpAtoP5oCofSk2EMQNBLYmEGbVWqM-Tpp8uwVxgyU3LkA06ntBGTAtM1O8",
+      "length": 100
+    },
+    {
+      "id": "contract:deeply_nested_30",
+      "raw_json": "{\"type\":\"object\",\"properties\":{\"level29\":{\"type\":\"object\",\"properties\":{\"level28\":{\"type\":\"object\",\"properties\":{\"level27\":{\"type\":\"object\",\"properties\":{\"level26\":{\"type\":\"object\",\"properties\":{\"level25\":{\"type\":\"object\",\"properties\":{\"level24\":{\"type\":\"object\",\"properties\":{\"level23\":{\"type\":\"object\",\"properties\":{\"level22\":{\"type\":\"object\",\"properties\":{\"level21\":{\"type\":\"object\",\"properties\":{\"level20\":{\"type\":\"object\",\"properties\":{\"level19\":{\"type\":\"object\",\"properties\":{\"level18\":{\"type\":\"object\",\"properties\":{\"level17\":{\"type\":\"object\",\"properties\":{\"level16\":{\"type\":\"object\",\"properties\":{\"level15\":{\"type\":\"object\",\"properties\":{\"level14\":{\"type\":\"object\",\"properties\":{\"level13\":{\"type\":\"object\",\"properties\":{\"level12\":{\"type\":\"object\",\"properties\":{\"level11\":{\"type\":\"object\",\"properties\":{\"level10\":{\"type\":\"object\",\"properties\":{\"level09\":{\"type\":\"object\",\"properties\":{\"level08\":{\"type\":\"object\",\"properties\":{\"level07\":{\"type\":\"object\",\"properties\":{\"level06\":{\"type\":\"object\",\"properties\":{\"level05\":{\"type\":\"object\",\"properties\":{\"level04\":{\"type\":\"object\",\"properties\":{\"level03\":{\"type\":\"object\",\"properties\":{\"level02\":{\"type\":\"object\",\"properties\":{\"level01\":{\"type\":\"object\",\"properties\":{\"level00\":{\"type\":\"string\"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}",
+      "token_count": 92,
+      "fingerprint": "BlIwxsQ44FY:ocfBenPLONKZFYx0SQyju4P2o9ACLAYSE1ji5SsgbK7V7Jb1lsgrFXU1-l82uXbGyrvx16VtDa2PxCBf_61paeDR",
+      "length": 100
+    },
+    {
+      "id": "contract:non_ascii",
+      "raw_json": "{\"type\":\"object\",\"properties\":{\"prénom\":{\"type\":\"string\"},\"имя\":{\"type\":\"string\"},\"名前\":{\"type\":\"string\"}}}",
+      "token_count": 11,
+      "fingerprint": "sS2MKoqg56U:QfiAW3PIg7prueSWQv32c8u00YVJ_QckWLkF_QP3vRGp2nF7LARwlJIHiTfZf9tytqCA87vBDi3htommxeOCgJb8",
+      "length": 100
+    },
+    {
+      "id": "exactness:minimum_0",
+      "raw_json": "{\"type\":\"object\",\"properties\":{\"price\":{\"type\":\"number\",\"minimum\":0}}}",
+      "token_count": 9,
+      "fingerprint": "glQtLK-tEow:OjYQS_F3YzI1bFiGhK31x1DRsO-fmscbUgNekfXVN6RsZSJ2fGR_M-E4N2B5OMshA2rRU72LCuIP9YwL6gKPO3iG",
+      "length": 100
+    },
+    {
+      "id": "exactness:minimum_18",
+      "raw_json": "{\"type\":\"object\",\"properties\":{\"price\":{\"type\":\"number\",\"minimum\":18}}}",
+      "token_count": 9,
+      "fingerprint": "_e1jPyxZtFk:qjgQS_FHYzI1DF2GhK31x7DRsO-fusM7VwNekVXVV6ZsZyJ2fGR_I5H4MGB_OMsqAWrRo72LCuIP94wLsQIPPHiD",
+      "length": 100
+    },
+    {
+      "id": "exactness:maxLength_10",
+      "raw_json": "{\"type\":\"string\",\"maxLength\":10}",
+      "token_count": 6,
+      "fingerprint": "K-l_4egoaPY:MUhBKnHPEz1gZlQWV6Uktj7VA49J1TWGdzNocTP3nlgfEDgg7NB87qvYQ10Xf9J6Dp60DbWhACe9dfLmVAE4l4uP",
+      "length": 100
+    },
+    {
+      "id": "exactness:maxLength_20",
+      "raw_json": "{\"type\":\"string\",\"maxLength\":20}",
+      "token_count": 6,
+      "fingerprint": "NH4Lnrc4ghM:MwhBKnHPEz1splQWVwUq1o7VI49E3zSGd9Zo4TP3nsJfGjggXEB87qvYSFnXH9J6DkKUAbURACGwdUHkV4E454mO",
+      "length": 100
+    }
+  ],
+  "pairs": [
+    {
+      "id": "CASE-01",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/person-identical-copy.json",
+      "similarity_fraction": 1.0,
+      "similarity_percent": 100.0
+    },
+    {
+      "id": "CASE-02",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/person-property-order.json",
+      "similarity_fraction": 1.0,
+      "similarity_percent": 100.0
+    },
+    {
+      "id": "CASE-03",
+      "left_id": "dataset/address-inline.json",
+      "right_id": "dataset/address-ref.json",
+      "similarity_fraction": 0.1191919192,
+      "similarity_percent": 11.919192
+    },
+    {
+      "id": "CASE-04",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/person-age-minimum-18.json",
+      "similarity_fraction": 0.7494949495,
+      "similarity_percent": 74.949495
+    },
+    {
+      "id": "CASE-05",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/person-email-added.json",
+      "similarity_fraction": 0.7252525253,
+      "similarity_percent": 72.525253
+    },
+    {
+      "id": "CASE-06",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/person-age-removed.json",
+      "similarity_fraction": 0.6444444444,
+      "similarity_percent": 64.444444
+    },
+    {
+      "id": "CASE-07",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/person-fullname-renamed.json",
+      "similarity_fraction": 0.3616161616,
+      "similarity_percent": 36.161616
+    },
+    {
+      "id": "CASE-08",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/person-age-number.json",
+      "similarity_fraction": 0.7818181818,
+      "similarity_percent": 78.181818
+    },
+    {
+      "id": "CASE-09",
+      "left_id": "dataset/person-a.json",
+      "right_id": "dataset/product.json",
+      "similarity_fraction": 0.0949494949,
+      "similarity_percent": 9.494949
+    },
+    {
+      "id": "CASE-10",
+      "left_id": "dataset/nested-profile-a.json",
+      "right_id": "dataset/nested-profile-b.json",
+      "similarity_fraction": 0.9272727273,
+      "similarity_percent": 92.727273
+    },
+    {
+      "id": "CASE-11",
+      "left_id": "dataset/product.json",
+      "right_id": "dataset/event.json",
+      "similarity_fraction": 0.0626262626,
+      "similarity_percent": 6.262626
+    },
+    {
+      "id": "EXACT-SELF",
+      "left_id": "exactness:minimum_0",
+      "right_id": "exactness:minimum_0",
+      "similarity_fraction": 1.0,
+      "similarity_percent": 100.0
+    },
+    {
+      "id": "EXACT-MIN-0-VS-18",
+      "left_id": "exactness:minimum_0",
+      "right_id": "exactness:minimum_18",
+      "similarity_fraction": 0.7737373737,
+      "similarity_percent": 77.373737
+    },
+    {
+      "id": "EXACT-MAXLEN-10-VS-20",
+      "left_id": "exactness:maxLength_10",
+      "right_id": "exactness:maxLength_20",
+      "similarity_fraction": 0.6767676768,
+      "similarity_percent": 67.676768
+    },
+    {
+      "id": "EXACT-EMPTY-VS-EMPTY",
+      "left_id": "contract:empty_object",
+      "right_id": "contract:empty_object",
+      "similarity_fraction": 1.0,
+      "similarity_percent": 100.0
+    }
+  ]
+}

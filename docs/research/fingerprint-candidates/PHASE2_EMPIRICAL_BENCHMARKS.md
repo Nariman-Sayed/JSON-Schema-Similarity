@@ -4,7 +4,7 @@
 - **Role / Track:** Person 3 — Fingerprinting Algorithms (Phase 2 Empirical Prototyping)
 - **Collaborators / Ecosystem:** Menna (Blaze Canonicalization), Mohamed (Graph Features), Moaid (Evaluation & Grouping), Nariman (SWE API & Web UI)
 - **Target Platforms:** `JsonSchemaSimilarity.Core`, `JsonSchemaSimilarity.Api`, and `sourcemeta/one`
-- **Status:** Complete Empirical Prototypes, Benchmarked Evidence & Production C# Integration
+- **Status:** Complete Empirical Prototypes & Preliminary Unbounded C# Worked Example (Superseded by [COMPACT_FINGERPRINT_SPEC.md](./COMPACT_FINGERPRINT_SPEC.md) for Phase 3 ≤100-char Production Integration)
 - **Prior Phase Reference:** For preliminary research on candidate representations and Weisfeiler-Lehman graph kernels, see [PHASE1_CONCEPTUAL_DESIGN.md](./PHASE1_CONCEPTUAL_DESIGN.md).
 
 ---
@@ -18,7 +18,7 @@ In Phase 2, our research transitioned from conceptual hypotheses to functional e
 3. **Cheap Similarity Comparisons:** Enable sub-microsecond pairwise similarity operations without revisiting full schema ASTs.
 4. **Empirical Measurement:** Replace all unmeasured placeholders with strictly measured benchmarks (stored sizes, generation latencies, and comparison latencies).
 5. **Candidate Grouping:** Implement Locality-Sensitive Hashing (LSH) to eliminate the $O(N^2)$ all-pairs bottleneck across enterprise registries.
-6. **Production C# Core Integration:** Deliver a fully tested implementation satisfying the shared `IFingerprinter` architecture.
+6. **Preliminary C# Core Prototype:** Deliver an initial `IFingerprinter` worked example (`MinHashFingerprinter.cs`) validating contract wiring (unbounded length; the Phase 3 ≤100-char production-ready specification is defined separately in [COMPACT_FINGERPRINT_SPEC.md](./COMPACT_FINGERPRINT_SPEC.md)).
 
 All primary algorithm families were prototyped and benchmarked in `prototype_fingerprinters.py`:
 
@@ -67,9 +67,9 @@ The prototype was evaluated against the official benchmark pairs in `labelled-pa
 | **CASE-06** | `similar` (age property removed)           | **0.00** | **0.55**     | **0.59**      | **0.80**     | **0.85**      |
 | **CASE-07** | `very_similar` (fullname renamed)          | **0.00** | **0.58**     | **0.61**      | **0.70**     | **0.73**      |
 | **CASE-08** | `very_similar` (age type int $\to$ num)    | **0.00** | **0.72**     | **0.77**      | **0.89**     | **0.91**      |
-| **CASE-09** | `unrelated` (person vs event)              | **0.00** | **0.08**     | **0.12**      | **0.58**     | **0.60**      |
+| **CASE-09** | `unrelated` (person vs product)            | **0.00** | **0.08**     | **0.12**      | **0.58**     | **0.60**      |
 | **CASE-10** | `very_similar` (nested profile variations) | **0.00** | **0.91**     | **0.91**      | **0.78**     | **0.84**      |
-| **CASE-11** | `unrelated` (person vs product)            | **0.00** | **0.08**     | **0.09**      | **0.50**     | **0.50**      |
+| **CASE-11** | `unrelated` (product vs event)             | **0.00** | **0.08**     | **0.09**      | **0.50**     | **0.50**      |
 
 ---
 
@@ -161,13 +161,15 @@ As required by the Phase 2 research brief, fuzzy hashing (Context-Triggered Piec
 
 ---
 
-## 7. Production C# Integration (`JsonSchemaSimilarity.Core`)
+## 7. Preliminary C# Core Prototype (`MinHashFingerprinter.cs` Worked Example)
 
-To validate that our research directly translates into production code, `MinHashFingerprinter.cs` was implemented in `src/JsonSchemaSimilarity.Core/Algorithms/` conforming to Nariman's system contracts:
+To validate that our Phase 2 research prototypes integrate with Nariman's system contracts, an initial unbounded `MinHashFingerprinter.cs` worked example was implemented in `src/JsonSchemaSimilarity.Core/Algorithms/`:
 
 - Extends `IFingerprinter` and implements `FingerprintResult Fingerprint(JsonSchemaDocument document)`.
-- Exposes `MinHashFingerprint` overriding `public override string Representation`.
+- Exposes `MinHashFingerprint` overriding `public override string Representation` (comma-joined 128 integers, >100 characters — **not** compliant with the Phase 3 ≤100-char rule).
 - Correctly consumes `document.RawJson` and safely maps parsing errors to `SchemaInputError`.
+
+> **Phase 3 Handoff Note:** This Phase 2 worked example is superseded for Phase 3 by [`COMPACT_FINGERPRINT_SPEC.md`](./COMPACT_FINGERPRINT_SPEC.md) (`compact-bbit-minhash-v1`), which guarantees a fixed 100-character representation, bit-exact Python ↔ .NET 10 parity, and strict 100% exact-equality semantics.
 
 ### Test Suite Execution Results
 
