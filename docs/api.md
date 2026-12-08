@@ -279,6 +279,30 @@ benchmark. Run `dotnet run --project src/JsonSchemaSimilarity.Api` and open
 http://localhost:5080/ (the `http` launch profile). The UI uses only same-origin
 requests and has no external dependencies.
 
+### 2.6 Canonicalize a schema with Blaze
+
+`POST /api/similarity/canonicalize` runs the external Blaze `canonicalize`
+executable on the schema text and returns its output. The endpoint is a wrapper
+surface; it is not a similarity operation and it does not select an algorithm.
+
+Request body:
+
+```json
+{ "schema": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\"}" }
+```
+
+Successful response (`200 OK`):
+
+```json
+{ "canonicalJson": "...", "detectedSchema": "http://json-schema.org/draft-04/schema#", "blazeCommit": null }
+```
+
+`detectedSchema` is the `$schema` value as written in the input. `blazeCommit` is
+the configured provenance text, or null when it was not configured; it is not
+read from the binary. The tool is configured through the `Blaze` configuration
+section (`ExecutablePath`, `Arguments`, `Timeout`, `SupportedDrafts`,
+`BlazeCommit`). With no executable path the call returns `503`.
+
 ## 3. Error Behavior
 
 All error responses use Problem Details (`application/problem+json`, RFC 7807).
@@ -287,6 +311,12 @@ Stack traces, secrets, and internal exception details are never returned.
 | Condition | Status | Notes |
 | --- | --- | --- |
 | `schema` missing or blank (fingerprint) | `400 Bad Request` | Boundary validation. |
+| `schema` missing or blank (canonicalize) | `400 Bad Request` | Boundary validation. |
+| Blaze: schema text is not a JSON object | `400 Bad Request` | Problem Details title "Invalid schema". |
+| Blaze: `$schema` missing or not in `SupportedDrafts` | `422 Unprocessable Entity` | Problem Details title "Unsupported schema draft". |
+| Blaze: executable not found | `503 Service Unavailable` | Problem Details title "Blaze canonicalizer unavailable". |
+| Blaze: process timed out | `504 Gateway Timeout` | Problem Details title "Blaze canonicalizer timed out". |
+| Blaze: non-zero exit code | `502 Bad Gateway` | Problem Details title "Blaze canonicalizer failed"; the 5xx detail is replaced with a generic message. |
 | `leftSchema`/`rightSchema` missing or blank (compare) | `400 Bad Request` | Boundary validation. |
 | Malformed JSON in the HTTP request body | `400 Bad Request` | Rejected by the framework before binding; mapped to Problem Details. |
 | Request body is the literal JSON `null` | `400 Bad Request` | The body is required and must deserialize to the request object; rejected before the endpoint runs. |
@@ -385,6 +415,9 @@ dedicated host with `WithWebHostBuilder`.
   meaning and does not reflect real JSON Schema similarity.
 - The schema input representation is raw text and is provisional.
 - The API does not parse or validate JSON Schema semantics.
+- The canonicalize endpoint needs an external Blaze executable and is invoked at
+  request time. It does not produce Menna's node serialization format, and its
+  output does not feed the fingerprint or compare endpoints.
 - No candidate generation, indexing, or comparison-reduction strategy exists.
   Fingerprinting once per schema reduces the per-comparison cost, but the number
   of pairwise comparisons is unchanged; reducing it remains a separate research

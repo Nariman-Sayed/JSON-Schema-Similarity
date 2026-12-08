@@ -117,9 +117,9 @@ public class BlazeCanonicalizerTests
     }
 
     [Theory]
-    [InlineData("http://json-schema.org/draft-06/schema#")]
-    [InlineData("http://json-schema.org/draft-07/schema#")]
-    [InlineData("http://json-schema.org/draft/2020-12/schema#")]
+    [InlineData("http://example.com/schema")]
+    [InlineData("http://json-schema.org/draft-05/schema#")]
+    [InlineData("https://json-schema.org/draft/next/schema")]
     public void Canonicalize_UnsupportedDraft_ThrowsUnsupportedDraftExceptionWithDetectedValueAndSupportedList(string schemaUri)
     {
         var runner = new FakeProcessRunner();
@@ -149,6 +149,23 @@ public class BlazeCanonicalizerTests
         BlazeCanonicalizationResult result = canonicalizer.Canonicalize(schema);
 
         Assert.Equal(schemaUri, result.DetectedSchema);
+    }
+
+    [Theory]
+    [InlineData("http://json-schema.org/draft-06/schema#")]
+    [InlineData("http://json-schema.org/draft-07/schema")]
+    [InlineData("https://json-schema.org/draft/2019-09/schema")]
+    [InlineData("https://json-schema.org/draft/2020-12/schema#")]
+    public void Canonicalize_DraftsObservedInTheVerificationRun_AreAccepted(string schemaUri)
+    {
+        var runner = new FakeProcessRunner { ExitCode = 0, StandardOutput = "{}" };
+        var canonicalizer = new BlazeCanonicalizer(runner, DefaultOptions());
+        string schema = $$"""{ "$schema": "{{schemaUri}}", "type": "object" }""";
+
+        BlazeCanonicalizationResult result = canonicalizer.Canonicalize(schema);
+
+        Assert.Equal(schemaUri, result.DetectedSchema);
+        Assert.Single(runner.Calls);
     }
 
     [Fact]
