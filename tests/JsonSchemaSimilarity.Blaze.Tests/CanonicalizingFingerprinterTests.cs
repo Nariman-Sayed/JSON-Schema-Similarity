@@ -53,14 +53,14 @@ public class CanonicalizingFingerprinterTests
         var canonicalizer = new StubCanonicalizer
         {
             ExceptionToThrow = new UnsupportedDraftException(
-                "http://json-schema.org/draft-07/schema#",
+                "http://example.com/schema",
                 BlazeCanonicalizerOptions.DefaultSupportedDrafts),
         };
         var inner = new CapturingFingerprinter();
         var fingerprinter = new CanonicalizingFingerprinter(canonicalizer, inner);
 
         Assert.Throws<UnsupportedDraftException>(
-            () => fingerprinter.Fingerprint(new JsonSchemaDocument("{ \"$schema\": \"http://json-schema.org/draft-07/schema#\" }")));
+            () => fingerprinter.Fingerprint(new JsonSchemaDocument("{ \"$schema\": \"http://example.com/schema\" }")));
 
         Assert.Empty(inner.Received);
     }

@@ -12,14 +12,21 @@ public sealed class BlazeCanonicalizerOptions
     public const string InputPlaceholder = "{input}";
 
     /// <summary>
-    /// The draft $schema values supported by default. This follows the report
-    /// from Juan: the nodes and edges form is done on Blaze main for Draft 3
-    /// and Draft 4, and Draft 6 is in a pull request.
+    /// The draft $schema values supported by default. This list follows the
+    /// verification run against the pinned Blaze binary: the 28 stored fixtures
+    /// in docs/research/blaze-canonicalization/schemas, which cover Draft 3,
+    /// Draft 4, Draft 6, Draft 7, 2019-09, and 2020-12, all canonicalized and
+    /// matched the stored output. See docs/design/blaze-integration-options.md,
+    /// section 7.1. Comparison ignores the scheme, a trailing "#", and case.
     /// </summary>
     public static IReadOnlyList<string> DefaultSupportedDrafts { get; } = new[]
     {
         "http://json-schema.org/draft-03/schema",
         "http://json-schema.org/draft-04/schema",
+        "http://json-schema.org/draft-06/schema",
+        "http://json-schema.org/draft-07/schema",
+        "https://json-schema.org/draft/2019-09/schema",
+        "https://json-schema.org/draft/2020-12/schema",
     };
 
     private IReadOnlyList<string> _supportedDrafts = DefaultSupportedDrafts;
