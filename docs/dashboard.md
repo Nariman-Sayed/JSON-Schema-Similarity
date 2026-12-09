@@ -19,7 +19,7 @@ benchmark.
 ## The report format
 
 A report is a JSON object with `formatVersion` `1`, as written by the folder
-pipeline in `docs/pipeline.md`: 
+pipeline in `docs/pipeline.md`:
 
 ```json
 {
@@ -40,7 +40,7 @@ pipeline in `docs/pipeline.md`:
   },
   "failures": [ { "id": "...", "reason": "..." } ],
   "schemas": [ { "id": "...", "fingerprintLength": 0 } ],
-  "pairs": [ { "left": "...", "right": "...", "score": 0.0 } ],
+  "pairs": [ { "left": "...", "right": "...", "score": 85 } ],
   "schemaText": { "<id>": "<raw schema text>" }
 }
 ```
