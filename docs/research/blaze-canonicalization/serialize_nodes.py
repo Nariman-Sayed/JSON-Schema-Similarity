@@ -1,106 +1,208 @@
 #!/usr/bin/env python3
-"""Turn Blaze `canonicalize` output (Draft 3 graph form) into one string per node.
+"""Convert Blaze canonical output into independent node strings and edges.
 
-Approach B: an edge ({"$ref": "#/definitions/N"}) is replaced by the serialized
-content of the node it points to, so node numbers never appear in the output.
-Keys are sorted, so property order in the input does not change the strings.
-A node that is reached again while it is still being serialized (a cycle)
-is written as <cycle>.
-
-Normalisation: under "properties", a bare {"$ref": ...} (what Blaze writes for a
-property that is a $ref) is treated as {"extends": [<ref>], "required": false}.
-Blaze writes the inline form of the same property that way, and the two mean the
-same thing in Draft 3 (properties are optional by default).
-
-Usage:
-    python3 serialize_nodes.py schemas/01-basic.canonical.json [more files...]
-
-Output: JSON on stdout, one object per input file:
-    {"file": ..., "root": "<string of the root node>", "nodes": ["<string>", ...]}
+Format version: 1.0
 """
 
 import json
 import sys
+from pathlib import Path
 
-sys.setrecursionlimit(10000)
-
-REF_PREFIX = "#/definitions/"
-CYCLE = "<cycle>"
-
-
-def ref_id(value):
-    """Return the node id if value is a bare {"$ref": "#/definitions/N"}, else None."""
-    if isinstance(value, dict) and set(value.keys()) == {"$ref"}:
-        ref = value["$ref"]
-        if isinstance(ref, str) and ref.startswith(REF_PREFIX):
-            return ref[len(REF_PREFIX):]
-    return None
+FORMAT_VERSION = "1.0"
+REF_MARKER = "<edge>"
 
 
-def serialize_value(value, defs, visiting, memo):
-    node_id = ref_id(value)
-    if node_id is not None:
-        return serialize_node(node_id, defs, visiting, memo)
+def escape_pointer_part(value):
+    return str(value).replace("~", "~0").replace("/", "~1")
+
+
+def decode_pointer_part(value):
+    return value.replace("~1", "/").replace("~0", "~")
+
+
+def get_ref(value):
     if isinstance(value, dict):
-        parts = []
-        for key in sorted(value):
-            inner = value[key]
-            if key == "properties" and isinstance(inner, dict):
-                text = serialize_properties(inner, defs, visiting, memo)
-            else:
-                text = serialize_value(inner, defs, visiting, memo)
-            parts.append(f"{key}={text}")
-        return "{" + ";".join(parts) + "}"
-    if isinstance(value, list):
-        return "[" + ",".join(serialize_value(v, defs, visiting, memo) for v in value) + "]"
-    return json.dumps(value, ensure_ascii=False)
-
-
-def serialize_properties(props, defs, visiting, memo):
-    parts = []
-    for name in sorted(props):
-        prop = props[name]
-        if ref_id(prop) is not None:
-            prop = {"extends": [prop], "required": False}
-        parts.append(f"{name}={serialize_value(prop, defs, visiting, memo)}")
-    return "{" + ";".join(parts) + "}"
-
-
-def serialize_node(node_id, defs, visiting, memo):
-    if node_id in visiting:
-        return CYCLE
-    if node_id in memo:
-        return memo[node_id]
-    result = serialize_value(defs[node_id], defs, visiting | {node_id}, memo)
-    # A result without a cycle marker does not depend on who is being visited,
-    # so it is safe to reuse. This avoids re-serializing shared nodes.
-    if CYCLE not in result:
-        memo[node_id] = result
-    return result
+        target = value.get("$ref")
+        if isinstance(target, str):
+            return target
+    return None
 
 
 def serialize_file(path):
     with open(path, encoding="utf-8") as handle:
         data = json.load(handle)
-    defs = data["definitions"]
 
-    root_id = "0"
-    extends = data.get("extends")
-    if isinstance(extends, list) and extends:
-        found = ref_id(extends[0])
-        if found is not None:
-            root_id = found
+    schema_uri = data.get("$schema", "")
+    is_draft3 = "draft-03" in schema_uri
 
-    memo = {}
-    root = serialize_node(root_id, defs, frozenset(), memo)
-    nodes = sorted({serialize_node(node_id, defs, frozenset(), memo) for node_id in defs})
-    return {"file": path, "root": root, "nodes": nodes}
+    definitions = data.get("definitions")
+    numbered_graph = (
+        isinstance(definitions, dict)
+        and bool(definitions)
+        and all(str(key).isdigit() for key in definitions)
+    )
+
+    source_nodes = {}
+    reference_map = {}
+
+    if numbered_graph:
+        for node_id, node in definitions.items():
+            source_nodes[str(node_id)] = node
+            reference_map[f"#/definitions/{node_id}"] = str(node_id)
+
+        root_id = "0" if "0" in source_nodes else sorted(
+            source_nodes, key=int
+        )[0]
+
+        root_refs = data.get("extends", data.get("allOf", []))
+        if isinstance(root_refs, list) and root_refs:
+            target = get_ref(root_refs[0])
+            if target in reference_map:
+                root_id = reference_map[target]
+
+    else:
+        root = dict(data)
+        root.pop("$defs", None)
+        root.pop("definitions", None)
+        source_nodes["0"] = root
+        root_id = "0"
+
+        for keyword in ("$defs", "definitions"):
+            named = data.get(keyword)
+            if isinstance(named, dict):
+                for name, node in named.items():
+                    node_id = f"{keyword}/{name}"
+                    source_nodes[node_id] = node
+                    pointer = (
+                        f"#/{keyword}/"
+                        f"{escape_pointer_part(name)}"
+                    )
+                    reference_map[pointer] = node_id
+
+    nodes = {}
+    edges = []
+
+    def serialize_node(node_id, node):
+        def walk(value, path="$", property_path=None,
+                 property_required=None):
+            if isinstance(value, dict):
+                target = get_ref(value)
+
+                if target is not None:
+                    edge = {
+                        "from": node_id,
+                        "relation": path,
+                        "to": reference_map.get(target, target)
+                    }
+
+                    # Required describes the property itself, not
+                    # every nested reference inside its schema.
+                    if (
+                        property_path is not None
+                        and (
+                            path == property_path
+                            or path.startswith(property_path + "/extends/")
+                        )
+                        and property_required is not None
+                    ):
+                        edge["required"] = property_required
+
+                    edges.append(edge)
+
+                result = {}
+
+                for key, child in value.items():
+                    if key == "$ref" and target is not None:
+                        result[key] = REF_MARKER
+                        continue
+
+                    child_path = f"{path}/{escape_pointer_part(key)}"
+
+                    if key == "properties" and isinstance(child, dict):
+                        properties = {}
+
+                        for name, prop_schema in child.items():
+                            prop_path = (
+                                f"{child_path}/"
+                                f"{escape_pointer_part(name)}"
+                            )
+
+                            required = None
+                            if isinstance(prop_schema, dict):
+                                explicit = prop_schema.get("required")
+                                if isinstance(explicit, bool):
+                                    required = explicit
+                                elif is_draft3:
+                                    required = False
+                            elif is_draft3:
+                                required = False
+
+                            properties[name] = walk(
+                                prop_schema,
+                                prop_path,
+                                prop_path,
+                                required
+                            )
+
+                        result[key] = properties
+                    else:
+                        result[key] = walk(
+                            child,
+                            child_path,
+                            property_path,
+                            property_required
+                        )
+
+                return result
+
+            if isinstance(value, list):
+                return [
+                    walk(
+                        item,
+                        f"{path}/{index}",
+                        property_path,
+                        property_required
+                    )
+                    for index, item in enumerate(value)
+                ]
+
+            return value
+
+        transformed = walk(node)
+
+        return json.dumps(
+            transformed,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":")
+        )
+
+    for node_id in sorted(source_nodes):
+        nodes[node_id] = serialize_node(
+            node_id,
+            source_nodes[node_id]
+        )
+
+    edges.sort(key=lambda edge: (
+        edge["from"],
+        edge["relation"],
+        edge["to"]
+    ))
+
+    return {
+        "file": str(path),
+        "format_version": FORMAT_VERSION,
+        "root": root_id,
+        "nodes": nodes,
+        "edges": edges
+    }
 
 
 def main():
     if len(sys.argv) < 2:
-        print(__doc__)
+        print("Usage: python3 serialize_nodes.py file1.json [file2.json ...]")
         sys.exit(1)
+
     results = [serialize_file(path) for path in sys.argv[1:]]
     json.dump(results, sys.stdout, ensure_ascii=False, indent=2)
     print()

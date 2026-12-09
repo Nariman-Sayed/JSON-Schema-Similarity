@@ -1,0 +1,927 @@
+[
+  {
+    "file": "schemas/01-basic.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"age\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"name\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"divisibleBy\":1,\"minimum\":0,\"type\":\"integer\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/age/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name/extends/0",
+        "to": "3",
+        "required": true
+      }
+    ]
+  },
+  {
+    "file": "schemas/02-reordered.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"age\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"name\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"divisibleBy\":1,\"minimum\":0,\"type\":\"integer\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/age/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name/extends/0",
+        "to": "3",
+        "required": true
+      }
+    ]
+  },
+  {
+    "file": "schemas/03-renamed.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"title\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true},\"years\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"minLength\":0,\"type\":\"string\"}",
+      "3": "{\"divisibleBy\":1,\"minimum\":0,\"type\":\"integer\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/title/extends/0",
+        "to": "2",
+        "required": true
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/years/extends/0",
+        "to": "3",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/04-renamed-flipped.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"age\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"zname\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"divisibleBy\":1,\"minimum\":0,\"type\":\"integer\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/age/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/zname/extends/0",
+        "to": "3",
+        "required": true
+      }
+    ]
+  },
+  {
+    "file": "schemas/05-with-ref.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"home\":{\"$ref\":\"<edge>\"},\"work\":{\"$ref\":\"<edge>\"}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"city\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/home",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/work",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "2",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "2",
+        "relation": "$/properties/city/extends/0",
+        "to": "3",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/06-inline.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"home\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"work\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"city\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/home/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/work/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "2",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "2",
+        "relation": "$/properties/city/extends/0",
+        "to": "3",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/07-nested.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"user\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"address\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "3": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"city\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "4": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/user/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "2",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "2",
+        "relation": "$/properties/address/extends/0",
+        "to": "3",
+        "required": false
+      },
+      {
+        "from": "3",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "3",
+        "relation": "$/properties/city/extends/0",
+        "to": "4",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/08-constraints.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"code\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"status\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"maxLength\":3,\"minLength\":0,\"pattern\":\"^[A-Z]{3}$\",\"type\":\"string\"}",
+      "3": "{\"enum\":[\"active\",\"inactive\"]}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/code/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/status/extends/0",
+        "to": "3",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/09-unrelated.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"items\":{\"$ref\":\"<edge>\"},\"minItems\":0,\"type\":\"array\",\"uniqueItems\":false}",
+      "1": "{\"minimum\":0,\"type\":\"number\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/items",
+        "to": "1"
+      }
+    ]
+  },
+  {
+    "file": "schemas/10-empty-property.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"x\":{\"$ref\":\"<edge>\"},\"y\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/x",
+        "to": "1",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/y/extends/0",
+        "to": "2",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/11-no-type.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"type\":[{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"}]}",
+      "1": "{\"enum\":[null]}",
+      "2": "{\"enum\":[false,true]}",
+      "3": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"y\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "4": "{}",
+      "5": "{\"minLength\":0,\"type\":\"string\"}",
+      "6": "{\"items\":{\"$ref\":\"<edge>\"},\"minItems\":0,\"type\":\"array\",\"uniqueItems\":false}",
+      "7": "{\"type\":\"number\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/type/0",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/type/1",
+        "to": "2"
+      },
+      {
+        "from": "0",
+        "relation": "$/type/2",
+        "to": "3"
+      },
+      {
+        "from": "0",
+        "relation": "$/type/3",
+        "to": "6"
+      },
+      {
+        "from": "0",
+        "relation": "$/type/4",
+        "to": "5"
+      },
+      {
+        "from": "0",
+        "relation": "$/type/5",
+        "to": "7"
+      },
+      {
+        "from": "3",
+        "relation": "$/additionalProperties",
+        "to": "4"
+      },
+      {
+        "from": "3",
+        "relation": "$/properties/y/extends/0",
+        "to": "5",
+        "required": false
+      },
+      {
+        "from": "6",
+        "relation": "$/items",
+        "to": "4"
+      }
+    ]
+  },
+  {
+    "file": "schemas/12-enum-mismatch.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"s\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "10": "{\"enum\":[\"a\"]}",
+      "2": "{\"extends\":[{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"}]}",
+      "3": "{\"type\":[{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"}]}",
+      "4": "{\"enum\":[null]}",
+      "5": "{\"enum\":[false,true]}",
+      "6": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{},\"type\":\"object\"}",
+      "7": "{\"items\":{\"$ref\":\"<edge>\"},\"minItems\":0,\"type\":\"array\",\"uniqueItems\":false}",
+      "8": "{\"minLength\":0,\"type\":\"string\"}",
+      "9": "{\"type\":\"number\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/s/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "2",
+        "relation": "$/extends/0",
+        "to": "3"
+      },
+      {
+        "from": "2",
+        "relation": "$/extends/1",
+        "to": "10"
+      },
+      {
+        "from": "3",
+        "relation": "$/type/0",
+        "to": "4"
+      },
+      {
+        "from": "3",
+        "relation": "$/type/1",
+        "to": "5"
+      },
+      {
+        "from": "3",
+        "relation": "$/type/2",
+        "to": "6"
+      },
+      {
+        "from": "3",
+        "relation": "$/type/3",
+        "to": "7"
+      },
+      {
+        "from": "3",
+        "relation": "$/type/4",
+        "to": "8"
+      },
+      {
+        "from": "3",
+        "relation": "$/type/5",
+        "to": "9"
+      },
+      {
+        "from": "6",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "7",
+        "relation": "$/items",
+        "to": "1"
+      }
+    ]
+  },
+  {
+    "file": "schemas/13-recursive.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"child\":{\"$ref\":\"<edge>\"},\"v\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"divisibleBy\":1,\"type\":\"integer\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/child",
+        "to": "0",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/v/extends/0",
+        "to": "2",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/14-pattern.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{\"^x_\":{\"$ref\":\"<edge>\"}},\"properties\":{},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/patternProperties/^x_",
+        "to": "2"
+      }
+    ]
+  },
+  {
+    "file": "schemas/15-extends.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"extends\":[{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"}]}",
+      "1": "{\"type\":[{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"},{\"$ref\":\"<edge>\"}]}",
+      "10": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"a\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "2": "{\"enum\":[null]}",
+      "3": "{\"enum\":[false,true]}",
+      "4": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"b\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "5": "{}",
+      "6": "{\"divisibleBy\":1,\"type\":\"integer\"}",
+      "7": "{\"items\":{\"$ref\":\"<edge>\"},\"minItems\":0,\"type\":\"array\",\"uniqueItems\":false}",
+      "8": "{\"minLength\":0,\"type\":\"string\"}",
+      "9": "{\"type\":\"number\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/extends/0",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/extends/1",
+        "to": "10"
+      },
+      {
+        "from": "1",
+        "relation": "$/type/0",
+        "to": "2"
+      },
+      {
+        "from": "1",
+        "relation": "$/type/1",
+        "to": "3"
+      },
+      {
+        "from": "1",
+        "relation": "$/type/2",
+        "to": "4"
+      },
+      {
+        "from": "1",
+        "relation": "$/type/3",
+        "to": "7"
+      },
+      {
+        "from": "1",
+        "relation": "$/type/4",
+        "to": "8"
+      },
+      {
+        "from": "1",
+        "relation": "$/type/5",
+        "to": "9"
+      },
+      {
+        "from": "10",
+        "relation": "$/additionalProperties",
+        "to": "5"
+      },
+      {
+        "from": "10",
+        "relation": "$/properties/a/extends/0",
+        "to": "8",
+        "required": false
+      },
+      {
+        "from": "4",
+        "relation": "$/additionalProperties",
+        "to": "5"
+      },
+      {
+        "from": "4",
+        "relation": "$/properties/b/extends/0",
+        "to": "6",
+        "required": false
+      },
+      {
+        "from": "7",
+        "relation": "$/items",
+        "to": "5"
+      }
+    ]
+  },
+  {
+    "file": "schemas/16a-integer.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"n\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"divisibleBy\":1,\"type\":\"integer\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/n/extends/0",
+        "to": "2",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/16b-number.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"n\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"type\":\"number\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/n/extends/0",
+        "to": "2",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/17-min-changed.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"age\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"name\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"divisibleBy\":1,\"minimum\":18,\"type\":\"integer\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/age/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name/extends/0",
+        "to": "3",
+        "required": true
+      }
+    ]
+  },
+  {
+    "file": "schemas/18-prop-added.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"age\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"email\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false},\"name\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"divisibleBy\":1,\"minimum\":0,\"type\":\"integer\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/age/extends/0",
+        "to": "2",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/email/extends/0",
+        "to": "3",
+        "required": false
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name/extends/0",
+        "to": "3",
+        "required": true
+      }
+    ]
+  },
+  {
+    "file": "schemas/19-prop-removed.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"name\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name/extends/0",
+        "to": "2",
+        "required": true
+      }
+    ]
+  },
+  {
+    "file": "schemas/20-prop-renamed.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"patternProperties\":{},\"properties\":{\"name\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":true},\"years\":{\"extends\":[{\"$ref\":\"<edge>\"}],\"required\":false}},\"type\":\"object\"}",
+      "1": "{}",
+      "2": "{\"minLength\":0,\"type\":\"string\"}",
+      "3": "{\"divisibleBy\":1,\"minimum\":0,\"type\":\"integer\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name/extends/0",
+        "to": "2",
+        "required": true
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/years/extends/0",
+        "to": "3",
+        "required": false
+      }
+    ]
+  },
+  {
+    "file": "schemas/21-draft04.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":true,\"minProperties\":1,\"patternProperties\":{},\"properties\":{\"age\":{\"$ref\":\"<edge>\"},\"name\":{\"$ref\":\"<edge>\"}},\"required\":[\"name\"],\"type\":\"object\"}",
+      "1": "{\"minimum\":0,\"multipleOf\":1,\"type\":\"integer\"}",
+      "2": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/properties/age",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name",
+        "to": "2"
+      }
+    ]
+  },
+  {
+    "file": "schemas/22-draft06.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"minProperties\":1,\"patternProperties\":{},\"properties\":{\"age\":{\"$ref\":\"<edge>\"},\"name\":{\"$ref\":\"<edge>\"}},\"propertyNames\":{\"$ref\":\"<edge>\"},\"required\":[\"name\"],\"type\":\"object\"}",
+      "1": "true",
+      "2": "{\"minimum\":0,\"multipleOf\":1,\"type\":\"integer\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/age",
+        "to": "2"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name",
+        "to": "3"
+      },
+      {
+        "from": "0",
+        "relation": "$/propertyNames",
+        "to": "1"
+      }
+    ]
+  },
+  {
+    "file": "schemas/23-draft07.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":{\"$ref\":\"<edge>\"},\"minProperties\":1,\"patternProperties\":{},\"properties\":{\"age\":{\"$ref\":\"<edge>\"},\"name\":{\"$ref\":\"<edge>\"}},\"propertyNames\":{\"$ref\":\"<edge>\"},\"required\":[\"name\"],\"type\":\"object\"}",
+      "1": "true",
+      "2": "{\"minimum\":0,\"multipleOf\":1,\"type\":\"integer\"}",
+      "3": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/additionalProperties",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/age",
+        "to": "2"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/name",
+        "to": "3"
+      },
+      {
+        "from": "0",
+        "relation": "$/propertyNames",
+        "to": "1"
+      }
+    ]
+  },
+  {
+    "file": "schemas/24-draft2019-09.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"$schema\":\"https://json-schema.org/draft/2019-09/schema\",\"minProperties\":1,\"patternProperties\":{},\"properties\":{\"age\":{\"minimum\":0,\"multipleOf\":1,\"type\":\"integer\"},\"name\":{\"minLength\":0,\"type\":\"string\"}},\"propertyNames\":true,\"required\":[\"name\"],\"type\":\"object\"}"
+    },
+    "edges": []
+  },
+  {
+    "file": "schemas/25-draft2020-12.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"minProperties\":1,\"patternProperties\":{},\"properties\":{\"age\":{\"minimum\":0,\"multipleOf\":1,\"type\":\"integer\"},\"name\":{\"minLength\":0,\"type\":\"string\"}},\"propertyNames\":true,\"required\":[\"name\"],\"type\":\"object\"}"
+    },
+    "edges": []
+  },
+  {
+    "file": "schemas/26-d2020-shared-ref.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "$defs/address": "{\"minProperties\":0,\"patternProperties\":{},\"properties\":{\"city\":{\"minLength\":0,\"type\":\"string\"}},\"propertyNames\":true,\"type\":\"object\"}",
+      "0": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"minProperties\":0,\"patternProperties\":{},\"properties\":{\"home\":{\"$ref\":\"<edge>\"},\"work\":{\"$ref\":\"<edge>\"}},\"propertyNames\":true,\"type\":\"object\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/properties/home",
+        "to": "$defs/address"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/work",
+        "to": "$defs/address"
+      }
+    ]
+  },
+  {
+    "file": "schemas/27-d04-shared-ref.canonical.json",
+    "format_version": "1.0",
+    "root": "0",
+    "nodes": {
+      "0": "{\"additionalProperties\":true,\"minProperties\":0,\"patternProperties\":{},\"properties\":{\"home\":{\"$ref\":\"<edge>\"},\"work\":{\"$ref\":\"<edge>\"}},\"type\":\"object\"}",
+      "1": "{\"additionalProperties\":true,\"minProperties\":0,\"patternProperties\":{},\"properties\":{\"city\":{\"$ref\":\"<edge>\"}},\"type\":\"object\"}",
+      "2": "{\"minLength\":0,\"type\":\"string\"}"
+    },
+    "edges": [
+      {
+        "from": "0",
+        "relation": "$/properties/home",
+        "to": "1"
+      },
+      {
+        "from": "0",
+        "relation": "$/properties/work",
+        "to": "1"
+      },
+      {
+        "from": "1",
+        "relation": "$/properties/city",
+        "to": "2"
+      }
+    ]
+  }
+]
