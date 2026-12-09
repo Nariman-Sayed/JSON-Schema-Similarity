@@ -218,7 +218,12 @@ function refreshReportSelect() {
     option.value = String(index);
     const algorithm = typeof report.run.algorithm === "string" ? report.run.algorithm : "?";
     const granularity = typeof report.run.granularity === "string" ? report.run.granularity : "?";
-    option.textContent = `${algorithm} / ${granularity}`;
+    const canonicalize = report.run.canonicalize === true
+      ? " / canonicalize on"
+      : report.run.canonicalize === false
+        ? " / canonicalize off"
+        : "";
+    option.textContent = `${algorithm} / ${granularity}${canonicalize}`;
     select.appendChild(option);
   });
 
@@ -326,7 +331,7 @@ function renderPairs() {
   }
 
   const parsedMin = Number(byId("min-score").value);
-  const minScore = Number.isFinite(parsedMin) ? Math.max(parsedMin, 0) : 0;
+  const minScore = Number.isFinite(parsedMin) ? Math.min(Math.max(parsedMin, 0), 100) : 0;
   const idFilter = byId("id-filter").value.trim().toLowerCase();
   let shown = 0;
 

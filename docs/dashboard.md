@@ -18,16 +18,17 @@ benchmark.
 
 ## The report format
 
-A report is a JSON object with `formatVersion` `1`:
+A report is a JSON object with `formatVersion` `1`, as written by the folder
+pipeline in `docs/pipeline.md`: 
 
 ```json
 {
   "formatVersion": 1,
   "run": {
     "algorithm": "...",
-    "granularity": "...",
+    "granularity": "whole",
     "canonicalize": true,
-    "threshold": 0.0,
+    "threshold": 80,
     "inputFolder": "...",
     "fileCount": 0,
     "fingerprintedCount": 0,
@@ -44,6 +45,10 @@ A report is a JSON object with `formatVersion` `1`:
 }
 ```
 
+Scores are percentages from 0 to 100, the same scale the pipeline uses for
+`--threshold`. `run.threshold` is also 0 to 100. The pipeline output files in
+`docs/research/phase3-pipeline/` use this scale.
+
 - `run` holds the metadata of one tool run and is shown as it appears in the
   file.
 - `failures` lists files that could not be fingerprinted, with a reason.
@@ -57,15 +62,24 @@ A report is a JSON object with `formatVersion` `1`:
 
 Files with any other `formatVersion` value are rejected with a message.
 
+## Loading the Phase 3 pipeline output
+
+The Phase 3 pipeline (PR #28) writes one report per mode to
+`docs/research/phase3-pipeline/`. Open the dashboard, choose "Report files",
+and select one or more of those files. The selector shows the algorithm, the
+granularity, and whether canonicalization ran, so reports from different modes
+are distinguishable. Reports produced with `--no-embed-schemas` have no
+`schemaText`, so the pair panes show a message instead of schema text.
+
 ## Using the dashboard
 
 - Load one or more report files with the file input. The selector lists the
-  loaded reports as "algorithm / granularity". Selecting one shows its run
-  metadata, its failures list, and its pairs.
+  loaded reports as "algorithm / granularity / canonicalize on|off". Selecting
+  one shows its run metadata, its failures list, and its pairs.
 - The pairs table lists the pairs in report order. The minimum score control
-  and the id filter narrow the rows; the id filter matches substrings of
-  either id, case-insensitively. Clicking a row, or focusing it and pressing
-  Enter, opens the pair.
+  (0 to 100) and the id filter narrow the rows; the id filter matches
+  substrings of either id, case-insensitively. Clicking a row, or focusing it
+  and pressing Enter, opens the pair.
 - The pair view shows the two schemas side by side from `schemaText`, in two
   read only panes. A line is marked when its trimmed content does not appear
   anywhere in the other schema's text. When the other schema has no text,

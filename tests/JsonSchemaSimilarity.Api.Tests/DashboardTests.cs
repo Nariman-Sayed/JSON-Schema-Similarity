@@ -57,6 +57,8 @@ public class DashboardTests : IClassFixture<WebApplicationFactory<Program>>
         {
             Assert.Contains($"id=\"{id}\"", html);
         }
+
+        Assert.Contains("id=\"min-score\" min=\"0\" max=\"100\"", html);
     }
 
     [Fact]
@@ -93,6 +95,15 @@ public class DashboardTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.True(root.TryGetProperty("pairs", out JsonElement pairs));
         Assert.Equal(JsonValueKind.Array, pairs.ValueKind);
         Assert.NotEmpty(pairs.EnumerateArray());
+
+        // The pipeline writes percentages from 0 to 100, not fractions.
+        Assert.True(root.TryGetProperty("run", out JsonElement run));
+        Assert.Equal(80, run.GetProperty("threshold").GetInt32());
+        foreach (JsonElement pair in pairs.EnumerateArray())
+        {
+            double score = pair.GetProperty("score").GetDouble();
+            Assert.InRange(score, 0.0, 100.0);
+        }
     }
 
     private static string FindFixtureFile(string relativePath)

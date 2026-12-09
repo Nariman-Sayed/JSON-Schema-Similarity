@@ -3,9 +3,9 @@
   "formatVersion": 1,
   "run": {
     "algorithm": "synthetic",
-    "granularity": "property",
+    "granularity": "whole",
     "canonicalize": true,
-    "threshold": 0.8,
+    "threshold": 80,
     "inputFolder": "examples/schemas",
     "fileCount": 5,
     "fingerprintedCount": 4,
@@ -25,12 +25,12 @@
     { "id": "e-order.json", "fingerprintLength": 64 }
   ],
   "pairs": [
-    { "left": "a-person.json", "right": "b-person-renamed.json", "score": 0.91 },
-    { "left": "a-person.json", "right": "e-order.json", "score": 0.87 },
-    { "left": "a-person.json", "right": "c-product.json", "score": 0.42 },
-    { "left": "b-person-renamed.json", "right": "e-order.json", "score": 0.12 },
-    { "left": "b-person-renamed.json", "right": "c-product.json", "score": 0.09 },
-    { "left": "c-product.json", "right": "e-order.json", "score": 0.03 }
+    { "left": "a-person.json", "right": "b-person-renamed.json", "score": 91 },
+    { "left": "a-person.json", "right": "e-order.json", "score": 87 },
+    { "left": "a-person.json", "right": "c-product.json", "score": 42 },
+    { "left": "b-person-renamed.json", "right": "e-order.json", "score": 12 },
+    { "left": "b-person-renamed.json", "right": "c-product.json", "score": 9 },
+    { "left": "c-product.json", "right": "e-order.json", "score": 3 }
   ],
   "schemaText": {
     "a-person.json": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\" },\n    \"age\": { \"type\": \"integer\", \"minimum\": 0 }\n  },\n  \"required\": [\"name\"]\n}\n",
