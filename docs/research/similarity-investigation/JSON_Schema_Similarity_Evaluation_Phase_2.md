@@ -273,7 +273,7 @@ The measurements should be interpreted in the context of the reported implementa
 | Inline vs `$ref` | 0 | 26 | 67 |
 | Minimum constraint added | 0 | 92 | 91 |
 | Email property added | 0 | 59 | 85 |
-| Age property removed | 0 | 74 | 84 |
+| Age property removed | 0 | 59 | 84 |
 | Property renamed | 0 | 61 | 73 |
 | Integer changed to number | 0 | 77 | 91 |
 | Person vs product | 0 | 12 | 60 |
@@ -481,7 +481,7 @@ The following labelled related pairs were missed:
 | Case | Relationship | MinHash Score | Reason for concern |
 |---|---|---:|---|
 | CASE-03 | Inline vs `$ref` | 26 | Different representations |
-| CASE-06 | Age property removed | 74 | Structural change |
+| CASE-06 | Age property removed | 59 | Structural change |
 | CASE-07 | Property renamed | 61 | Property-name change |
 
 These results show that candidate generation can miss meaningful relationships even when the underlying similarity approach can assign them a moderate or high score.

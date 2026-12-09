@@ -1,25 +1,24 @@
 # Phase 3 — Evaluation Expectations
 
-These expectations are defined before evaluating the algorithm results to avoid judging the approaches based on their observed scores.
+These criteria define how the follow-up evaluation will be judged. The initial exploratory results were already generated; the numerical targets below are used for subsequent comparisons and must not be described as having been preregistered before those earlier runs.
 
-## 1. Evaluation rules
+## 1. Three acceptance rules
 
-The evaluation must consider the following requirements:
+The fingerprinting approaches are assessed against the following three rules:
 
-1. **Exact equality:** Identical schemas must receive a similarity score of 100%.
-2. **Canonical equality:** Schemas that become identical after the project's documented canonicalization process may receive 100%. This includes property-order differences. `$ref` and inline schemas may only receive 100% if reference resolution is explicitly part of canonicalization.
-3. **Small constraint changes:** A small change such as `minimum: 0` to `minimum: 18` should score above 90%, but below 100%.
-4. **Fingerprint length:** Every generated fingerprint must be no longer than 100 characters.
-5. **Meaningful similarity:** Adding, removing, or renaming properties should reduce similarity compared with identical schemas.
-6. **Unrelated schemas:** Unrelated schemas should receive substantially lower scores than related schemas.
+1. **Compact fingerprint length:** Every serialized fingerprint in the compact-format experiment must be no longer than 100 characters. Weighted Jaccard is a direct feature-set comparison and has no fingerprint string; conventional MinHash/SimHash signatures should be reported in their native storage sizes unless a compact encoding is specifically being tested.
+2. **Exact-match rule:** A score of 100% is reserved for exact equality of the representation being compared. If an approach uses documented canonicalization, equality means that the canonical outputs are exactly equal. Property-order variants may therefore receive 100% when key-order normalization produces identical canonical outputs. A `$ref` schema and an inline schema may receive 100% only when the documented canonicalization explicitly resolves the reference and produces exactly equal canonical outputs. Without that reference resolution, they must not be assumed to be exact matches.
+3. **Small constraint change:** The controlled `minimum: 0` versus `minimum: 18` pair should score above 90% and below 100%. A score of 100% would fail to distinguish the changed constraint; a score of 90% or lower would fail this specific sensitivity target.
+
+These are evaluation targets, not assumed outcomes. Any approach that does not meet a rule must be reported as such rather than adjusted after seeing the result.
 
 ## 2. Expected outcomes for labelled cases
 
 | Case | Comparison | Expected relationship | Expected behaviour |
 |---|---|---|---|
 | CASE-01 | person-a vs identical copy | Identical | 100% |
-| CASE-02 | person-a vs property-order variant | Equivalent | 100% after property-order normalization |
-| CASE-03 | address-inline vs address-ref | Equivalent | High similarity; 100% only if reference resolution makes the canonical forms identical |
+| CASE-02 | person-a vs property-order variant | Equivalent | 100% only if the approach's documented canonicalization makes the compared representations exactly equal |
+| CASE-03 | address-inline vs address-ref | Equivalent | High similarity; 100% only if reference resolution is explicitly performed and the canonical outputs are exactly equal |
 | CASE-04 | person-a vs minimum constraint added | Very similar | Above 90%, below 100% |
 | CASE-05 | person-a vs email property added | Similar | High similarity, but below identical cases |
 | CASE-06 | person-a vs age property removed | Similar | High similarity, but below identical cases |
@@ -29,14 +28,36 @@ The evaluation must consider the following requirements:
 | CASE-10 | nested profile variants | Very similar | High similarity, but below identical cases |
 | CASE-11 | product vs event | Unrelated | Low similarity |
 
-## 3. Evaluation criteria
+## 3. Numerical evaluation criteria
+
+For the follow-up evaluation, **very good classification performance** is defined as all of the following on held-out labelled pairs:
+
+- Precision of at least 90%.
+- Recall of at least 90%.
+- F1-score of at least 90%.
+
+Precision and recall must both be reported; a high value for one does not compensate for a low value for the other.
+
+For LSH candidate generation, the target is at least 90% recall on a labelled positive subset. Comparison reduction must be reported separately and must not be used as a substitute for recall.
+
+Ranking correlations (Spearman and Kendall) should be reported as continuous measurements. Because the current labelled dataset contains only 11 pairs, no hard ranking-correlation pass threshold is imposed.
+
+## 4. Threshold selection and test protocol
+
+A threshold must not be selected and evaluated on the same observations without qualification.
+
+For the current 11-pair dataset, use leave-one-out cross-validation (LOOCV): for each fold, select the threshold using the other 10 pairs, then evaluate the held-out pair. Report the resulting pooled precision, recall, F1-score, and accuracy, as well as the fold-specific thresholds.
+
+Any in-sample threshold sweep may be shown as exploratory analysis, but it must not be presented as an independent test result.
+
+## 5. Evaluation dimensions
 
 The approaches will be compared using:
 
 - Ranking: whether more closely related pairs rank above less related pairs.
-- Precision: the proportion of pairs classified as similar that are actually related.
-- Recall: the proportion of genuinely related pairs successfully identified.
-- Fingerprint length: whether the 100-character limit is respected.
-- Case-level behaviour: whether the observed scores agree with the expected relationships above.
+- Precision, recall, and F1-score on held-out pairs.
+- Fingerprint length and compliance with the 100-character limit.
+- Case-level behaviour against the expected relationships above.
+- LSH candidate recall and comparison reduction as separate measures.
 
-These expectations are evaluation criteria, not assumed results. Actual scores and any disagreements will be reported without changing the expectations to fit the results.
+Actual scores and disagreements with these expectations will be reported without changing the criteria to fit the results.

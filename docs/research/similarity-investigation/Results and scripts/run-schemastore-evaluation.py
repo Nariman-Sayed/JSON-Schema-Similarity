@@ -61,6 +61,7 @@ def extract_features(schema):
     }
 
     single_schema_keys = {
+        "items",
         "additionalItems",
         "additionalProperties",
         "unevaluatedProperties",
@@ -170,7 +171,12 @@ def extract_features(schema):
 
         for key in single_schema_keys:
             if key in current:
+                
                 child = current[key]
+
+                if key == "items" and isinstance(child, list):
+                    continue
+
                 child_path = f"{path}.{key}"
 
                 nodes.add(
@@ -292,21 +298,27 @@ def weighted_jaccard(a, b):
     an, ae, ac = a
     bn, be, bc = b
 
-    node_score = jaccard(an, bn)
-    edge_score = jaccard(ae, be)
+    categories = [
+        (an, bn, 0.5),
+        (ae, be, 0.3),
+        (ac, bc, 0.2)
+    ]
 
-    if not ac and not bc:
-        return (
-            0.5 * node_score + 0.3 * edge_score
-        ) / 0.8
+    weighted_score = 0.0
+    active_weight = 0.0
 
-    constraint_score = jaccard(ac, bc)
+    for left, right, weight in categories:
 
-    return (
-        0.5 * node_score
-        + 0.3 * edge_score
-        + 0.2 * constraint_score
-    )
+        if not left and not right:
+            continue
+
+        weighted_score += weight * jaccard(left, right)
+        active_weight += weight
+
+    if active_weight == 0:
+        return 0.0
+
+    return weighted_score / active_weight
 
 
 print("Loading SchemaStore schemas...")
