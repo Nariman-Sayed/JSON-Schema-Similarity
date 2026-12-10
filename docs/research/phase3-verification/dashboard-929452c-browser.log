@@ -1,0 +1,55 @@
+# Dashboard validation at 929452c
+
+Date: 2026-12-10.
+
+Branch: `feature/review-dashboard`, commit `929452c`, PR #35. The worktree
+`C:\Users\RTX\jss-dashboard-wt` was clean at that commit
+(`git -C C:\Users\RTX\jss-dashboard-wt rev-parse HEAD` printed
+`929452c9c7dfa5481556ad3d0844577a94b1ec2b`; `git status --short` printed
+nothing).
+
+The dashboard was served over HTTP from the checked-out `wwwroot`:
+
+    wsl -d Ubuntu-22.04 -- bash -lc 'cd /mnt/c/Users/RTX/jss-dashboard-wt/src/JsonSchemaSimilarity.Api/wwwroot && exec python3 -m http.server 8765 --bind 0.0.0.0'
+
+Page: `http://127.0.0.1:8765/dashboard/`. Browser: the OpenCode in-app browser
+tab `tab_4a50e424-9a92-42aa-8ce1-e6db10cc2b93`.
+
+Reports loaded through the file input:
+
+- `docs/research/phase3-pipeline/dataset-compact-whole.json`
+- `docs/research/phase3-pipeline/dataset-compact-node.json`
+
+Actions and observed results:
+
+| Action | Observed |
+|---|---|
+| Load both reports | report selector listed `compact / whole / canonicalize off` and `compact / node / canonicalize on`; the node report was selected first |
+| Node report metadata | algorithm `compact`, granularity `node`, canonicalize `true`, threshold `90`, fileCount `15`, fingerprintedCount `15`, failedCount `1`, comparedPairs `104`, incomparablePairs `0` |
+| Node report failures | `ested-profile-b.json: canonicalization failed: InvalidSchemaException` |
+| Node report rows | `Showing 3 of 3 pairs.`, all score `100` |
+| Whole report metadata | algorithm `compact`, granularity `whole`, canonicalize `false`, threshold `0`, fileCount `15`, fingerprintedCount `14`, failedCount `1`, comparedPairs `91`, incomparablePairs `0` |
+| Whole report failures | `ested-profile-b.json: fingerprinting failed: EmptyInput` |
+| Whole report rows | `Showing 91 of 91 pairs.`, 91 `tr` elements in `#pairs-body` |
+| Minimum score filter `90` | `Showing 4 of 91 pairs.` |
+| Minimum score filter back to `0`, id filter `person` | `Showing 76 of 91 pairs.` |
+| Id filter `person-a`, click first row | pair view opened with title `person-a.json vs person-identical-copy.json`, score `100`, both panes rendered text (211 characters each) |
+| Reviewer `nariman-check`, note `rendered check`, click `Same` | `#decision-same` `aria-pressed` became `true`, row decision cell became `same`, `localStorage` key `["nariman-check","compact","whole","person-a.json","person-identical-copy.json"]` was written |
+| Click `Export decisions` | download `review-decisions.json` (286 bytes) contained `formatVersion: 1` and one decision with reviewer `nariman-check`, algorithm `compact`, granularity `whole`, left `person-a.json`, right `person-identical-copy.json`, decision `same`, note `rendered check` |
+| `browser.console` at warning level | no messages |
+
+The report selector values are the numeric option values `0` and `1`; the
+labels above are the visible text.
+
+Tool note: `browser.click` failed on every element with
+`Chromium command DOM.getNodeForLocation failed: No node found at given
+location`. The row, `Same`, and `Export decisions` handlers were therefore
+invoked with `HTMLElement.click()` through `browser.evaluate`. The page
+handlers, the DOM updates, localStorage, and the download are real; only the
+native pointer dispatch failed in the browser tool. `browser.fill` and
+`browser.select` worked normally.
+
+No console warnings or errors were recorded. This log does not claim that the
+dashboard ranks pairs correctly; it records that the page loads the reports,
+shows their metadata and failures, filters by score and id, opens a pair, saves
+and exports a decision, and raises no console errors.
