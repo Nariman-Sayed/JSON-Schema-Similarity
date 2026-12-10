@@ -1,0 +1,554 @@
+{
+  "formatVersion": 1,
+  "run": {
+    "algorithm": "minhash",
+    "granularity": "whole",
+    "canonicalize": false,
+    "threshold": 0,
+    "inputFolder": "schemas",
+    "fileCount": 15,
+    "fingerprintedCount": 14,
+    "failedCount": 1,
+    "comparedPairs": 91,
+    "incomparablePairs": 0,
+    "repoCommit": null,
+    "blazeCommit": null
+  },
+  "failures": [
+    {
+      "id": "ested-profile-b.json",
+      "reason": "fingerprinting failed: EmptyInput"
+    }
+  ],
+  "schemas": [
+    {
+      "id": "address-inline.json",
+      "fingerprintLength": 1236
+    },
+    {
+      "id": "address-ref.json",
+      "fingerprintLength": 1265
+    },
+    {
+      "id": "event.json",
+      "fingerprintLength": 1213
+    },
+    {
+      "id": "nested-profile-a.json",
+      "fingerprintLength": 1225
+    },
+    {
+      "id": "nested-profile-b.json",
+      "fingerprintLength": 1217
+    },
+    {
+      "id": "person-a.json",
+      "fingerprintLength": 1236
+    },
+    {
+      "id": "person-age-minimum-18.json",
+      "fingerprintLength": 1231
+    },
+    {
+      "id": "person-age-number.json",
+      "fingerprintLength": 1238
+    },
+    {
+      "id": "person-age-removed.json",
+      "fingerprintLength": 1254
+    },
+    {
+      "id": "person-email-added.json",
+      "fingerprintLength": 1231
+    },
+    {
+      "id": "person-fullname-renamed.json",
+      "fingerprintLength": 1233
+    },
+    {
+      "id": "person-identical-copy.json",
+      "fingerprintLength": 1236
+    },
+    {
+      "id": "person-property-order.json",
+      "fingerprintLength": 1236
+    },
+    {
+      "id": "product.json",
+      "fingerprintLength": 1208
+    }
+  ],
+  "pairs": [
+    {
+      "left": "person-a.json",
+      "right": "person-identical-copy.json",
+      "score": 100
+    },
+    {
+      "left": "person-a.json",
+      "right": "person-property-order.json",
+      "score": 100
+    },
+    {
+      "left": "person-identical-copy.json",
+      "right": "person-property-order.json",
+      "score": 100
+    },
+    {
+      "left": "person-a.json",
+      "right": "person-age-minimum-18.json",
+      "score": 87.5
+    },
+    {
+      "left": "person-age-minimum-18.json",
+      "right": "person-identical-copy.json",
+      "score": 87.5
+    },
+    {
+      "left": "person-age-minimum-18.json",
+      "right": "person-property-order.json",
+      "score": 87.5
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "nested-profile-b.json",
+      "score": 85.94
+    },
+    {
+      "left": "person-a.json",
+      "right": "person-email-added.json",
+      "score": 78.13
+    },
+    {
+      "left": "person-email-added.json",
+      "right": "person-identical-copy.json",
+      "score": 78.13
+    },
+    {
+      "left": "person-email-added.json",
+      "right": "person-property-order.json",
+      "score": 78.13
+    },
+    {
+      "left": "person-a.json",
+      "right": "person-age-number.json",
+      "score": 77.34
+    },
+    {
+      "left": "person-age-number.json",
+      "right": "person-identical-copy.json",
+      "score": 77.34
+    },
+    {
+      "left": "person-age-number.json",
+      "right": "person-property-order.json",
+      "score": 77.34
+    },
+    {
+      "left": "person-age-minimum-18.json",
+      "right": "person-email-added.json",
+      "score": 69.53
+    },
+    {
+      "left": "person-age-minimum-18.json",
+      "right": "person-age-number.json",
+      "score": 68.75
+    },
+    {
+      "left": "person-age-number.json",
+      "right": "person-age-removed.json",
+      "score": 62.5
+    },
+    {
+      "left": "person-age-number.json",
+      "right": "person-email-added.json",
+      "score": 60.94
+    },
+    {
+      "left": "person-a.json",
+      "right": "person-age-removed.json",
+      "score": 60.16
+    },
+    {
+      "left": "person-age-removed.json",
+      "right": "person-identical-copy.json",
+      "score": 60.16
+    },
+    {
+      "left": "person-age-removed.json",
+      "right": "person-property-order.json",
+      "score": 60.16
+    },
+    {
+      "left": "person-a.json",
+      "right": "person-fullname-renamed.json",
+      "score": 57.03
+    },
+    {
+      "left": "person-fullname-renamed.json",
+      "right": "person-identical-copy.json",
+      "score": 57.03
+    },
+    {
+      "left": "person-fullname-renamed.json",
+      "right": "person-property-order.json",
+      "score": 57.03
+    },
+    {
+      "left": "person-age-minimum-18.json",
+      "right": "person-age-removed.json",
+      "score": 53.13
+    },
+    {
+      "left": "person-age-minimum-18.json",
+      "right": "person-fullname-renamed.json",
+      "score": 51.56
+    },
+    {
+      "left": "person-age-removed.json",
+      "right": "person-email-added.json",
+      "score": 46.09
+    },
+    {
+      "left": "person-email-added.json",
+      "right": "person-fullname-renamed.json",
+      "score": 46.09
+    },
+    {
+      "left": "person-age-number.json",
+      "right": "person-fullname-renamed.json",
+      "score": 41.41
+    },
+    {
+      "left": "address-inline.json",
+      "right": "address-ref.json",
+      "score": 32.81
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-email-added.json",
+      "score": 26.56
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-email-added.json",
+      "score": 25
+    },
+    {
+      "left": "person-age-removed.json",
+      "right": "person-fullname-renamed.json",
+      "score": 23.44
+    },
+    {
+      "left": "person-age-minimum-18.json",
+      "right": "product.json",
+      "score": 17.97
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-age-removed.json",
+      "score": 15.63
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-age-removed.json",
+      "score": 14.84
+    },
+    {
+      "left": "person-age-number.json",
+      "right": "product.json",
+      "score": 14.84
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-a.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-age-number.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-identical-copy.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-property-order.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-a.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-age-number.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-identical-copy.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-property-order.json",
+      "score": 14.06
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-age-minimum-18.json",
+      "score": 13.28
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-age-minimum-18.json",
+      "score": 13.28
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-age-removed.json",
+      "score": 12.5
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "person-fullname-renamed.json",
+      "score": 11.72
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "person-fullname-renamed.json",
+      "score": 10.94
+    },
+    {
+      "left": "person-age-removed.json",
+      "right": "product.json",
+      "score": 10.94
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-age-removed.json",
+      "score": 10.16
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-a.json",
+      "score": 10.16
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-age-number.json",
+      "score": 10.16
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-identical-copy.json",
+      "score": 10.16
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-property-order.json",
+      "score": 10.16
+    },
+    {
+      "left": "person-a.json",
+      "right": "product.json",
+      "score": 10.16
+    },
+    {
+      "left": "person-identical-copy.json",
+      "right": "product.json",
+      "score": 10.16
+    },
+    {
+      "left": "person-property-order.json",
+      "right": "product.json",
+      "score": 10.16
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-age-number.json",
+      "score": 9.38
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-age-minimum-18.json",
+      "score": 9.38
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-a.json",
+      "score": 8.59
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-age-minimum-18.json",
+      "score": 8.59
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-identical-copy.json",
+      "score": 8.59
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-property-order.json",
+      "score": 8.59
+    },
+    {
+      "left": "address-ref.json",
+      "right": "product.json",
+      "score": 8.59
+    },
+    {
+      "left": "address-inline.json",
+      "right": "nested-profile-a.json",
+      "score": 7.81
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-fullname-renamed.json",
+      "score": 7.81
+    },
+    {
+      "left": "nested-profile-a.json",
+      "right": "product.json",
+      "score": 7.81
+    },
+    {
+      "left": "person-fullname-renamed.json",
+      "right": "product.json",
+      "score": 7.81
+    },
+    {
+      "left": "address-inline.json",
+      "right": "product.json",
+      "score": 7.03
+    },
+    {
+      "left": "address-ref.json",
+      "right": "event.json",
+      "score": 7.03
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-fullname-renamed.json",
+      "score": 7.03
+    },
+    {
+      "left": "event.json",
+      "right": "person-age-removed.json",
+      "score": 7.03
+    },
+    {
+      "left": "nested-profile-b.json",
+      "right": "product.json",
+      "score": 7.03
+    },
+    {
+      "left": "person-email-added.json",
+      "right": "product.json",
+      "score": 7.03
+    },
+    {
+      "left": "address-inline.json",
+      "right": "nested-profile-b.json",
+      "score": 6.25
+    },
+    {
+      "left": "address-ref.json",
+      "right": "person-email-added.json",
+      "score": 6.25
+    },
+    {
+      "left": "address-inline.json",
+      "right": "person-email-added.json",
+      "score": 5.47
+    },
+    {
+      "left": "address-ref.json",
+      "right": "nested-profile-a.json",
+      "score": 5.47
+    },
+    {
+      "left": "event.json",
+      "right": "person-a.json",
+      "score": 5.47
+    },
+    {
+      "left": "event.json",
+      "right": "person-age-number.json",
+      "score": 5.47
+    },
+    {
+      "left": "event.json",
+      "right": "person-fullname-renamed.json",
+      "score": 5.47
+    },
+    {
+      "left": "event.json",
+      "right": "person-identical-copy.json",
+      "score": 5.47
+    },
+    {
+      "left": "event.json",
+      "right": "person-property-order.json",
+      "score": 5.47
+    },
+    {
+      "left": "event.json",
+      "right": "product.json",
+      "score": 5.47
+    },
+    {
+      "left": "address-ref.json",
+      "right": "nested-profile-b.json",
+      "score": 4.69
+    },
+    {
+      "left": "event.json",
+      "right": "nested-profile-a.json",
+      "score": 4.69
+    },
+    {
+      "left": "event.json",
+      "right": "person-age-minimum-18.json",
+      "score": 4.69
+    },
+    {
+      "left": "event.json",
+      "right": "person-email-added.json",
+      "score": 4.69
+    },
+    {
+      "left": "address-inline.json",
+      "right": "event.json",
+      "score": 3.91
+    },
+    {
+      "left": "event.json",
+      "right": "nested-profile-b.json",
+      "score": 3.91
+    }
+  ],
+  "schemaText": {
+    "address-inline.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022address\u0022: {\n        \u0022type\u0022: \u0022object\u0022,\n        \u0022properties\u0022: {\n          \u0022street\u0022: { \u0022type\u0022: \u0022string\u0022 },\n          \u0022city\u0022: { \u0022type\u0022: \u0022string\u0022 }\n        },\n        \u0022required\u0022: [\u0022street\u0022]\n      }\n    }\n}",
+    "address-ref.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022address\u0022: {\n        \u0022$ref\u0022: \u0022#/$defs/Address\u0022\n      }\n    },\n    \u0022$defs\u0022: {\n      \u0022Address\u0022: {\n        \u0022type\u0022: \u0022object\u0022,\n        \u0022properties\u0022: {\n          \u0022street\u0022: { \u0022type\u0022: \u0022string\u0022 },\n          \u0022city\u0022: { \u0022type\u0022: \u0022string\u0022 }\n        },\n        \u0022required\u0022: [\u0022street\u0022]\n      }\n    }\n}",
+    "event.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022title\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022startsAt\u0022: {\n        \u0022type\u0022: \u0022string\u0022,\n        \u0022format\u0022: \u0022date-time\u0022\n      },\n      \u0022attendees\u0022: {\n        \u0022type\u0022: \u0022array\u0022,\n        \u0022items\u0022: { \u0022type\u0022: \u0022string\u0022 }\n      }\n    },\n    \u0022required\u0022: [\u0022title\u0022, \u0022startsAt\u0022]\n}",
+    "nested-profile-a.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022profile\u0022: {\n        \u0022type\u0022: \u0022object\u0022,\n        \u0022properties\u0022: {\n          \u0022displayName\u0022: { \u0022type\u0022: \u0022string\u0022 },\n          \u0022contact\u0022: {\n            \u0022type\u0022: \u0022object\u0022,\n            \u0022properties\u0022: {\n              \u0022email\u0022: {\n                \u0022type\u0022: \u0022string\u0022,\n                \u0022format\u0022: \u0022email\u0022\n              }\n            }\n          }\n        }\n      }\n    }\n}",
+    "nested-profile-b.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022profile\u0022: {\n        \u0022type\u0022: \u0022object\u0022,\n        \u0022properties\u0022: {\n          \u0022displayName\u0022: { \u0022type\u0022: \u0022string\u0022 },\n          \u0022contact\u0022: {\n            \u0022type\u0022: \u0022object\u0022,\n            \u0022properties\u0022: {\n              \u0022email\u0022: {\n                \u0022type\u0022: \u0022string\u0022,\n                \u0022format\u0022: \u0022email\u0022\n              }\n            },\n            \u0022required\u0022: [\u0022email\u0022]\n          }\n        }\n      }\n    }\n}",
+    "person-a.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022name\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022age\u0022: { \u0022type\u0022: \u0022integer\u0022 }\n    },\n    \u0022required\u0022: [\u0022name\u0022]\n}",
+    "person-age-minimum-18.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022name\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022age\u0022: {\n        \u0022type\u0022: \u0022integer\u0022,\n        \u0022minimum\u0022: 18\n      }\n    },\n    \u0022required\u0022: [\u0022name\u0022]\n}",
+    "person-age-number.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022name\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022age\u0022: { \u0022type\u0022: \u0022number\u0022 }\n    },\n    \u0022required\u0022: [\u0022name\u0022]\n}",
+    "person-age-removed.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022name\u0022: { \u0022type\u0022: \u0022string\u0022 }\n    },\n    \u0022required\u0022: [\u0022name\u0022]\n}",
+    "person-email-added.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022name\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022age\u0022: { \u0022type\u0022: \u0022integer\u0022 },\n      \u0022email\u0022: {\n        \u0022type\u0022: \u0022string\u0022,\n        \u0022format\u0022: \u0022email\u0022\n      }\n    },\n    \u0022required\u0022: [\u0022name\u0022]\n}",
+    "person-fullname-renamed.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022fullName\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022age\u0022: { \u0022type\u0022: \u0022integer\u0022 }\n    },\n    \u0022required\u0022: [\u0022fullName\u0022]\n}",
+    "person-identical-copy.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022name\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022age\u0022: { \u0022type\u0022: \u0022integer\u0022 }\n    },\n    \u0022required\u0022: [\u0022name\u0022]\n}",
+    "person-property-order.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022age\u0022: { \u0022type\u0022: \u0022integer\u0022 },\n      \u0022name\u0022: { \u0022type\u0022: \u0022string\u0022 }\n    },\n    \u0022required\u0022: [\u0022name\u0022]\n}",
+    "product.json": "{\n    \u0022$schema\u0022: \u0022https://json-schema.org/draft/2020-12/schema\u0022,\n    \u0022type\u0022: \u0022object\u0022,\n    \u0022properties\u0022: {\n      \u0022sku\u0022: { \u0022type\u0022: \u0022string\u0022 },\n      \u0022price\u0022: {\n        \u0022type\u0022: \u0022number\u0022,\n        \u0022minimum\u0022: 0\n      },\n      \u0022inStock\u0022: { \u0022type\u0022: \u0022boolean\u0022 }\n    },\n    \u0022required\u0022: [\u0022sku\u0022, \u0022price\u0022]\n}"
+  }
+}

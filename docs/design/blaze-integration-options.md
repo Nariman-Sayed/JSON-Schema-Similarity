@@ -148,3 +148,116 @@ makes no benchmark or similarity-quality claim.
 1. What node serialization format and version should the .NET layer consume?
 2. How should edge labels, `required`, shared nodes, and cycles be represented?
 3. Which draft-specific normalizations are required?
+
+## 7. Process based wrapper in .NET
+
+**FACT** - A process based wrapper now exists as a class library,
+`src/JsonSchemaSimilarity.Blaze` (net10.0, with a project reference to Core
+only). Core and the API are unchanged. The library contains:
+
+- `IBlazeCanonicalizer.Canonicalize(string schemaJson)`, which returns a
+  `BlazeCanonicalizationResult` with the canonical JSON text, the detected
+  `$schema` value as written in the input, and the `BlazeCommit` text from the
+  options when it was set.
+- `BlazeCanonicalizerOptions` with `ExecutablePath`, an `Arguments` template
+  (default `{input}`, where `{input}` is replaced by the quoted path of the
+  schema file the runner writes), a `Timeout` (default 30 seconds),
+  `SupportedDrafts` (default Draft 3, Draft 4, Draft 6, Draft 7, 2019-09, and
+  2020-12, the drafts that the verification run in section 7.1 canonicalized),
+  and an optional `BlazeCommit`.
+- `IProcessRunner` with a real implementation that writes the schema text to a
+  temporary file, starts the executable, captures standard output and standard
+  error, applies the timeout, kills the process on timeout, and deletes the
+  temporary file. Unit tests use a fake runner.
+- Typed exceptions deriving from `BlazeException`: `UnsupportedDraftException`
+  (the `$schema` member is missing or declares an unsupported draft; the
+  message names the detected value, or states that the `$schema` is missing,
+  and lists the supported drafts), `InvalidSchemaException` (the text is not
+  JSON, or the JSON root is not an object), `BlazeNotFoundException`,
+  `BlazeFailedException` (carries the exit code and standard error), and
+  `BlazeTimeoutException`.
+- `CanonicalizingFingerprinter`, a decorator over `IFingerprinter`. It
+  canonicalizes first and passes the canonical JSON text, not the original
+  text, to an inner fingerprinter. `BlazeException` instances are not mapped to
+  `FingerprintResult`, because `SchemaInputError` currently has one value
+  (`EmptyInput`) and Core stays unchanged. The exceptions propagate to the
+  caller.
+
+**FACT** - The command shape follows `run_all.sh`: the canonicalize binary is
+called with one argument, the path of a schema file, and the canonical JSON is
+read from standard output. No command line flags are assumed. The argument
+template is configurable through the options.
+
+**FACT** - Draft detection reads the `$schema` member of the input document,
+ignores a trailing `#`, and treats `http` and `https` the same. A missing or
+non string `$schema` raises `UnsupportedDraftException`, and the message states
+that the `$schema` is missing.
+
+**FACT** - The end-to-end tests feed copies of the `01-basic`, `21-draft04`,
+and `27-d04-shared-ref` input and `.canonical.json` pairs from
+`docs/research/blaze-canonicalization/schemas/` through the fake runner. The
+canonical copies are the stored fixtures for the pinned commit `4ae44feca874fa8476f52fbbbb07dd787bf17d9f`
+(`BLAZE_COMMIT.txt`). The end-to-end tests pair the decorator with
+the MinHash worked example from Core and assert success and determinism only.
+
+**FACT** - Juan offered a fallback if the wrapper cannot be used: a
+`canonicalize` command in his CLI. This fallback is not implemented.
+
+**FACT** - The wrapper was run against a real Blaze binary built from the pinned
+commit `4ae44feca874fa8476f52fbbbb07dd787bf17d9f` (Ubuntu 22.04 in WSL, GCC 13,
+`Release`, target `sourcemeta_blaze_contrib_canonicalize`). The test
+`BlazeBinaryIntegrationTests` runs only when `JSS_BLAZE_PATH` is set and asserts
+success, the detected draft, and determinism. Results of that run are recorded in
+section 7.1. Passing this test shows the wrapper invokes the tool and reads its
+output. It does not show that the canonical output is the right input for a
+similarity metric.
+
+### 7.1 Verification runs
+
+- **FACT** - The real binary reproduces every stored canonical fixture. Command,
+  run from `docs/research/blaze-canonicalization`:
+  `BLAZE=<repo>/third_party/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize bash run_all.sh`.
+  Result: `SAME=28 DIFF=0` for the 28 input and `.canonical.json` pairs in
+  `schemas/`. `BLAZE_COMMIT.txt` records the pinned commit
+  `4ae44feca874fa8476f52fbbbb07dd787bf17d9f`, which is the commit that was built
+  and run here.
+- **FACT** - `BlazeBinaryIntegrationTests` passes against that binary. Command,
+  run in WSL Ubuntu 22.04 with .NET SDK 10.0.404:
+  `JSS_BLAZE_PATH=<repo>/third_party/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize dotnet test tests/JsonSchemaSimilarity.Blaze.Tests/JsonSchemaSimilarity.Blaze.Tests.csproj -c Release --filter 'FullyQualifiedName~BlazeBinaryIntegrationTests'`.
+  Result: 1 passed, 0 failed. The test asserts the detected draft, a non-empty
+  canonical text, and that two runs return the same text.
+- **FACT** - `run_all.sh` has CRLF line endings in a Windows checkout and fails
+  under bash with `$'\r': command not found`. The run above used a copy with the
+  carriage returns stripped (`sed 's/\r$//' run_all.sh`). The script itself was
+  not changed.
+- **FACT** - The API exposes the wrapper at `POST /api/similarity/canonicalize`
+  through `src/JsonSchemaSimilarity.Api/Endpoints/BlazeEndpoints.cs`. The request
+  body is `{ "schema": "<raw text>" }` and the response body is
+  `{ "canonicalJson": "...", "detectedSchema": "...", "blazeCommit": null }`.
+  The endpoint is composed only when the `Blaze` configuration section provides
+  an executable path; with no path the canonicalizer throws
+  `BlazeNotFoundException` and the response is 503. The fingerprint and compare
+  endpoints do not depend on Blaze.
+- **FACT** - `src/JsonSchemaSimilarity.Api/Infrastructure/BlazeExceptionHandler.cs`
+  maps the typed wrapper failures to ProblemDetails:
+
+  | Exception | Status |
+  | --- | --- |
+  | `InvalidSchemaException` | 400 |
+  | `UnsupportedDraftException` | 422 |
+  | `BlazeNotFoundException` | 503 |
+  | `BlazeTimeoutException` | 504 |
+  | `BlazeFailedException` | 502 |
+
+  The global ProblemDetails customization replaces the detail of every 5xx
+  response with a generic message, so standard error and filesystem paths are not
+  returned to clients. `BlazeCanonicalizeEndpointTests` checks each mapping and
+  the `application/problem+json` content type.
+
+**PROPOSAL** - Not recorded yet: the table of drafts Menna is preparing. The
+`SupportedDrafts` default now lists the drafts the pinned binary canonicalized in
+the verification run (section 7.1) and can be changed through the options.
+
+**PROPOSAL** - Nothing beyond the wrapper is decided. How the wrapper reaches
+the request path, which drafts the experiments target, and the node
+serialization contract remain open (sections 2 to 6).
