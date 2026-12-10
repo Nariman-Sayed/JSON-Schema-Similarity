@@ -409,10 +409,12 @@ not an exhaustive differential test on random schemas; that was not run. [U]
 ## 6. Manual steps for Nariman
 
 1. **Merge order.** Merge PR #34 (compact) and PR #29 (Blaze) before PR #28
-   (CLI), because the CLI branch includes both through merge commits. PR #35
-   (dashboard) and PR #27 (MinHash note) are independent. All five PRs are
-   currently `mergeable=True state=clean` at the heads in section 2. Do not
-   merge anything into main on my behalf. [V]
+   (CLI), because the CLI branch includes both through merge commits. Merge
+   PR #36 (this report) after PR #28 so the report's links to the experiment log
+   and reports resolve. PR #35 (dashboard) and PR #27 (MinHash note) are
+   independent. All six PRs are currently `mergeable=True state=clean` at the
+   heads listed in section 2, except that PR #28 head advances with
+   documentation commits. Do not merge anything into main on my behalf. [V]
 2. **Re-run the tests in the branches you plan to merge.** Commands:
    `dotnet test tests/JsonSchemaSimilarity.Core.Tests -c Release`,
    `dotnet test tests/JsonSchemaSimilarity.Api.Tests -c Release`,
