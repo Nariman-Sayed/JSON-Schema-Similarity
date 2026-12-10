@@ -18,7 +18,7 @@ Run dates: 2026-12-08, 2026-12-09, and 2026-12-10.
 |---|---|---|
 | Repository | Nariman-Sayed/JSON-Schema-Similarity | `git remote -v` |
 | Compact C# port | commit `e94bdb6`, branch `feature/compact-fingerprint`, PR #34 | `git log -1 e94bdb6` |
-| Folder pipeline | commit `745a76a`, branch `feature/folder-pipeline-cli`, PR #28 | `git log -1 745a76a` |
+| Folder pipeline | commit `ba33839`, branch `feature/folder-pipeline-cli`, PR #28 | `git log -1 ba33839` |
 | Blaze wrapper | commit `96a5030`, branch `feature/blaze-dotnet-wrapper`, PR #29 | `git log -1 96a5030` |
 | Review dashboard | commit `929452c`, branch `feature/review-dashboard`, PR #35 | `git log -1 929452c` |
 | Blaze source | commit `4ae44feca874fa8476f52fbbbb07dd787bf17d9f` | `git -C third_party/blaze rev-parse HEAD` [V] |
@@ -26,9 +26,10 @@ Run dates: 2026-12-08, 2026-12-09, and 2026-12-10.
 
 The pipeline runs below were made from commit `8489757`, the pre-rebase commit
 of the folder pipeline branch. The branch was later rebased onto main `d6dcfe9`
-and is now `745a76a`. `git diff --stat 8489757 745a76a -- . ":(exclude)docs/research/similarity-investigation/*"`
-prints nothing, so the code and the reports are unchanged by the rebase; only
-main's evaluation documents differ. [V] The reports keep the run-time
+and its head is now `ba33839`. `git diff --stat 8489757 745a76a -- src tests`
+and `git diff --stat 745a76a ba33839 -- src tests` both print nothing, so the
+code is unchanged across the rebase and the report commit; the later commits add
+documentation and reports. [V] The reports keep the run-time
 `repoCommit` value `8489757f093b0b9feea40736c534e353152dc3b5`.
 
 The Blaze source commit date is 2026-11-27 (`git -C third_party/blaze log -1
