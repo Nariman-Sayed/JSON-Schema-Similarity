@@ -198,6 +198,20 @@ All 11 values agree within rounding. [V] The 4 EXACT vectors are not in
 `dataset/schemas`, so the folder run does not exercise them; the unit test does.
 [V]
 
+Comparison command:
+
+    $g = Get-Content docs/research/fingerprint-candidates/golden_fingerprints.json -Raw | ConvertFrom-Json
+    $r = Get-Content docs/research/phase3-pipeline/dataset-compact-whole.json -Raw | ConvertFrom-Json
+    foreach ($p in $g.pairs) {
+      $l = $p.left_id -replace '^dataset/',''
+      $rr = $p.right_id -replace '^dataset/',''
+      $m = $r.pairs | Where-Object { ($_.left -eq $l -and $_.right -eq $rr) -or ($_.left -eq $rr -and $_.right -eq $l) }
+      if ($m) { "{0} golden={1:F6} csharp={2:F2} diff={3:+0.0000;-0.0000;0.0000}" -f $p.id,$p.similarity_percent,([double]$m.score),(([double]$m.score)-$p.similarity_percent) }
+    }
+
+It printed the 11 CASE rows above and `MATCHED=11`. The 4 EXACT ids are not in
+the report, so they are not matched. [V]
+
 Command that produced the compact column (`dataset_reports.sh`):
 
     dotnet JsonSchemaSimilarity.Cli.dll \
