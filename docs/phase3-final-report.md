@@ -41,10 +41,12 @@ inference. [U] unknown or not established.
 
 ## 2. Status
 
-All five branches were rebased onto main `d6dcfe9` and force-pushed with
-`--force-with-lease`. A GitHub API check after the push
-(`fetch_mergeable.ps1`) printed `mergeable=True state=clean` for all five PRs at
-the heads below. [V]
+The five work branches were rebased onto main `d6dcfe9` and force-pushed with
+`--force-with-lease`; this report branch was created from the same main. A
+GitHub API check (`fetch_mergeable.ps1`, and the same check repeated for PR #36)
+printed `mergeable=True state=clean` for all six PRs. [V] The PR #28 head
+`a6febfe` adds documentation over the tested commit `5ba51a4`:
+`git diff --stat 5ba51a4 a6febfe -- src tests` prints nothing. [V]
 
 | Task | Status | PR, branch, or commit | Evidence | Missing |
 |---|---|---|---|---|
@@ -412,9 +414,8 @@ not an exhaustive differential test on random schemas; that was not run. [U]
    (CLI), because the CLI branch includes both through merge commits. Merge
    PR #36 (this report) after PR #28 so the report's links to the experiment log
    and reports resolve. PR #35 (dashboard) and PR #27 (MinHash note) are
-   independent. All six PRs are currently `mergeable=True state=clean` at the
-   heads listed in section 2, except that PR #28 head advances with
-   documentation commits. Do not merge anything into main on my behalf. [V]
+   independent. All six PRs are currently `mergeable=True state=clean`; heads are
+   in section 2. Do not merge anything into main on my behalf. [V]
 2. **Re-run the tests in the branches you plan to merge.** Commands:
    `dotnet test tests/JsonSchemaSimilarity.Core.Tests -c Release`,
    `dotnet test tests/JsonSchemaSimilarity.Api.Tests -c Release`,
