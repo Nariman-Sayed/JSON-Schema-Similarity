@@ -369,7 +369,7 @@ runs at `929452c` (section 3.1). A manual check against the API-hosted
    show the size and the commit. It causes every dataset failure. It was
    reported, not deleted, because it is another member's file. [V]
 
-6. **Blaze times out on some clinical schemas.** The whole-on runs hit 33
+6. **Blaze times out on some schemas.** The whole-on runs hit 33
    compact timeouts and 54 MinHash timeouts (section 3.7). The pipeline
    therefore uses `DOTNET_PROCESSOR_COUNT=2` (`run_whole_on.sh`). [V] The cause
    of the compact/MinHash timeout difference is not established. [U]
