@@ -57,7 +57,7 @@ the heads below. [V]
 | SchemaStore node sample | Done as a 10-file sample | PR #28 branch | 676 node fingerprints, 169,551 pairs, 4,826 kept [V] | Full 1033-file node run was not attempted |
 | Experiment log | Done | PR #28 branch | `docs/research/phase3-pipeline/phase3-experiment-log.md` [V] | None known |
 | Review dashboard | Done | PR #35, `feature/review-dashboard`, `929452c` | Browser check in `dashboard-929452c-browser.log` [V]; test counts in section 3.1 | Manual API-hosted check remains, see section 6 |
-| Final report | This branch | `docs/phase3-final-report` | This file | None known |
+| Final report | This PR | PR #36, `docs/phase3-final-report` | This file and the logs in `docs/research/phase3-verification/` [V] | None known |
 
 PRs owned by other members (#30 Menna, #25 and #14 Mohammed) were not edited.
 PR #33 was already merged on 2026-12-08 and is not part of this work. [V]
