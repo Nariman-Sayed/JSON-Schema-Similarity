@@ -129,6 +129,15 @@ in whole mode and `InvalidSchemaException` in node mode. [V]
 Determinism: `check_determinism.sh` reran the whole report and compared it byte
 for byte: `BYTE_IDENTICAL=yes`, exit 0. [V]
 
+MinHash on the same input (`run_minhash_dataset.sh`, output
+`dataset-minhash.json`) fingerprinted 14 files and compared 91 pairs. The command
+
+    $r = Get-Content docs/research/phase3-pipeline/dataset-minhash.json -Raw | ConvertFrom-Json
+    $r.pairs | Where-Object { ($_.left -eq 'address-inline.json' -and $_.right -eq 'person-age-removed.json') -or ($_.left -eq 'event.json' -and $_.right -eq 'person-a.json') } | Select-Object left, right, score
+
+prints 10.16 for `address-inline.json` against `person-age-removed.json` and
+5.47 for `event.json` against `person-a.json`. [V]
+
 ### 3.4 Compact C# against the Python golden vectors
 
 The folder pipeline was compared with `golden_fingerprints.json` for the 11 CASE
@@ -148,9 +157,18 @@ pairs. All 11 agree within 0.005, which is the rounding of the 2-decimal report:
 | CASE-10 | 92.727273 | 92.73 | +0.0027 |
 | CASE-11 | 6.262626 | 6.26 | -0.0026 |
 
-The comparison command is the PowerShell lookup over
-`golden_fingerprints.json` and `dataset-compact-whole.json`; it is recorded in
-the experiment log section 4.2. [V]
+The comparison command, run from the repository root:
+
+    $g = Get-Content docs/research/fingerprint-candidates/golden_fingerprints.json -Raw | ConvertFrom-Json
+    $r = Get-Content docs/research/phase3-pipeline/dataset-compact-whole.json -Raw | ConvertFrom-Json
+    foreach ($p in $g.pairs) {
+      $l = $p.left_id -replace '^dataset/',''
+      $rr = $p.right_id -replace '^dataset/',''
+      $m = $r.pairs | Where-Object { ($_.left -eq $l -and $_.right -eq $rr) -or ($_.left -eq $rr -and $_.right -eq $l) }
+      if ($m) { "{0} golden={1:F6} csharp={2:F2} diff={3:+0.0000;-0.0000;0.0000}" -f $p.id,$p.similarity_percent,([double]$m.score),(([double]$m.score)-$p.similarity_percent) }
+    }
+
+It printed the 11 CASE rows above and `MATCHED=11`. [V]
 
 The 4 EXACT vectors are not in `dataset/schemas`, so the folder pipeline does
 not exercise them. The unit test in `CompactGoldenVectorTests.cs` does. [V]
@@ -264,8 +282,10 @@ Command: `bash docs/research/phase3-pipeline/sample_embedded.sh`, output in
 | whole, compact, threshold 80 | 10 | 10 | 0 | 45 | 2 | 4459 ms |
 | node, compact, Blaze, threshold 90 | 10 | 676 nodes | 2 | 169551 | 4826 | 34393 ms |
 
-The whole run kept two versioned pairs at scores 98.38 and 96.77. The node run
-kept 642 pairs at exactly 100, 4117 at 95 to 99.99, and 67 at 90 to 94.99. [V]
+The whole run kept two versioned pairs at scores 98.38 and 96.77. The command
+`$r = Get-Content docs/research/phase3-pipeline/sample-whole-embedded.json -Raw | ConvertFrom-Json; $r.pairs | Select-Object left, right, score`
+prints them. The node run kept 642 pairs at exactly 100, 4117 at 95 to 99.99,
+and 67 at 90 to 94.99. [V]
 
 The two node failures are `xunit-2.2.json` and `xunit-2.3.json`, both
 `UnsupportedDraftException`. The 676 fingerprints are nodes from the 8 files
@@ -305,27 +325,28 @@ runs at `929452c` (section 3.1). A manual check against the API-hosted
 ## 4. Findings
 
 1. **The compact port matches the Python reference on the supplied cases.**
-   All 11 CASE scores agree within report rounding, and the 23-schema golden
-   test passes. [V] This does not show the measure is good, only that it is
-   faithfully ported. [I]
+   All 11 CASE scores agree within report rounding (section 3.4), and the
+   23-schema golden test passes (section 3.1). [V] This does not show the
+   measure is good, only that it is faithfully ported. [I]
 
 2. **A small constraint change does not score above 90% on small schemas.**
    The expectation says it should. Python and C# both give CASE-04 74.95%
-   compact and 87.50% MinHash, and the tiny 2-property case 86.26%. This is a
-   disagreement with the expectation, not a porting bug. [V]
+   compact (section 3.4) and 87.50% MinHash, and the tiny 2-property case 86.26%
+   (section 3.5). This is a disagreement with the expectation, not a porting
+   bug. [V]
 
 3. **CASE-03 and CASE-07 are low for the compact algorithm.** `$ref` against
-   inline scores 11.92% and a property rename scores 36.16%, while the
-   expectations call them equivalent or very similar. Reference resolution is
-   not part of canonicalization, so the CASE-03 result is allowed by rule 2, but
-   it is still far from high similarity. [V] and [I]
+   inline scores 11.92% and a property rename scores 36.16% (section 3.4), while
+   the expectations call them equivalent or very similar. Reference resolution
+   is not part of canonicalization, so the CASE-03 result is allowed by rule 2,
+   but it is still far from high similarity. [V] and [I]
 
 4. **MinHash returns too many exact 100 scores, and Blaze canonicalization
    makes it worse.** Without canonicalization, 2767 of 3312 kept SchemaStore
-   pairs are exactly 100, against 3 for compact. On the small dataset the same
-   MinHash implementation does not do this: unrelated pairs score 10.16 and
-   5.47. With Blaze canonicalization, 322,099 of 322,216 kept pairs are exactly
-   100. [V]
+   pairs are exactly 100, against 3 for compact (section 3.6). On the small
+   dataset the same MinHash implementation does not do this: unrelated pairs
+   score 10.16 and 5.47 (section 3.3). With Blaze canonicalization, 322,099 of
+   322,216 kept pairs are exactly 100 (section 3.7). [V]
    The code path is visible: `MinHashFingerprinter.ExtractTokens` adds tokens
    only from a top-level `properties` object and recurses only through
    `properties`, while Blaze moves the schema body into `allOf` and
@@ -340,20 +361,24 @@ runs at `929452c` (section 3.1). A manual check against the API-hosted
    [U]
 
 5. **One tracked dataset file is empty.** `ested-profile-b.json` is 0 bytes in
-   commit `affafc8` (Moaid, 2026-10-30). It causes every dataset failure. It was
+   commit `affafc8` (Moaid, 2026-10-30). The commands
+   `Get-Item docs/research/dataset/schemas/ested-profile-b.json | Select-Object Length`
+   and `git log --oneline --follow -- docs/research/dataset/schemas/ested-profile-b.json`
+   show the size and the commit. It causes every dataset failure. It was
    reported, not deleted, because it is another member's file. [V]
 
-6. **Blaze is slow on some clinical schemas.** A direct measurement of clinical
-   schemas took about 9 seconds each, and 8 concurrent canonicalizations hit a
-   30-second timeout in an earlier smoke run. The whole-on runs hit 33 and 54
-   timeouts. The pipeline therefore uses `DOTNET_PROCESSOR_COUNT=2`. [V] for
-   the measurements and timeouts, [I] for the concurrency explanation.
+6. **Blaze times out on some clinical schemas.** The whole-on runs hit 33
+   compact timeouts and 54 MinHash timeouts (section 3.7). The pipeline
+   therefore uses `DOTNET_PROCESSOR_COUNT=2` (`run_whole_on.sh`). [V] The cause
+   of the compact/MinHash timeout difference is not established. [U]
 
 7. **WSL crash dumps filled the Windows disk.** Two Blaze crashes produced two
    1027 MB dumps in `%LOCALAPPDATA%\Temp\wsl-crashes`, leaving the disk at 0
-   bytes free. Setting `maxCrashDumpCount=-1` in `%USERPROFILE%\.wslconfig` and
-   restarting WSL disabled the dumps. This is a local machine setting, not part
-   of the repository. [V]
+   bytes free. The sizes came from
+   `Get-ChildItem "$env:LOCALAPPDATA\Temp\wsl-crashes" | Select-Object Name, Length`.
+   Setting `maxCrashDumpCount=-1` in `%USERPROFILE%\.wslconfig` and restarting
+   WSL disabled the dumps. This is a local machine setting, not part of the
+   repository. [V]
 
 8. **The whole-on compact counts are volume, not quality.** 604 pairs were kept
    at threshold 80 out of 404,550 compared pairs. SchemaStore has no labels in
