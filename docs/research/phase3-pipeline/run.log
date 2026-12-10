@@ -1,0 +1,19 @@
+===== whole-off-compact =====
+COMMAND: dotnet JsonSchemaSimilarity.Cli.dll --algorithm compact --threshold 80 --input /home/nariman/schemastore/src/schemas/json --no-embed-schemas --repo-commit 8489757f093b0b9feea40736c534e353152dc3b5 --blaze-commit 4ae44feca874fa8476f52fbbbb07dd787bf17d9f --output /mnt/c/Users/RTX/jss-phase3-final/docs/research/phase3-pipeline/whole-off-compact.json
+EXIT=0 SECONDS=998
+processed 1033 files, fingerprinted 1033, failed 0; compared 533028 pairs, kept 1053, in 936950 ms
+===== whole-off-minhash =====
+COMMAND: dotnet JsonSchemaSimilarity.Cli.dll --algorithm minhash --threshold 80 --input /home/nariman/schemastore/src/schemas/json --no-embed-schemas --repo-commit 8489757f093b0b9feea40736c534e353152dc3b5 --blaze-commit 4ae44feca874fa8476f52fbbbb07dd787bf17d9f --output /mnt/c/Users/RTX/jss-phase3-final/docs/research/phase3-pipeline/whole-off-minhash.json
+EXIT=0 SECONDS=13
+processed 1033 files, fingerprinted 1033, failed 0; compared 533028 pairs, kept 3312, in 10973 ms
+===== whole-on-compact =====
+COMMAND: dotnet JsonSchemaSimilarity.Cli.dll --algorithm compact --canonicalize on --blaze-path /mnt/c/Users/RTX/jss-phase3-final/third_party/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize --threshold 80 --input /home/nariman/schemastore/src/schemas/json --no-embed-schemas --repo-commit 8489757f093b0b9feea40736c534e353152dc3b5 --blaze-commit 4ae44feca874fa8476f52fbbbb07dd787bf17d9f --output /mnt/c/Users/RTX/jss-phase3-final/docs/research/phase3-pipeline/whole-on-compact.json
+===== whole-on-compact =====
+COMMAND: dotnet JsonSchemaSimilarity.Cli.dll --algorithm compact --canonicalize on --blaze-path /mnt/c/Users/RTX/jss-phase3-final/third_party/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize --threshold 80 --input /home/nariman/schemastore/src/schemas/json --no-embed-schemas --repo-commit 8489757f093b0b9feea40736c534e353152dc3b5 --blaze-commit 4ae44feca874fa8476f52fbbbb07dd787bf17d9f --output /mnt/c/Users/RTX/jss-phase3-final/docs/research/phase3-pipeline/whole-on-compact.json
+EXIT=0 SECONDS=1666
+processed 1033 files, fingerprinted 900, failed 133; compared 404550 pairs, kept 604, in 1539151 ms
+===== whole-on-minhash =====
+COMMAND: dotnet JsonSchemaSimilarity.Cli.dll --algorithm minhash --canonicalize on --blaze-path /mnt/c/Users/RTX/jss-phase3-final/third_party/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize --threshold 80 --input /home/nariman/schemastore/src/schemas/json --no-embed-schemas --repo-commit 8489757f093b0b9feea40736c534e353152dc3b5 --blaze-commit 4ae44feca874fa8476f52fbbbb07dd787bf17d9f --output /mnt/c/Users/RTX/jss-phase3-final/docs/research/phase3-pipeline/whole-on-minhash.json
+EXIT=0 SECONDS=1872
+processed 1033 files, fingerprinted 879, failed 154; compared 385881 pairs, kept 322216, in 1742495 ms
+DONE_WHOLE_ON

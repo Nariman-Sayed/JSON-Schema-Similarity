@@ -1,0 +1,7175 @@
+{
+  "formatVersion": 1,
+  "run": {
+    "algorithm": "compact",
+    "granularity": "whole",
+    "canonicalize": true,
+    "threshold": 80,
+    "inputFolder": "json",
+    "fileCount": 1033,
+    "fingerprintedCount": 900,
+    "failedCount": 133,
+    "comparedPairs": 404550,
+    "incomparablePairs": 0,
+    "repoCommit": "8489757f093b0b9feea40736c534e353152dc3b5",
+    "blazeCommit": "4ae44feca874fa8476f52fbbbb07dd787bf17d9f"
+  },
+  "failures": [
+    {
+      "id": "abc-clinical-demand-forecast-4.0.0.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "airlock-microgateway-3.0.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "airlock-microgateway-3.1.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "airlock-microgateway-3.2.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "apollo-router-2.17.0.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "apollo-router-2.8.1.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "apollo-router-2.8.2.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "apollo-router-2.9.0.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "app-config.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "bitrise-step.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "bitrise.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "block.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "bosh-bpm-config.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "bosh-cpi-config.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "bosh-deploy-config.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "bosh-job-spec.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "bosh-ops-file.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "bosh-package-spec.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "circleciconfig.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "clang-format.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "claude-code-settings.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "cloudfoundry-application-manifest.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "cloudify.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "component-detection-manifest.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "container-structure-test.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "dart-build.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "dart-test.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "databricks-asset-bundles.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "datalogic-scan2deploy-android.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "datalogic-scan2deploy-ce.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "declarative-automation-bundles.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "detekt-1.14.1.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "djlint.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "electron-builder.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "factorial-drupal-breakpoints-css-0.2.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "gcp-blueprint-metadata.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "geojson.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "gitversion.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "golangci-lint.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "haxelib.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "hemtt-0.6.2.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jfrog-pipelines.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.10.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.11.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.12.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.13.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.13.1.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.14.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.15.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.16.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.17.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.18.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.19.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.20.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.21.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.22.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.23.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.24.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.25.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.26.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.27.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.6.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.7.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.8.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jreleaser-1.9.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "jsconfig.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "jscsrc.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "kestra-0.18.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "kestra-0.18.1.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "kestra-0.18.2.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "kestra-0.18.3.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "kestra-0.19.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "kong_json_schema.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "ksp-avc.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "ksp-ckan.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "kustomization.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "loki.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "lychee.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "markdownlint.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "mboats-config-0.1.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "mboats-config-0.2.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "metaschema-draft-07-unofficial-strict.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "metricshub-connector.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "minecraft-texture-mcmeta.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "mkdocs-1.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "modelparams.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "neoload.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "nodehawkrc.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "ocelot.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "ogen.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "one-service-descriptor-schema-0.1.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "partial-eslint-plugins.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "petstore-v1.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "poetry.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "renovate-41.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "renovate-43.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "renovate-global-schema-43.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "renovate-global-schema.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "renovate-inherited-schema-43.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "renovate-inherited-schema.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "renovate.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "resjson.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "ruff.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "rumdl.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "schema-org-action.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "schema-org-contact-point.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "schema-org-place.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "schema-org-thing.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "scikit-build.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "semgrep.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "setuptools.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "slack-app-manifest.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "specmatic.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "stale.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "stylelintrc.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "taskfile.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "theme-v1.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "ti8m-cdk-concrete-environments.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "tmlanguage.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "tslint.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "ttheme-market.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "twee-ts.config.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "uds-bundle.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "utcm-monitor.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "uv.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    },
+    {
+      "id": "vector.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "vhwdebugger-binding-schema.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "vs-2017.3.host.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "vtcfg-v19.0.0.json",
+      "reason": "canonicalization failed: BlazeFailedException"
+    },
+    {
+      "id": "xunit-2.2.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "xunit-2.3.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "xunit.runner.schema.json",
+      "reason": "canonicalization failed: UnsupportedDraftException"
+    },
+    {
+      "id": "zarf.json",
+      "reason": "canonicalization failed: BlazeTimeoutException"
+    }
+  ],
+  "schemas": [
+    {
+      "id": "BizTalkServerApplicationSchema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-2.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-3.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-5.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-5.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-5.2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-5.3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-clinical-demand-forecast-6.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-2.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-3.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-4.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-5.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-5.2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-5.3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-inventory-module-data-5.4.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-10.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-10.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-11.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-11.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-11.2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-11.3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-11.4.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-12.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-13.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-14.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-14.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-14.2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-14.3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-2.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-3.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-4.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-5.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-6.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-7.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abc-supply-plan-9.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "abtop.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "accelerator.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "act3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "actionlint.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "agripparc-1.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "agripparc-1.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "agripparc-1.4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiconfig-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aider-0.82.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aih-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aih-org-policy.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-connector-metadata-10.0-preview.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-connector-metadata-11.0-preview.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-connector-metadata-5.0-preview.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-connector-metadata-6.0-preview.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-connector-metadata-7.0-preview.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-connector-metadata-8.0-preview.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-connector-metadata-9.0-preview.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-wasm-graph-config-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aio-wasm-graph-config-1.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.10.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.11.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.6.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.7.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.8.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aiproj-1.9.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "algovoi-compliance-receipt-v1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aliases.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "all-contributors.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-action.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-admin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-binary.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-branch.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-codeowners.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-outside.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-scorecard.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-security.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "allstar-workflow.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "amplify.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "amx-muse.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "any.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "anywork-ac-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "anywork-ac-1.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "apibuilder.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "apple-app-site-association.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "appsettings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "appsscript.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "appveyor.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "architectfx.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "artifacthub-repo.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "asconfig-schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "asmdef.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aspire-8.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "assetlinks.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "attw.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aurora-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aurora-1.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aurora-1.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aurora-1.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aurora-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ava.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "avro-avsc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "aws-cdk-appconfig-featureflags-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-containerapp-template.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-deviceupdate-import-manifest-4.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-deviceupdate-import-manifest-5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-deviceupdate-manifest-definitions-4.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-deviceupdate-manifest-definitions-5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-deviceupdate-update-manifest-4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-deviceupdate-update-manifest-5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-devops-extension-manifest-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edge-deployment-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edge-deployment-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edge-deployment-template-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edge-deployment-template-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edge-deployment-template-3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edge-deployment-template-4.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edgeagent-deployment-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edgeagent-deployment-1.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edgehub-deployment-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edgehub-deployment-1.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "azure-iot-edgehub-deployment-1.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "babelrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "backportrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bamboo-spec.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "band-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "base-04.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "base.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "behat.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bettercodehub.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bigconfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bigquery-table.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bmml.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bootstraprc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bower.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bowerrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "boyka-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bozr.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bpkg.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "browser.i18n.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "buf.gen.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "buf.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "buf.lock.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "buf.plugin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "buf.policy.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "buf.work.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bukkit-plugin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bun-lock.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bundleconfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bunfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bungee-plugin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bxci.schema-1.0.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bxci.schema-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bxci.schema-2.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bxci.schema-2.x.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "bxci.schema-3.x.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo-lints-cargo.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo-lints-clippy.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo-lints-rust.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo-lints-rustdoc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo-make.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo-mutants-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cargo.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "case_schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "catalog-info.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cdk.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-config-0.10.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-config-0.11.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-config-0.12.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-config-0.5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-configsource-0.10.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-configsource-0.11.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-configsource-0.12.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-configsource-0.5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-module-0.10.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-module-0.11.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-module-0.12.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-module-0.5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-profile-0.10.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-profile-0.11.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-profile-0.12.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cfgd-profile-0.5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "changepacks.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "chart-lock.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "chart.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cheatsheets.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "chezmoi.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "chisel-slices.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "chrome-extension-locales-messages.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "chrome-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "chutzpah.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cibuildwheel.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cinnamon-spice-metadata.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cinnamon-spice-settings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cinnamon-spice.info.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "clang-format-18.x.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "clang-format-21.x.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "clang-tidy.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "clangd.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "clasp.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "claude-code-keybindings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "claude-code-launch.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "claude-code-marketplace.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "claude-code-plugin-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "clib.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cloud-run-v1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cloud-sdk-pipeline-config-schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cloudbuild.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "codeclimate.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "codecov.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "codex-hooks.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "codex-plugin-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "codex-skill-metadata.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "coffeelint.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "commands.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "commit-check.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "commitlintrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "compile-commands.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "compilerconfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "compilerdefaults.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "complexipy.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "component.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "content-security-policy-report-2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "contextive-glossary.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cosmos-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "creatomic.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "crowdin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "crucible-code-schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cryproj.52.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cryproj.53.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cryproj.54.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cryproj.55.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cryproj.dev.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "cryproj.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "csscomb.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "csslintrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ctfd.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "databricks-metric-view.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "debugsettings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dein.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dep-sync.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dependabot-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dependabot.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "deployed.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "detekt-1.22.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "devinit.schema-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "devinit.schema-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "devinit.schema-3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "devinit.schema-4.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "devinit.schema-5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "devinit.schema-6.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "devup.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "docfx.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "docker-bake.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "docker-extension-metadata.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dockerd.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "docs-mcp-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dofigen.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dotnet-releases-index.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dotnet-tools.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dotnetcli.host.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drone.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-breakpoints.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-info.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-layouts.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-libraries.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-links-action.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-links-contextual.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-links-menu.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-links-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-migration.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-permissions.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-recipe.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-routing.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drupal-services.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "drush.site.yml.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dss-2.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dtool-dataset-metadata-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "dust.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "easyvcr-net.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "elgato-stream-deck-plugin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "elm.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "embrace-config-schema-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "emmet.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-admin-extension-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-admin-extension-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-admin-extension-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-admin-tool-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-admin-tool-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-admin-tool-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-api-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-api-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-api-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-application-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-application-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-application-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-cms-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-cms-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-cms-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-content-type-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-content-type-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-content-type-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-form-fragment-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-idprovider-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-idprovider-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-idprovider-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-layout-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-layout-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-layout-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-macro-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-macro-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-macro-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-mixin-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-mixin-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-mixin-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-page-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-page-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-page-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-part-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-part-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-part-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-service-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-service-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-service-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-site-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-site-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-site-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-style-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-style-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-style-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-task-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-task-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-task-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-webapp-8.0.0-B4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-webapp-8.0.0-B5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "enonic-xp-webapp-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "epr-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "es6importsorterrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "eslint-suppressions.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "eslintrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "esmrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "esquio.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ethereum-erc1155.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ethereum-erc721.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "evidence-bundle.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "evolving-resolutive-process-notation-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-37.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-38.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-39.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-40.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-41.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-42.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-46.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-50.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-52.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-53.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-54.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-55.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-56.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "expo-57.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "fabric.mod.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "falco.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "feed-1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "feed.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "first-timers.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "flatpak-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "fly.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "foundryvtt-base-package-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "foundryvtt-module-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "foundryvtt-system-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "foundryvtt-template.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "foundryvtt-world-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "foxx-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "function.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gadget-yaml.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gama.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gaspar-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gaspar-3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gematik-test-hcpis.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gematik-test-hcps.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gematik-test-insurances.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gematik-test-patients.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gematik-tiger.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "git-cliff.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gitea-issue-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gitea-issue-forms.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-action.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-cli-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-cli-hosts.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-discussion.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-funding.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-issue-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-issue-forms.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-pages-jekyll.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-prompt.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-release-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-secret-scanning.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-workflow-template-properties.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "github-workflow.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gitleaks.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "glamour-style.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "glazewm.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "global.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gollama.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "gpc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grafana-dashboard-5.x.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grpc-api-gateway.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grunt-clean-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grunt-copy-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grunt-cssmin-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grunt-jshint-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grunt-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "grunt-watch-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-box.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-changesets.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-code-marketplace.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-code-plugin-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-code-settings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-release-please.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-tracks-discovery.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-turborepo.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "haijun-voice.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "hammerkit.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "hatch.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "helmfile.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "heloisa-marketplace.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "hias-hitf.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "host-meta.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "host.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "htmlhint.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "httpmockrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "hugo-theme.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "hugo.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "huskyrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "hws-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ide.host.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "imageoptimizer.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "img-catapult-psp-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "imgbotconfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "importmap.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "install.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "intlayer.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jasmine.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jasonette.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jdt.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jekyll.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jovo-language-model.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsbeautifyrc-nested.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsbeautifyrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jscpd.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsdoc-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jshintrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsinspectrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "json-api-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "json-patch.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsone.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsonld.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsontron-0.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "jsontron-0.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "k2f-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "k2f-nodes.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "k2f-styles.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "kind-cluster.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "knowledge-unit.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "kode-ci-build-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "kubernetes-definitions.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "kya.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "label-commenter-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "language-configuration.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "launchsettings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lazydocker.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lazygit.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lefthook.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lego.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lerna.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lgtm.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "libman.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "license-report-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "licenses.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "linkinator-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lintstagedrc.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "linutil-tab-data.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "linutil-tabs.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "liquibase-3.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "liquibase.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "litertlm_manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "local.settings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "loobin-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsd-colors.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsd-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsd-icons.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-0.7.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-1.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-3.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-3.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-3.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-3.4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-3.5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-4.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema-4.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "lsdlschema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "luaurc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "madge.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "maestro-flow.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mail-servers-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mapehr.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "markdown-link-check.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "maru-tasks.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "maturin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mdxlintrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "metricshub.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "micro-syntax.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "micro.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mikrotik-mcp.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mimetypes.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-advancement.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-biome.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-configured-carver.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-custom-main-menu-mod.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-damage-type.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-dimension-type.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-dimension.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-item-modifier.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-lang.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-loot-table.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-pack-mcmeta.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-particle.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-predicate.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-recipe.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-tag.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-template-pool.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-trim-material.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "minecraft-trim-pattern.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mkdocs-1.6.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mocharc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "modelsdev.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "modernizrrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "monade-stack-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mongodb-atlas-search-index-definition.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "monika-config-schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mprocs-0.6.4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mta.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mtad.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mtaext.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "mycode.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nest-cli.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "netlify.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nightwatch.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ninjs-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ninjs-1.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ninjs-1.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ninjs-1.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ninjs-1.4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ninjs-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nodemon.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "now.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "npm-badges.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "npm-link-up.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "npmpackagejsonlintrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nswag.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nuejs-site.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nuget-project-3.3.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nuget-project.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nycrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "odgs-data-rules.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "odgs-ontology-graph.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "odgs-standard-metrics.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "okf-0.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "okf-0.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "okh.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "omletrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "omnisharp.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "one-changelog-schema-0.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openapi-3.X.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openapi-arazzo-1.X.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openapi-overlay-1.X.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openfin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openhab-5.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "opensrm.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openutau-character.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openutau-ustx.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openweather.current.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "openweather.roadrisk.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "opspec-io-0.1.7.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "package.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "package.manifest-7.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "package.manifest-8.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "package.manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "packer.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "packwiz-index.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "packwiz-mod.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "packwiz-pack.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pactspec.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.14.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.15.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.16.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.17.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.18.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.19.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.20.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.21.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.24.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.26.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.30.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.31.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pantsbuild-2.32.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "paper-plugin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-black.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-cibuildwheel.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-dfc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-fastapi.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-fusion-pack-metadata.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-fusion-texture-metadata.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-inwards.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-k2f-signatures.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-k2f-visual-primitives.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-mypy.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-pdm-dockerize.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-pdm.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-pixi.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-poe.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-poetry.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-pyright.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-pytest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-repo-review.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-scheduled.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-scikit-build.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-setuptools-scm.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-setuptools.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-simplint.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-taskipy.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-tox.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-typo3-imports.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-typo3-route-enhancers.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "partial-workers.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pattern.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pdm.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pep-723.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pgap_yaml_input_reader.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pgrls.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "phrase.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "phraseapp.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "plagiarize-0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "plagiarize-me-0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "plagiarize-me.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "plagiarize.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pm2-ecosystem.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pnpm-workspace.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pocketmine-plugin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "podman-desktop-extension-1.27.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "podman-desktop-extension.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "popxf-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "popxf-corr-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "postcssrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "powerpages-web-template-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "powerpages.config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pre-commit-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pre-commit-hooks.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prek.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prettierrc-1.8.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prettierrc-2.8.8.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prettierrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prisma.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "problem-object-rfc9457.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "problem_package_generators.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project-1.0.0-beta3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project-1.0.0-beta4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project-1.0.0-beta5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project-1.0.0-beta6.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project-1.0.0-beta8.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project-1.0.0-rc1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project-1.0.0-rc2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "project.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "projektor.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prometheus-alertmanager.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prometheus.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prometheus.rules.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "prometheus.rules.test.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "promtail.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "proxies.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pterodactyl.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "publiccode.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pubspec.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pull-request-labeler-4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pull-request-labeler-5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pull-request-labeler.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pulumi.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "putout.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pylock.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pyproject.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "pyrseas-0.8.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "qfconfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "qodana-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "quikrun.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "qwen-code-settings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "radiohound-v0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rc3-auth-0.0.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rc3-collection-0.0.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rc3-environment-0.0.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rc3-folder-0.0.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rc3-request-0.0.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rc3-settings-0.0.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rehyperc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "remarkrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "renovate-39.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "renovate-40.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "renovate-42.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "renovate-global-schema-41.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "renovate-global-schema-42.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "renovate-inherited-schema-42.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "replacement-transformer.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "replit.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "revola.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "roomodes.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rudder-techniques.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rust-project.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rust-toolchain.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "rustfmt.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ryl.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "s3-bucket-cors.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "safebox-schema-v1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sake.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "samt.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "samtrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.0.0-csd.2.beta.2018-10-10.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.0.0-csd.2.beta.2019-01-09.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.0.0-csd.2.beta.2019-01-24.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0-rtm.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0-rtm.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0-rtm.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0-rtm.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0-rtm.4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0-rtm.5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0-rtm.6.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-2.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file-2.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif-external-property-file.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sarif.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "scarb.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "schema-catalog.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "schema-draft-v4.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "semantic-release.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sergen.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "serve.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "servicehub.config.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "servicehub.service.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "settings.job.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sigmacv.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sigrid-scope-file.schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sil-kit-participant-configuration.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sil-kit-registry-configuration.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "size-limit.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "skypilot-task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "snowflake-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "snowflake-connections.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "solarxy-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "solidaritySchema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "solution-filter.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sourcehut-build-0.41.2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sourcehut-build-0.65.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sourcemap-v3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sourcery_yaml_schema.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "specif-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "specif-1.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sponge-mixins.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sprite.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sqlc-2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "stackblitzrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "starlake.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "staticwebapp.config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "streamlit-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "stylintrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "stylua.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "sublime-syntax.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "swa-cli.config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "taplo.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "task.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "taurus.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "template.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "templatesources.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "testenvironments.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tfpowershell-datasource.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tfpowershell-provider.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tfpowershell-resource.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tfpowershell-settings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "thunderbird-extension.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ti8m-cdk-concrete-environment-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ti8m-cdk-environment-definition.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tizen_workspace.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tldr.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tmuxinator.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tombi.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "toolinfo.1.1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tox.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tracks.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "traefik-v2-file-provider.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "traefik-v2.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "traefik-v3-file-provider.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "traefik-v3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "travis.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "treefmt.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "truescript.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ts-force-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tsbuild.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tsconfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tsd.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tsdrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tsoa.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ttheme-marketplace.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ttheme-palette.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ttheme-work.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "tunnelhub.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ty.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typewiz.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typingsrc.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-file-storages.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-form-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-form-definition.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-rte-preset.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-set-config.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-set-route-enhancers.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-set-settings-definitions.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3-site-csp.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "typo3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "ubuntu-server-autoinstall.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "unist.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "up.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "uplugin.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "uproject.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "urai-ecma.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "utam-page-object-1.5.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "utam-page-object-2.0.3.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "utam-page-object-2.2.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "utam-page-object.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "uxp-manifest-5.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "value-add-transformer.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vault.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vespertide-migration.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vespertide-model.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vespertide.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vim-addon-info.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vs-nesting.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vsconfig.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vsext.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vsix-manifestinjection.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vsix-publish.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vsls.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "vss-extension.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "warp-keysets.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "warp-themes.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "warp-workflows.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "web-manifest-app-info.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "web-manifest-combined.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "web-manifest-share-target.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "web-manifest.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "web-types.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "webextension.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "webjea.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "webjob-publish-settings.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "webjobs-list.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "winget-pkgs-installer-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "winget-pkgs-locale-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "winget-pkgs-singleton-0.1.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "winget-pkgs-singleton-1.0.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "winutil-applications.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "winutil-presets.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "workflows.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "xs-app.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "yamlfmt.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "yamllint.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "yap.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "youtrack-app.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "zeropress-build-pages-config-1.0.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "zeropress-preview-data-0.7.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "zeropress-theme-runtime-0.7.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "zeropress-wxr-import-base-0.7.json",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "zuul.json",
+      "fingerprintLength": 100
+    }
+  ],
+  "pairs": [
+    {
+      "left": "cfgd-module-0.10.0.json",
+      "right": "cfgd-module-0.11.0.json",
+      "score": 100
+    },
+    {
+      "left": "devinit.schema-3.0.json",
+      "right": "devinit.schema-5.0.json",
+      "score": 100
+    },
+    {
+      "left": "devinit.schema-4.0.json",
+      "right": "devinit.schema-6.0.json",
+      "score": 100
+    },
+    {
+      "left": "kubernetes-definitions.json",
+      "right": "licenses.1.json",
+      "score": 100
+    },
+    {
+      "left": "plagiarize-0.0.json",
+      "right": "plagiarize.json",
+      "score": 100
+    },
+    {
+      "left": "plagiarize-me-0.0.json",
+      "right": "plagiarize-me.json",
+      "score": 100
+    },
+    {
+      "left": "podman-desktop-extension-1.27.json",
+      "right": "podman-desktop-extension.json",
+      "score": 100
+    },
+    {
+      "left": "pull-request-labeler-5.json",
+      "right": "pull-request-labeler.json",
+      "score": 100
+    },
+    {
+      "left": "sarif-2.1.0-rtm.5.json",
+      "right": "sarif.json",
+      "score": 100
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "right": "sarif-external-property-file.json",
+      "score": 100
+    },
+    {
+      "left": "utam-page-object-2.0.3.json",
+      "right": "utam-page-object-2.2.0.json",
+      "score": 100
+    },
+    {
+      "left": "abc-inventory-module-data-5.1.0.json",
+      "right": "abc-inventory-module-data-5.2.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "abc-inventory-module-data-5.3.0.json",
+      "right": "abc-inventory-module-data-5.4.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "abc-supply-plan-4.0.0.json",
+      "right": "abc-supply-plan-5.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "aiproj-1.10.json",
+      "right": "aiproj-1.11.json",
+      "score": 99.90
+    },
+    {
+      "left": "aiproj-1.5.json",
+      "right": "aiproj-1.6.json",
+      "score": 99.90
+    },
+    {
+      "left": "azure-deviceupdate-manifest-definitions-4.0.json",
+      "right": "azure-deviceupdate-manifest-definitions-5.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "base.json",
+      "right": "kubernetes-definitions.json",
+      "score": 99.90
+    },
+    {
+      "left": "base.json",
+      "right": "licenses.1.json",
+      "score": 99.90
+    },
+    {
+      "left": "cfgd-configsource-0.10.0.json",
+      "right": "cfgd-configsource-0.11.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "cryproj.dev.schema.json",
+      "right": "cryproj.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-admin-extension-8.0.0-B4.json",
+      "right": "enonic-xp-admin-extension-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-admin-extension-8.0.0-B4.json",
+      "right": "enonic-xp-admin-extension-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-admin-extension-8.0.0-B5.json",
+      "right": "enonic-xp-admin-extension-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-admin-tool-8.0.0-B4.json",
+      "right": "enonic-xp-admin-tool-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-admin-tool-8.0.0-B4.json",
+      "right": "enonic-xp-admin-tool-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-admin-tool-8.0.0-B5.json",
+      "right": "enonic-xp-admin-tool-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-api-8.0.0-B4.json",
+      "right": "enonic-xp-api-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-api-8.0.0-B4.json",
+      "right": "enonic-xp-api-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-api-8.0.0-B5.json",
+      "right": "enonic-xp-api-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-application-8.0.0-B4.json",
+      "right": "enonic-xp-application-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-application-8.0.0-B4.json",
+      "right": "enonic-xp-application-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-application-8.0.0-B5.json",
+      "right": "enonic-xp-application-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-cms-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-content-type-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-content-type-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-content-type-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-service-8.0.0-B4.json",
+      "right": "enonic-xp-service-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-service-8.0.0-B4.json",
+      "right": "enonic-xp-service-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-service-8.0.0-B5.json",
+      "right": "enonic-xp-service-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-site-8.0.0-B4.json",
+      "right": "enonic-xp-site-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-site-8.0.0-B4.json",
+      "right": "enonic-xp-site-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-site-8.0.0-B5.json",
+      "right": "enonic-xp-site-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-style-8.0.0-B4.json",
+      "right": "enonic-xp-style-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-style-8.0.0-B4.json",
+      "right": "enonic-xp-style-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-style-8.0.0-B5.json",
+      "right": "enonic-xp-style-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-task-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-task-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-task-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-webapp-8.0.0-B4.json",
+      "right": "enonic-xp-webapp-8.0.0-B5.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-webapp-8.0.0-B4.json",
+      "right": "enonic-xp-webapp-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "enonic-xp-webapp-8.0.0-B5.json",
+      "right": "enonic-xp-webapp-8.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "expo-56.0.0.json",
+      "right": "expo-57.0.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "gitea-issue-config.json",
+      "right": "github-issue-config.json",
+      "score": 99.90
+    },
+    {
+      "left": "renovate-42.json",
+      "right": "renovate-global-schema-42.json",
+      "score": 99.90
+    },
+    {
+      "left": "renovate-42.json",
+      "right": "renovate-inherited-schema-42.json",
+      "score": 99.90
+    },
+    {
+      "left": "renovate-global-schema-42.json",
+      "right": "renovate-inherited-schema-42.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif-2.1.0-rtm.1.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif-2.1.0-rtm.2.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif-2.1.0-rtm.3.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif-2.1.0-rtm.4.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif-2.1.0-rtm.5.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif-2.1.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.1.json",
+      "right": "sarif-2.1.0-rtm.2.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.1.json",
+      "right": "sarif-2.1.0-rtm.3.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.1.json",
+      "right": "sarif-2.1.0-rtm.4.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.1.json",
+      "right": "sarif-2.1.0-rtm.5.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.1.json",
+      "right": "sarif-2.1.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.1.json",
+      "right": "sarif.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.2.json",
+      "right": "sarif-2.1.0-rtm.3.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.2.json",
+      "right": "sarif-2.1.0-rtm.4.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.2.json",
+      "right": "sarif-2.1.0-rtm.5.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.2.json",
+      "right": "sarif-2.1.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.2.json",
+      "right": "sarif.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.3.json",
+      "right": "sarif-2.1.0-rtm.4.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.3.json",
+      "right": "sarif-2.1.0-rtm.5.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.3.json",
+      "right": "sarif-2.1.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.3.json",
+      "right": "sarif.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.4.json",
+      "right": "sarif-2.1.0-rtm.5.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.4.json",
+      "right": "sarif-2.1.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.4.json",
+      "right": "sarif.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0-rtm.5.json",
+      "right": "sarif-2.1.0.json",
+      "score": 99.90
+    },
+    {
+      "left": "sarif-2.1.0.json",
+      "right": "sarif.json",
+      "score": 99.90
+    },
+    {
+      "left": "aio-connector-metadata-7.0-preview.json",
+      "right": "aio-connector-metadata-8.0-preview.json",
+      "score": 99.19
+    },
+    {
+      "left": "azure-iot-edge-deployment-template-3.0.json",
+      "right": "azure-iot-edge-deployment-template-4.0.json",
+      "score": 99.19
+    },
+    {
+      "left": "cryproj.55.schema.json",
+      "right": "cryproj.dev.schema.json",
+      "score": 99.19
+    },
+    {
+      "left": "cryproj.55.schema.json",
+      "right": "cryproj.json",
+      "score": 99.19
+    },
+    {
+      "left": "devinit.schema-1.0.json",
+      "right": "devinit.schema-2.0.json",
+      "score": 99.19
+    },
+    {
+      "left": "devinit.schema-1.0.json",
+      "right": "devinit.schema-3.0.json",
+      "score": 99.19
+    },
+    {
+      "left": "devinit.schema-1.0.json",
+      "right": "devinit.schema-5.0.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.0.json",
+      "right": "sarif-2.1.0-rtm.6.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.1.json",
+      "right": "sarif-2.1.0-rtm.6.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.2.json",
+      "right": "sarif-2.1.0-rtm.6.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.3.json",
+      "right": "sarif-2.1.0-rtm.6.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.4.json",
+      "right": "sarif-2.1.0-rtm.6.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.5.json",
+      "right": "sarif-2.1.0-rtm.6.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.6.json",
+      "right": "sarif-2.1.0.json",
+      "score": 99.19
+    },
+    {
+      "left": "sarif-2.1.0-rtm.6.json",
+      "right": "sarif.json",
+      "score": 99.19
+    },
+    {
+      "left": "aiproj-1.1.json",
+      "right": "aiproj-1.2.json",
+      "score": 98.38
+    },
+    {
+      "left": "cryproj.53.schema.json",
+      "right": "cryproj.54.schema.json",
+      "score": 98.38
+    },
+    {
+      "left": "devinit.schema-2.0.json",
+      "right": "devinit.schema-3.0.json",
+      "score": 98.38
+    },
+    {
+      "left": "devinit.schema-2.0.json",
+      "right": "devinit.schema-5.0.json",
+      "score": 98.38
+    },
+    {
+      "left": "devinit.schema-3.0.json",
+      "right": "devinit.schema-4.0.json",
+      "score": 98.38
+    },
+    {
+      "left": "devinit.schema-3.0.json",
+      "right": "devinit.schema-6.0.json",
+      "score": 98.38
+    },
+    {
+      "left": "devinit.schema-4.0.json",
+      "right": "devinit.schema-5.0.json",
+      "score": 98.38
+    },
+    {
+      "left": "devinit.schema-5.0.json",
+      "right": "devinit.schema-6.0.json",
+      "score": 98.38
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-cms-8.0.0-B5.json",
+      "score": 98.38
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-cms-8.0.0.json",
+      "score": 98.38
+    },
+    {
+      "left": "abc-inventory-module-data-2.0.0.json",
+      "right": "abc-inventory-module-data-3.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "aio-connector-metadata-8.0-preview.json",
+      "right": "aio-connector-metadata-9.0-preview.json",
+      "score": 97.58
+    },
+    {
+      "left": "cryproj.52.schema.json",
+      "right": "cryproj.53.schema.json",
+      "score": 97.58
+    },
+    {
+      "left": "devinit.schema-1.0.json",
+      "right": "devinit.schema-4.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "devinit.schema-1.0.json",
+      "right": "devinit.schema-6.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 97.58
+    },
+    {
+      "left": "enonic-xp-page-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 97.58
+    },
+    {
+      "left": "aio-connector-metadata-7.0-preview.json",
+      "right": "aio-connector-metadata-9.0-preview.json",
+      "score": 96.77
+    },
+    {
+      "left": "devinit.schema-2.0.json",
+      "right": "devinit.schema-4.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "devinit.schema-2.0.json",
+      "right": "devinit.schema-6.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-mixin-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 96.77
+    },
+    {
+      "left": "enonic-xp-part-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 96.77
+    },
+    {
+      "left": "utam-page-object-2.0.3.json",
+      "right": "utam-page-object.json",
+      "score": 96.77
+    },
+    {
+      "left": "utam-page-object-2.2.0.json",
+      "right": "utam-page-object.json",
+      "score": 96.77
+    },
+    {
+      "left": "cryproj.52.schema.json",
+      "right": "cryproj.54.schema.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 95.96
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 95.96
+    },
+    {
+      "left": "azure-deviceupdate-update-manifest-4.json",
+      "right": "azure-deviceupdate-update-manifest-5.json",
+      "score": 95.15
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "score": 95.15
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "score": 95.15
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-form-fragment-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 94.34
+    },
+    {
+      "left": "enonic-xp-page-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "score": 94.34
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "right": "sarif-external-property-file-2.1.0.json",
+      "score": 94.34
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "right": "sarif-external-property-file.json",
+      "score": 94.34
+    },
+    {
+      "left": "abc-inventory-module-data-3.0.0.json",
+      "right": "abc-inventory-module-data-4.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "azure-deviceupdate-import-manifest-4.0.json",
+      "right": "azure-deviceupdate-import-manifest-5.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 93.54
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "score": 93.54
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "score": 93.54
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0-B4.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0-B5.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-idprovider-8.0.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 92.73
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "right": "sarif-external-property-file-2.1.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "right": "sarif-external-property-file.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "right": "sarif-external-property-file-2.1.0.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "right": "sarif-external-property-file.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "score": 92.73
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "right": "sarif-external-property-file.json",
+      "score": 92.73
+    },
+    {
+      "left": "abc-inventory-module-data-2.0.0.json",
+      "right": "abc-inventory-module-data-4.0.0.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B4.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0-B5.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-layout-8.0.0.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-content-type-8.0.0-B4.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-content-type-8.0.0-B5.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-content-type-8.0.0.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-content-type-8.0.0-B4.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-content-type-8.0.0-B5.json",
+      "score": 91.92
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-content-type-8.0.0.json",
+      "score": 91.92
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "score": 91.92
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "score": 91.92
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "right": "sarif-external-property-file-2.1.0.json",
+      "score": 91.92
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0.json",
+      "right": "sarif-external-property-file.json",
+      "score": 91.92
+    },
+    {
+      "left": "cryproj.54.schema.json",
+      "right": "cryproj.55.schema.json",
+      "score": 91.11
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "right": "sarif-external-property-file-2.1.0.json",
+      "score": 91.11
+    },
+    {
+      "left": "agripparc-1.3.json",
+      "right": "agripparc-1.4.json",
+      "score": 90.30
+    },
+    {
+      "left": "cryproj.54.schema.json",
+      "right": "cryproj.dev.schema.json",
+      "score": 90.30
+    },
+    {
+      "left": "cryproj.54.schema.json",
+      "right": "cryproj.json",
+      "score": 90.30
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-content-type-8.0.0-B4.json",
+      "score": 90.30
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-content-type-8.0.0-B5.json",
+      "score": 90.30
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-content-type-8.0.0.json",
+      "score": 90.30
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.0.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "score": 90.30
+    },
+    {
+      "left": "aiproj-1.10.json",
+      "right": "aiproj-1.9.json",
+      "score": 89.49
+    },
+    {
+      "left": "aiproj-1.11.json",
+      "right": "aiproj-1.9.json",
+      "score": 89.49
+    },
+    {
+      "left": "aiproj-1.4.json",
+      "right": "aiproj-1.5.json",
+      "score": 89.49
+    },
+    {
+      "left": "aiproj-1.4.json",
+      "right": "aiproj-1.6.json",
+      "score": 89.49
+    },
+    {
+      "left": "cryproj.53.schema.json",
+      "right": "cryproj.55.schema.json",
+      "score": 89.49
+    },
+    {
+      "left": "abc-inventory-module-data-4.0.0.json",
+      "right": "abc-inventory-module-data-5.1.0.json",
+      "score": 88.69
+    },
+    {
+      "left": "abc-inventory-module-data-4.0.0.json",
+      "right": "abc-inventory-module-data-5.2.0.json",
+      "score": 88.69
+    },
+    {
+      "left": "cryproj.53.schema.json",
+      "right": "cryproj.dev.schema.json",
+      "score": 88.69
+    },
+    {
+      "left": "cryproj.53.schema.json",
+      "right": "cryproj.json",
+      "score": 88.69
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.1.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "score": 88.69
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.2.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "score": 88.69
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "right": "sarif-external-property-file-2.1.0.json",
+      "score": 88.69
+    },
+    {
+      "left": "aio-connector-metadata-6.0-preview.json",
+      "right": "aio-connector-metadata-7.0-preview.json",
+      "score": 87.88
+    },
+    {
+      "left": "aio-connector-metadata-6.0-preview.json",
+      "right": "aio-connector-metadata-8.0-preview.json",
+      "score": 87.88
+    },
+    {
+      "left": "browser.i18n.json",
+      "right": "chrome-extension-locales-messages.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-form-fragment-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-mixin-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B4.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0-B5.json",
+      "score": 87.88
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-part-8.0.0.json",
+      "score": 87.88
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.3.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "score": 87.88
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "right": "sarif-external-property-file-2.1.0-rtm.5.json",
+      "score": 87.88
+    },
+    {
+      "left": "sarif-external-property-file-2.1.0-rtm.4.json",
+      "right": "sarif-external-property-file.json",
+      "score": 87.88
+    },
+    {
+      "left": "aio-connector-metadata-6.0-preview.json",
+      "right": "aio-connector-metadata-9.0-preview.json",
+      "score": 87.07
+    },
+    {
+      "left": "cryproj.52.schema.json",
+      "right": "cryproj.55.schema.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-idprovider-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-layout-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B4.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0-B5.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-page-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B4.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0-B5.json",
+      "score": 87.07
+    },
+    {
+      "left": "enonic-xp-macro-8.0.0.json",
+      "right": "enonic-xp-task-8.0.0.json",
+      "score": 87.07
+    },
+    {
+      "left": "cfgd-module-0.10.0.json",
+      "right": "cfgd-module-0.12.0.json",
+      "score": 86.26
+    },
+    {
+      "left": "cfgd-module-0.11.0.json",
+      "right": "cfgd-module-0.12.0.json",
+      "score": 86.26
+    },
+    {
+      "left": "cryproj.52.schema.json",
+      "right": "cryproj.dev.schema.json",
+      "score": 86.26
+    },
+    {
+      "left": "cryproj.52.schema.json",
+      "right": "cryproj.json",
+      "score": 86.26
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 84.65
+    },
+    {
+      "left": "enonic-xp-content-type-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 84.65
+    },
+    {
+      "left": "abc-inventory-module-data-3.0.0.json",
+      "right": "abc-inventory-module-data-5.1.0.json",
+      "score": 83.84
+    },
+    {
+      "left": "abc-inventory-module-data-3.0.0.json",
+      "right": "abc-inventory-module-data-5.2.0.json",
+      "score": 83.84
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 83.84
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 83.84
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B5.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 83.84
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 83.84
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 83.84
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 83.84
+    },
+    {
+      "left": "abc-inventory-module-data-2.0.0.json",
+      "right": "abc-inventory-module-data-5.1.0.json",
+      "score": 83.03
+    },
+    {
+      "left": "abc-inventory-module-data-2.0.0.json",
+      "right": "abc-inventory-module-data-5.2.0.json",
+      "score": 83.03
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B4.json",
+      "score": 83.03
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0-B5.json",
+      "score": 83.03
+    },
+    {
+      "left": "enonic-xp-cms-8.0.0-B4.json",
+      "right": "enonic-xp-macro-8.0.0.json",
+      "score": 83.03
+    },
+    {
+      "left": "mimetypes.json",
+      "right": "partial-fastapi.json",
+      "score": 82.22
+    }
+  ]
+}

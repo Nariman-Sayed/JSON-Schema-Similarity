@@ -1,0 +1,1 @@
+processed 15 files, fingerprinted 14, failed 1; compared 91 pairs, kept 91, in 932 ms
