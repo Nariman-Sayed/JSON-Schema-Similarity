@@ -71,44 +71,6 @@
     128-element list reported as 4 bytes per entry (Python 156-157). The C#
     compare result is a decimal in 0 to 100, the Python result a float in 0 to 1.
 
-## 2. Scores on the same labelled pairs
-
-Both tools read `docs/research/dataset/labelled-pairs.json` and score 8 pairs,
-including CASE-04 (the minimum-changed case). Both use K=128 (the C# default
-constructor, `num_perm=128` in Python) and print the score as a fraction with
-two decimals. Recorded with Python 3.13.9 (`py -3`) and .NET SDK 10.0.301.
-
-| Pair    | Expected     | Python MinHash-128 | C# MinHash-128 |
-| ------- | ------------ | -----------------: | -------------: |
-| CASE-01 | identical    | 1.00               | 1.00           |
-| CASE-02 | equivalent   | 1.00               | 1.00           |
-| CASE-04 | very_similar | 0.92               | 0.88           |
-| CASE-05 | similar      | 0.74               | 0.78           |
-| CASE-08 | very_similar | 0.77               | 0.77           |
-| CASE-09 | unrelated    | 0.12               | 0.10           |
-| CASE-10 | very_similar | 0.91               | 0.86           |
-| CASE-11 | unrelated    | 0.09               | 0.05           |
-
-Both columns score 1.00 for the identical pair and the reordered pair. On the
-remaining pairs the columns differ by 0.02 to 0.05, which follows from items 2
-and 4 above.
-
-Note on labels: the Phase 2 table (PHASE2_EMPIRICAL_BENCHMARKS.md, section 3)
-describes CASE-05 as the age-removed case and CASE-06 as the email-added case,
-while `labelled-pairs.json` labels CASE-05 as email-added and CASE-06 as
-age-removed. This note follows `labelled-pairs.json`.
-
-Commands to reproduce (from the repository root):
-
-```text
-py -3 tools/minhash-compare/compare_minhash.py
-dotnet run --project tools/minhash-compare/MinHashCompare
-```
-
-The `python` command is a Store stub on the machine used here, so the note uses
-the `py` launcher. Both code paths are deterministic (fixed seeds, MD5), so
-reruns should repeat these values.
-
 ## Which one to treat as the reference
 
 Treat the C# implementation as the reference for behavior that ships. It is the
@@ -128,10 +90,5 @@ What was not verified:
 * The `Math.Abs` overflow edge (C# 84) was not exercised with a crafted token.
 * Non-string entries in a `required` array (C# 114 versus Python 40-42) were
   not exercised.
-* Schemas with a list-valued `type`, or content reachable only through `items`:
-  no pair in the run covers these, so the tokenizer differences in item 2 were
-  not measured beyond the `format` tokens in CASE-05 and CASE-10.
-* CASE-03, CASE-06 and CASE-07 were not run, so agreement with the Phase 2
-  table beyond the eight pairs above is unchecked.
 * The timing and latency figures in PHASE2_EMPIRICAL_BENCHMARKS.md section 2
   were not re-measured and are not repeated here.
