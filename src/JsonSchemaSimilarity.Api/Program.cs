@@ -39,7 +39,7 @@ builder.Services.AddSingleton<IFingerprintStore>(sp =>
         sp.GetRequiredService<IOptions<FingerprintStoreOptions>>().Value));
 
 builder.Services.Configure<BlazeCanonicalizerOptions>(
-    builder.Configuration.GetSection(BlazeConfigurationSection.Name));
+    builder.Configuration.GetSection("Blaze"));
 builder.Services.AddSingleton<IBlazeCanonicalizer>(sp =>
     new BlazeCanonicalizer(
         new ProcessRunner(),
@@ -81,9 +81,4 @@ app.Run();
 
 public partial class Program
 {
-}
-
-internal static class BlazeConfigurationSection
-{
-    public const string Name = "Blaze";
 }
