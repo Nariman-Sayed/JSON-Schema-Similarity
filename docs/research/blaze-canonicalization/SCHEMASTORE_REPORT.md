@@ -62,11 +62,14 @@ All three additional schemas were eventually canonicalized successfully by Blaze
   - `renovate-44.json`
   - `renovate-global-schema-44.json`
   - `renovate-inherited-schema-44.json`
+
+- The failure log contains 390 failure entries across 115 distinct schema names. Comparing these names with the latest CSV status shows that 112 schemas remain failed, while the three Renovate schemas listed above eventually succeeded.
+- The 390 failure entries can be classified by their recorded error messages as follows: 227 top-level `$ref` errors, 96 timeouts, 45 unknown base dialect errors, and 22 other errors. These are attempt-level counts, not counts of unique schemas or final failures.
 - All 112 schemas whose last recorded CSV result is `Failure` are represented in the failure log.
 - Top-level `$ref` failures occur when Draft 7 or older schemas contain a top-level `$ref` alongside sibling keywords. Blaze rejects these cases to avoid introducing undefined behavior.
 - Timeout failures exceeded the configured 60-second subprocess timeout.
 - Unknown dialect and invalid anchor errors were reported by Blaze during canonicalization.
-- The `Other` category contains one failure not matching the identified categories.
+- The `Other` category contains one invalid URI reference in `vector.json`, reported as `SchemaKeywordError`.
 
 ## Output Files
 
