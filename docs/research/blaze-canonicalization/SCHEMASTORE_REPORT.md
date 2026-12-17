@@ -66,6 +66,8 @@ All three additional schemas were eventually canonicalized successfully by Blaze
 - The failure log contains 390 failure entries across 115 distinct schema names. Comparing these names with the latest CSV status shows that 112 schemas remain failed, while the three Renovate schemas listed above eventually succeeded.
 - The 390 failure entries can be classified by their recorded error messages as follows: 227 top-level `$ref` errors, 96 timeouts, 45 unknown base dialect errors, and 22 other errors. These are attempt-level counts, not counts of unique schemas or final failures.
 - All 112 schemas whose last recorded CSV result is `Failure` are represented in the failure log.
+
+- `schemastore-final-failures.csv` contains one record for each of the 112 schemas whose latest CSV status is `Failure`, matched with its last recorded error message. The records were verified to have unique schema names and no missing error messages. Failure-category counts match the table above.
 - Top-level `$ref` failures occur when Draft 7 or older schemas contain a top-level `$ref` alongside sibling keywords. Blaze rejects these cases to avoid introducing undefined behavior.
 - Timeout failures exceeded the configured 60-second subprocess timeout.
 - Unknown dialect and invalid anchor errors were reported by Blaze during canonicalization.
@@ -75,3 +77,4 @@ All three additional schemas were eventually canonicalized successfully by Blaze
 
 - `schemastore-results.csv`: recorded test results.
 - `schemastore-failures.txt`: failure logs and error messages.
+- `schemastore-final-failures.csv`: one final failure record per schema, including its draft, failure category, and last recorded error message.

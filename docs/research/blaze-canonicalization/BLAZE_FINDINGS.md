@@ -101,14 +101,20 @@ but the output representation must be handled carefully.
   canonicalization does not imply that a numbered graph is available
   for node-level hashing.
 
-  The exact SchemaStore source revision used for this Blaze run was not
-  recorded in the available artifacts. A separate historical inventory
-  documents 1,033 schemas at fork commit
-  `53521afb84d347132bc1daffcf5d1dfba5f6957b` (2026-11-26).
-  The relationship between that snapshot and the 1,036 unique schemas
-  in the Blaze CSV has not been established. The difference should not
-  be attributed to a particular cause without comparing the source
-  datasets.
+  The Blaze SchemaStore evaluation used the official
+  `SchemaStore/schemastore` repository, branch `master`, at commit
+  `5e3e9063eb6dc7aec2bbe2cbbf851533610af7b7` (2026-11-28),
+  containing 1,036 JSON schemas.
+
+  The earlier similarity-investigation inventory used the
+  `MoaidHashem3/schemastore` fork at commit
+  `53521afb84d347132bc1daffcf5d1dfba5f6957b` (2026-11-26),
+  containing 1,033 JSON schemas. A direct comparison found three
+  additional files in the official snapshot:
+  `renovate-44.json`, `renovate-global-schema-44.json`, and
+  `renovate-inherited-schema-44.json`. No files from the earlier
+  snapshot were missing. This explains the difference in schema
+  counts; see `SCHEMASTORE_REPORT.md` for the full comparison.
 
 These results are preliminary evidence of usefulness, not proof that
 canonical output or serialized nodes are a complete semantic
