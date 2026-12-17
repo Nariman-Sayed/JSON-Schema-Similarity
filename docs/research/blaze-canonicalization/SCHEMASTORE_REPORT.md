@@ -29,25 +29,19 @@ node-level hashing in this experiment.
 
 ## Dataset Source and Version
 
-The Blaze run used a local SchemaStore source directory. The recorded
-input paths in `schemastore-failures.txt` point to:
+The Blaze evaluation used the official `SchemaStore/schemastore` repository, branch `master`, at commit `5e3e9063eb6dc7aec2bbe2cbbf851533610af7b7`, dated 2026-11-28. This snapshot contains 1,036 JSON schema files under `src/schemas/json`.
 
-`/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/`
+The earlier similarity-investigation inventory used the `MoaidHashem3/schemastore` fork, branch `master`, at commit `53521afb84d347132bc1daffcf5d1dfba5f6957b`, dated 2026-11-26. This snapshot contains 1,033 JSON schema files.
 
-However, the exact SchemaStore Git revision, branch, and checkout date
-used for this run were not recorded in the available artifacts. The
-source directory itself is not included in the repository artifacts
-available for this investigation.
+A direct comparison of the tracked JSON file lists at both commits confirmed that the three additional files in the Blaze snapshot are:
 
-A separate historical inventory documents 1,033 JSON schemas from the
-`MoaidHashem3/schemastore` fork, branch `master`, at commit
-`53521afb84d347132bc1daffcf5d1dfba5f6957b`, dated 2026-11-26.
+- `renovate-44.json`
+- `renovate-global-schema-44.json`
+- `renovate-inherited-schema-44.json`
 
-The Blaze results CSV contains 1,036 unique schema names. The available
-artifacts do not establish whether the two runs used the same dataset
-snapshot or explain the difference of three schemas. The difference
-should not be attributed to a specific cause without comparing the
-original source datasets.
+No files from the earlier 1,033-file snapshot were missing from the later snapshot. Therefore, the difference of three schemas is explained by the different dataset snapshots used in the two evaluations.
+
+All three additional schemas were eventually canonicalized successfully by Blaze. Their earlier failed attempts were followed by successful attempts, and their last recorded status is `Success` with output type `Graph`.
 
 ## Failure Categories
 
