@@ -95,7 +95,7 @@ public sealed class SampleSimilarityComparer : ISimilarityComparer
 ```
 
 Registration in `Program.cs` — shown as an example snippet only; the current
-file registers only the fake implementations:
+file registers `fake` (the default), `minhash`, and `compact`:
 
 ```csharp
 builder.Services.AddSingleton<AlgorithmRegistry>(sp =>
@@ -176,6 +176,14 @@ section 6.
 - **The MinHash example.** The repository registers `"minhash"` as a worked
   example of the plug-in path described in this guide. Being registered does not
   mean that MinHash was selected as the project's algorithm.
+- **The compact implementation.** The repository registers `"compact"`, a C#
+  port of the `compact-bbit-minhash-v1` specification in
+  `docs/research/fingerprint-candidates/COMPACT_FINGERPRINT_SPEC.md`. It runs the
+  optional compact and exactness contract tests, and
+  `tests/JsonSchemaSimilarity.Core.Tests/CompactGoldenVectorTests.cs` checks it
+  against the Python reference vectors. Being registered does not mean that this
+  algorithm was selected or that its scores are validated as a measure of JSON
+  Schema similarity.
 
 ## 7. Optional contract tests for compact representations and exactness
 
@@ -207,4 +215,10 @@ The MinHash worked example does not meet the 100 character rule today, so it
 has no subclass for `CompactFingerprintContractTests`. Its pending expectations
 are recorded as skipped facts in `PendingAlgorithmExpectations`, each with the
 reason for skipping and the result of a throwaway run.
+
+The compact implementation has subclasses for both optional classes in
+`CompactAlgorithmContractTests`: `CompactCompactFingerprintContractTests` and
+`CompactExactnessContractTests`. The doubled name is deliberate, because the
+algorithm and the optional compact-representation contract share the word
+"compact".
 

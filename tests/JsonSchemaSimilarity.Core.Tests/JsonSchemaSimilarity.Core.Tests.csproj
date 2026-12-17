@@ -22,4 +22,10 @@
     <ProjectReference Include="..\..\src\JsonSchemaSimilarity.Core\JsonSchemaSimilarity.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\..\docs\research\fingerprint-candidates\golden_fingerprints.json"
+          Link="golden_fingerprints.json"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
