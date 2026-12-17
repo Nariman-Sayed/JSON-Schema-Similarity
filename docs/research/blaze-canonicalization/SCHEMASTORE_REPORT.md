@@ -29,17 +29,25 @@ node-level hashing in this experiment.
 
 ## Dataset Source and Version
 
-The exact SchemaStore source revision used for this Blaze run was not
-recorded in the available artifacts. A separate historical inventory
-documents 1,033 JSON schemas from the `MoaidHashem3/schemastore` fork,
-branch `master`, at commit
+The Blaze run used a local SchemaStore source directory. The recorded
+input paths in `schemastore-failures.txt` point to:
+
+`/home/vip/blaze/phase3-data/schemastore-source/src/schemas/json/`
+
+However, the exact SchemaStore Git revision, branch, and checkout date
+used for this run were not recorded in the available artifacts. The
+source directory itself is not included in the repository artifacts
+available for this investigation.
+
+A separate historical inventory documents 1,033 JSON schemas from the
+`MoaidHashem3/schemastore` fork, branch `master`, at commit
 `53521afb84d347132bc1daffcf5d1dfba5f6957b`, dated 2026-11-26.
 
 The Blaze results CSV contains 1,036 unique schema names. The available
 artifacts do not establish whether the two runs used the same dataset
 snapshot or explain the difference of three schemas. The difference
 should not be attributed to a specific cause without comparing the
-source datasets.
+original source datasets.
 
 ## Failure Categories
 
