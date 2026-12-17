@@ -55,6 +55,9 @@ For inline schemas, the root node uses identifier `0`.
 Named definitions can be represented using identifiers such as
 `$defs/address` or `definitions/address`.
 
+Source nodes are processed in lexicographical order of their identifiers.
+This means identifiers such as `10` may appear before `2`.
+
 ## 5. Reference Edges
 
 References are represented separately from node content.
@@ -70,7 +73,14 @@ Each edge contains:
 - `from`: source node identifier.
 - `relation`: location of the reference in the source node.
 - `to`: target node identifier or original reference URI.
-- `required`: optional Boolean metadata when available.
+- `required`: optional Boolean metadata extracted from the
+  referenced property's schema when the serializer can determine it.
+
+The current implementation reads `required` when it is a Boolean
+inside a property schema. For Draft 3, it defaults this metadata
+to `false` when that Boolean is absent. It does not convert the
+array-based `required` keyword used by later drafts into per-edge
+metadata.
 
 This preserves shared references and recursive relationships
 without expanding referenced schemas into duplicated content.
@@ -86,6 +96,18 @@ The serializer handles:
 - Inline canonicalized schemas.
 - Inline schemas containing named `$defs` or `definitions`.
 
+For numbered graph outputs, the root is selected as follows:
+
+1. Use node `0` if it exists.
+2. Otherwise, use the numerically smallest node identifier.
+3. If the top-level `extends` keyword is present, inspect its first
+   item. Otherwise, inspect the first item in the top-level `allOf`
+   list. If that item references a known numbered definition, use
+   that target as the root instead.
+
+For inline schemas, the root identifier is `0`.
+
+Named definitions are extracted only from the top level.
 Nested named definitions are not recursively extracted by the
 current implementation.
 
@@ -120,3 +142,13 @@ The generated output passed JSON syntax validation.
   semantic equivalence for every possible JSON Schema.
 - This format is intended to preserve graph relationships for
   downstream similarity and fingerprinting experiments.
+
+
+## 10. Changelog
+
+### Version 1.0
+
+- Documents the current node and reference-edge serialization format.
+- Documents root selection, node ordering, and the limitations
+  of `required` metadata extraction.
+- No output-structure change is introduced by this documentation update.
