@@ -56,6 +56,11 @@ source datasets.
 
 - Results represent the last recorded status for each unique schema.
 - The final retry run was manually interrupted after processing 75 of the 112 remaining failures. Therefore, this report uses the accumulated last recorded results, not a fully completed final retry.
+- The failure log is an attempt-history record, not a final-failures-only list. It contains repeated entries from multiple attempts and three schemas that failed in an earlier attempt but later succeeded:
+  - `renovate-44.json`
+  - `renovate-global-schema-44.json`
+  - `renovate-inherited-schema-44.json`
+- All 112 schemas whose last recorded CSV result is `Failure` are represented in the failure log.
 - Top-level `$ref` failures occur when Draft 7 or older schemas contain a top-level `$ref` alongside sibling keywords. Blaze rejects these cases to avoid introducing undefined behavior.
 - Timeout failures exceeded the configured 60-second subprocess timeout.
 - Unknown dialect and invalid anchor errors were reported by Blaze during canonicalization.
