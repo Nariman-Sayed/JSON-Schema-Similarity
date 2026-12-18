@@ -1,0 +1,213 @@
+{
+  "schema_id": "oneof-b-updated-v2-graph",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "unspecified",
+      "features": [
+        "constraint:original_type=[{\"$ref\": \"#/definitions/1\"}, {\"$ref\": \"#/definitions/2\"}, {\"$ref\": \"#/definitions/3\"}, {\"$ref\": \"#/definitions/5\"}, {\"$ref\": \"#/definitions/6\"}, {\"$ref\": \"#/definitions/7\"}]",
+        "constraint:x-oneOf=[{\"type\": \"string\"}, {\"type\": \"number\"}]",
+        "edge:unspecified->array",
+        "edge:unspecified->number",
+        "edge:unspecified->object",
+        "edge:unspecified->string",
+        "edge:unspecified->unspecified",
+        "edge_path:type/0:unspecified->unspecified",
+        "edge_path:type/1:unspecified->unspecified",
+        "edge_path:type/2:unspecified->object",
+        "edge_path:type/3:unspecified->array",
+        "edge_path:type/4:unspecified->string",
+        "edge_path:type/5:unspecified->number",
+        "edge_path:x-oneOf/0:unspecified->string",
+        "edge_path:x-oneOf/1:unspecified->number",
+        "node:unspecified",
+        "relationship:oneOf",
+        "root_reference:unspecified",
+        "root_reference_path:extends/0"
+      ],
+      "feature_counts": {
+        "constraint:original_type=[{\"$ref\": \"#/definitions/1\"}, {\"$ref\": \"#/definitions/2\"}, {\"$ref\": \"#/definitions/3\"}, {\"$ref\": \"#/definitions/5\"}, {\"$ref\": \"#/definitions/6\"}, {\"$ref\": \"#/definitions/7\"}]": 1,
+        "constraint:x-oneOf=[{\"type\": \"string\"}, {\"type\": \"number\"}]": 1,
+        "edge:unspecified->array": 1,
+        "edge:unspecified->number": 2,
+        "edge:unspecified->object": 1,
+        "edge:unspecified->string": 2,
+        "edge:unspecified->unspecified": 2,
+        "edge_path:type/0:unspecified->unspecified": 1,
+        "edge_path:type/1:unspecified->unspecified": 1,
+        "edge_path:type/2:unspecified->object": 1,
+        "edge_path:type/3:unspecified->array": 1,
+        "edge_path:type/4:unspecified->string": 1,
+        "edge_path:type/5:unspecified->number": 1,
+        "edge_path:x-oneOf/0:unspecified->string": 1,
+        "edge_path:x-oneOf/1:unspecified->number": 1,
+        "node:unspecified": 1,
+        "relationship:oneOf": 2,
+        "root_reference:unspecified": 1,
+        "root_reference_path:extends/0": 1
+      },
+      "feature_count": 19,
+      "total_feature_occurrences": 23
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "constraint:enum=[null]",
+        "node:unspecified"
+      ],
+      "feature_counts": {
+        "constraint:enum=[null]": 1,
+        "node:unspecified": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "2",
+      "node_type": "unspecified",
+      "features": [
+        "constraint:enum=[false, true]",
+        "node:unspecified"
+      ],
+      "feature_counts": {
+        "constraint:enum=[false, true]": 1,
+        "node:unspecified": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "3",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:reference",
+        "additionalProperties:schema",
+        "edge:object->unspecified",
+        "edge_path:additionalProperties:object->unspecified",
+        "node:object",
+        "relationship:additionalProperties"
+      ],
+      "feature_counts": {
+        "additionalProperties:reference": 1,
+        "additionalProperties:schema": 1,
+        "edge:object->unspecified": 1,
+        "edge_path:additionalProperties:object->unspecified": 1,
+        "node:object": 1,
+        "relationship:additionalProperties": 1
+      },
+      "feature_count": 6,
+      "total_feature_occurrences": 6
+    },
+    {
+      "node_id": "4",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_counts": {
+        "node:unspecified": 1
+      },
+      "feature_count": 1,
+      "total_feature_occurrences": 1
+    },
+    {
+      "node_id": "5",
+      "node_type": "array",
+      "features": [
+        "constraint:items={\"$ref\": \"#/definitions/4\"}",
+        "constraint:minItems=0",
+        "constraint:uniqueItems=false",
+        "edge:array->unspecified",
+        "edge_path:items:array->unspecified",
+        "node:array",
+        "relationship:items"
+      ],
+      "feature_counts": {
+        "constraint:items={\"$ref\": \"#/definitions/4\"}": 1,
+        "constraint:minItems=0": 1,
+        "constraint:uniqueItems=false": 1,
+        "edge:array->unspecified": 1,
+        "edge_path:items:array->unspecified": 1,
+        "node:array": 1,
+        "relationship:items": 1
+      },
+      "feature_count": 7,
+      "total_feature_occurrences": 7
+    },
+    {
+      "node_id": "6",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_counts": {
+        "constraint:minLength=0": 1,
+        "node:string": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "7",
+      "node_type": "number",
+      "features": [
+        "node:number"
+      ],
+      "feature_counts": {
+        "node:number": 1
+      },
+      "feature_count": 1,
+      "total_feature_occurrences": 1
+    },
+    {
+      "node_id": "inline_1",
+      "node_type": "string",
+      "features": [
+        "node:string"
+      ],
+      "feature_counts": {
+        "node:string": 1
+      },
+      "feature_count": 1,
+      "total_feature_occurrences": 1
+    },
+    {
+      "node_id": "inline_2",
+      "node_type": "number",
+      "features": [
+        "node:number"
+      ],
+      "feature_counts": {
+        "node:number": 1
+      },
+      "feature_count": 1,
+      "total_feature_occurrences": 1
+    },
+    {
+      "node_id": "root",
+      "node_type": "unspecified",
+      "features": [
+        "edge:unspecified->unspecified",
+        "edge_path:extends/0:unspecified->unspecified",
+        "node:unspecified",
+        "reference:unspecified->unspecified",
+        "reference_path:extends/0",
+        "relationship:extends"
+      ],
+      "feature_counts": {
+        "edge:unspecified->unspecified": 1,
+        "edge_path:extends/0:unspecified->unspecified": 1,
+        "node:unspecified": 1,
+        "reference:unspecified->unspecified": 1,
+        "reference_path:extends/0": 1,
+        "relationship:extends": 1
+      },
+      "feature_count": 6,
+      "total_feature_occurrences": 6
+    }
+  ],
+  "total_nodes": 11,
+  "total_feature_occurrences": 52
+}

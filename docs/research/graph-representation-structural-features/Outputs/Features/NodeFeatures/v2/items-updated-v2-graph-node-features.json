@@ -1,0 +1,75 @@
+{
+  "schema_id": "items-updated-v2-graph",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "array",
+      "features": [
+        "constraint:items={\"$ref\": \"#/definitions/1\"}",
+        "constraint:maxItems=10",
+        "constraint:minItems=1",
+        "constraint:uniqueItems=false",
+        "edge:array->integer",
+        "edge_path:items:array->integer",
+        "node:array",
+        "relationship:items",
+        "root_reference:array",
+        "root_reference_path:extends/0"
+      ],
+      "feature_counts": {
+        "constraint:items={\"$ref\": \"#/definitions/1\"}": 1,
+        "constraint:maxItems=10": 1,
+        "constraint:minItems=1": 1,
+        "constraint:uniqueItems=false": 1,
+        "edge:array->integer": 1,
+        "edge_path:items:array->integer": 1,
+        "node:array": 1,
+        "relationship:items": 1,
+        "root_reference:array": 1,
+        "root_reference_path:extends/0": 1
+      },
+      "feature_count": 10,
+      "total_feature_occurrences": 10
+    },
+    {
+      "node_id": "1",
+      "node_type": "integer",
+      "features": [
+        "constraint:divisibleBy=1",
+        "constraint:minimum=0",
+        "node:integer"
+      ],
+      "feature_counts": {
+        "constraint:divisibleBy=1": 1,
+        "constraint:minimum=0": 1,
+        "node:integer": 1
+      },
+      "feature_count": 3,
+      "total_feature_occurrences": 3
+    },
+    {
+      "node_id": "root",
+      "node_type": "unspecified",
+      "features": [
+        "edge:unspecified->array",
+        "edge_path:extends/0:unspecified->array",
+        "node:unspecified",
+        "reference:unspecified->array",
+        "reference_path:extends/0",
+        "relationship:extends"
+      ],
+      "feature_counts": {
+        "edge:unspecified->array": 1,
+        "edge_path:extends/0:unspecified->array": 1,
+        "node:unspecified": 1,
+        "reference:unspecified->array": 1,
+        "reference_path:extends/0": 1,
+        "relationship:extends": 1
+      },
+      "feature_count": 6,
+      "total_feature_occurrences": 6
+    }
+  ],
+  "total_nodes": 3,
+  "total_feature_occurrences": 19
+}

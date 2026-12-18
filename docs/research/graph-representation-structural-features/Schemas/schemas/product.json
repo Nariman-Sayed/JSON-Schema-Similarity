@@ -1,0 +1,13 @@
+{
+    "$schema": "https://json-schema.org/draft-03/schema",
+    "type": "object",
+    "properties": {
+      "sku": { "type": "string" },
+      "price": {
+        "type": "number",
+        "minimum": 0
+      },
+      "inStock": { "type": "boolean" }
+    },
+    "required": ["sku", "price"]
+}

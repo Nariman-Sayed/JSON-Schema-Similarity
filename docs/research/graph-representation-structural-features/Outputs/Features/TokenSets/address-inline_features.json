@@ -1,0 +1,31 @@
+{
+  "schema_id": "address-inline_graph",
+  "features": [
+    "additionalProperties:schema",
+    "constraint:minLength=0",
+    "edge:object->object",
+    "edge:object->string",
+    "edge:object->unspecified",
+    "edge_property:address",
+    "edge_property:city",
+    "edge_property:street",
+    "node:object",
+    "node:string",
+    "node:unspecified",
+    "optional:city",
+    "optional:street",
+    "property:address",
+    "property:city",
+    "property:street",
+    "property_edge:address:object->object",
+    "property_edge:city:object->string",
+    "property_edge:street:object->string",
+    "reference:object->object",
+    "reference:object->string",
+    "reference:object->unspecified",
+    "relationship:additionalProperties",
+    "relationship:extends",
+    "root_reference:object"
+  ],
+  "feature_count": 25
+}

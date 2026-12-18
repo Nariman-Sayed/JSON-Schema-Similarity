@@ -1,0 +1,97 @@
+{
+  "schema_id": "additional-properties-updated-v2-graph",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:reference",
+        "additionalProperties:schema",
+        "edge:object->boolean_schema",
+        "edge:object->string",
+        "edge_path:additionalProperties:object->boolean_schema",
+        "edge_path:properties/name:object->string",
+        "edge_property:name",
+        "node:object",
+        "optional:name",
+        "property:name",
+        "property_constraint:name:required=false",
+        "property_edge:name:object->string",
+        "relationship:additionalProperties",
+        "root_reference:object",
+        "root_reference_path:extends/0"
+      ],
+      "feature_counts": {
+        "additionalProperties:reference": 1,
+        "additionalProperties:schema": 1,
+        "edge:object->boolean_schema": 1,
+        "edge:object->string": 1,
+        "edge_path:additionalProperties:object->boolean_schema": 1,
+        "edge_path:properties/name:object->string": 1,
+        "edge_property:name": 1,
+        "node:object": 1,
+        "optional:name": 1,
+        "property:name": 1,
+        "property_constraint:name:required=false": 1,
+        "property_edge:name:object->string": 1,
+        "relationship:additionalProperties": 1,
+        "root_reference:object": 1,
+        "root_reference_path:extends/0": 1
+      },
+      "feature_count": 15,
+      "total_feature_occurrences": 15
+    },
+    {
+      "node_id": "1",
+      "node_type": "boolean_schema",
+      "features": [
+        "constraint:boolean_schema=false",
+        "node:boolean_schema"
+      ],
+      "feature_counts": {
+        "constraint:boolean_schema=false": 1,
+        "node:boolean_schema": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "2",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_counts": {
+        "constraint:minLength=0": 1,
+        "node:string": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "root",
+      "node_type": "unspecified",
+      "features": [
+        "edge:unspecified->object",
+        "edge_path:extends/0:unspecified->object",
+        "node:unspecified",
+        "reference:unspecified->object",
+        "reference_path:extends/0",
+        "relationship:extends"
+      ],
+      "feature_counts": {
+        "edge:unspecified->object": 1,
+        "edge_path:extends/0:unspecified->object": 1,
+        "node:unspecified": 1,
+        "reference:unspecified->object": 1,
+        "reference_path:extends/0": 1,
+        "relationship:extends": 1
+      },
+      "feature_count": 6,
+      "total_feature_occurrences": 6
+    }
+  ],
+  "total_nodes": 4,
+  "total_feature_occurrences": 25
+}
