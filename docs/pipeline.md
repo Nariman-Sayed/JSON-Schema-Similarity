@@ -66,8 +66,8 @@ Timings are printed to stderr only. The report never contains timings.
 ## Notes
 
 - The CLI holds a small algorithm catalog of its own. It duplicates the `AlgorithmRegistry` in the Api project because the CLI references Core and Blaze only. The two should be unified later.
-- The CLI references the Blaze wrapper project from PR #29. That project must be in the solution before this branch builds.
-- `compact` is `compact-bbit-minhash-v1` from `docs/research/fingerprint-candidates/COMPACT_FINGERPRINT_SPEC.md` (PR #34). Registering it does not select it as the project's algorithm.
+- The CLI references the Blaze wrapper project in this solution.
+- `compact` is `compact-bbit-minhash-v1` from `docs/research/fingerprint-candidates/COMPACT_FINGERPRINT_SPEC.md`. Registering it does not select it as the project's algorithm.
 - The current MinHash fingerprinter maps bad JSON to the `EmptyInput` error, so files with bad JSON appear in `failures` with the reason `fingerprinting failed: EmptyInput`.
 - MinHash is a worked example in this repository and the `fake` algorithm is a test double. Their scores are not research results about schema similarity.
 

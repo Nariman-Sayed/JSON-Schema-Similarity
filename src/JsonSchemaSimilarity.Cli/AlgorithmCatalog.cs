@@ -6,10 +6,10 @@ namespace JsonSchemaSimilarity.Cli;
 
 public sealed record AlgorithmEntry(string Name, IFingerprinter Fingerprinter, ISimilarityComparer Comparer);
 
-// The CLI keeps its own small algorithm catalog because it references Core
-// only and cannot reach the AlgorithmRegistry in the Api project. The names
-// and the fingerprinter/comparer pairing here duplicate that registry, so the
-// two should be unified later (see docs/pipeline.md).
+// The CLI keeps its own small algorithm catalog because it does not reference
+// the Api project and cannot reach its AlgorithmRegistry. The names and the
+// fingerprinter/comparer pairing here duplicate that registry, so the two
+// should be unified later (see docs/pipeline.md).
 public sealed class AlgorithmCatalog
 {
     public static AlgorithmCatalog Default { get; } = new();
