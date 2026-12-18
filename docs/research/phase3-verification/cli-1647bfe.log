@@ -1,0 +1,13 @@
+Command: dotnet test -c Release
+Worktree: C:\Users\RTX\jss-p3-cli
+Commit: 1647bfeae4da0d9248b8de06fa6e67ebf692cbea
+Date: 2026-12-18
+bin and obj under src and tests were deleted before this run.
+
+Passed!  - Failed:     0, Passed:   146, Skipped:     3, Total:   149, Duration: 2 s - JsonSchemaSimilarity.Core.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    39, Skipped:     0, Total:    39, Duration: 1 s - JsonSchemaSimilarity.Blaze.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    28, Skipped:     0, Total:    28, Duration: 6 s - JsonSchemaSimilarity.Cli.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:   107, Skipped:     0, Total:   107, Duration: 28 s - JsonSchemaSimilarity.Api.Tests.dll (net10.0)

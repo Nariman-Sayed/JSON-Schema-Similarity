@@ -41,23 +41,23 @@ inference. [U] unknown or not established.
 
 ## 2. Status
 
-The five work branches were rebased onto main `d6dcfe9` and force-pushed with
-`--force-with-lease`; this report branch was created from the same main. A
-GitHub API check (`fetch_mergeable.ps1`, and the same check repeated for PR #36)
-printed `mergeable=True state=clean` for all six PRs. [V] The PR #28 head
-`a6febfe` adds documentation over the tested commit `5ba51a4`:
-`git diff --stat 5ba51a4 a6febfe -- src tests` prints nothing. [V]
+The five work branches were rebased onto main `d6dcfe9` earlier; this report
+branch was created from the same main. PR #28 later merged current main into the
+branch and was trimmed to the CLI code, its tests, and `docs/pipeline.md`. An
+earlier GitHub API check printed `mergeable=True state=clean` for all six PRs.
+[V] The current PR #28 head is `1647bfe`; the test counts in section 3.1 come
+from that commit. [V]
 
 | Task | Status | PR, branch, or commit | Evidence | Missing |
 |---|---|---|---|---|
 | MinHash comparison note rebase | Done | PR #27, `docs/minhash-csharp-vs-python-note`, `5ae9506` | Rebased onto `d6dcfe9`; test counts in section 3.1 [V] | None known |
 | Compact fingerprint C# port | Done | PR #34, `feature/compact-fingerprint`, `e94bdb6` | Golden test file covers 23 schemas and 15 pairs [V]; test counts in section 3.1 | None known |
 | Blaze real-binary API integration | Done | PR #29, `feature/blaze-dotnet-wrapper`, `96a5030` | `SAME=28 DIFF=0`, exit 0 [V]; test counts in section 3.1 | Binary is a Linux ELF and is not committed; rebuild per `docs/research/blaze-canonicalization/BLAZE_BUILD.md` |
-| Folder pipeline options | Done | PR #28, `feature/folder-pipeline-cli`, tested at `5ba51a4` | Dataset whole and node reports [V]; test counts in section 3.1; later branch commits are documentation only | None known |
+| Folder pipeline options | Done | PR #28, `feature/folder-pipeline-cli`, `1647bfe` | Dataset whole and node reports [V]; test counts in section 3.1; evidence files are in this PR | None known |
 | SchemaStore whole, no canonicalization | Done | PR #28 branch | 1033 files, 533,028 pairs; compact kept 1,053, MinHash kept 3,312 [V] | None known |
 | SchemaStore whole with Blaze | Done with limits | PR #28 branch | Compact: 900 fingerprinted of 1033, 404,550 pairs, 604 kept [V]. MinHash whole-on counts are not usable, see finding 4 | MinHash whole-on result |
 | SchemaStore node sample | Done as a 10-file sample | PR #28 branch | 676 node fingerprints, 169,551 pairs, 4,826 kept [V] | Full 1033-file node run was not attempted |
-| Experiment log | Done | PR #28 branch | `docs/research/phase3-pipeline/phase3-experiment-log.md` [V] | None known |
+| Experiment log | Done | This PR | `docs/research/phase3-pipeline/phase3-experiment-log.md` [V] | None known |
 | Review dashboard | Done | PR #35, `feature/review-dashboard`, `929452c` | Browser check in `dashboard-929452c-browser.log` [V]; test counts in section 3.1 | Manual API-hosted check remains, see section 6 |
 | Final report | This PR | PR #36, `docs/phase3-final-report` | This file and the logs in `docs/research/phase3-verification/` [V] | None known |
 
@@ -68,13 +68,14 @@ PR #33 was already merged on 2026-12-08 and is not part of this work. [V]
 
 ### 3.1 Test runs
 
-Each command was run in `C:\Users\RTX\jss-test-wt`, checked out at the listed
-commit, with:
+The older logs were captured in `C:\Users\RTX\jss-test-wt`, checked out at the
+listed commit, with:
 
     dotnet test tests/<project> -c Release --nologo
 
-The logs were rewritten on 2026-12-10 with one clean UTF-8 capture per test
-project. [V]
+`cli-1647bfe.log` was captured in `C:\Users\RTX\jss-p3-cli` with
+`dotnet test -c Release` at the solution level. `bin` and `obj` under `src` and
+`tests` were deleted before that run. [V]
 
 | Commit | Project | Result | Log |
 |---|---|---|---|
@@ -87,10 +88,10 @@ project. [V]
 | `96a5030` | Core | 69 passed, 0 failed, 3 skipped, 72 total | `blaze-96a5030.log` |
 | `96a5030` | Blaze | 47 passed, 0 failed, 0 skipped, 47 total | `blaze-96a5030.log` |
 | `96a5030` | Api | 112 passed, 0 failed, 0 skipped, 112 total | `blaze-96a5030.log` |
-| `5ba51a4` | Core | 146 passed, 0 failed, 3 skipped, 149 total | `cli-5ba51a4.log` |
-| `5ba51a4` | Blaze | 47 passed, 0 failed, 0 skipped, 47 total | `cli-5ba51a4.log` |
-| `5ba51a4` | Cli | 28 passed, 0 failed, 0 skipped, 28 total | `cli-5ba51a4.log` |
-| `5ba51a4` | Api | 114 passed, 0 failed, 0 skipped, 114 total | `cli-5ba51a4.log` |
+| `1647bfe` | Core | 146 passed, 0 failed, 3 skipped, 149 total | `cli-1647bfe.log` |
+| `1647bfe` | Blaze | 39 passed, 0 failed, 0 skipped, 39 total | `cli-1647bfe.log` |
+| `1647bfe` | Cli | 28 passed, 0 failed, 0 skipped, 28 total | `cli-1647bfe.log` |
+| `1647bfe` | Api | 107 passed, 0 failed, 0 skipped, 107 total | `cli-1647bfe.log` |
 | `929452c` | Core | 69 passed, 0 failed, 3 skipped, 72 total | `dashboard-929452c.log` |
 | `929452c` | Api | 108 passed, 0 failed, 0 skipped, 108 total | `dashboard-929452c.log` |
 
@@ -221,12 +222,8 @@ Score distribution above 80:
 | 85 to 89.99 | 117 | 165 |
 | 80 to 84.99 | 192 | 189 |
 
-Source:
-`powershell -NoProfile -ExecutionPolicy Bypass -File docs/research/phase3-pipeline/summarize_report.ps1 -Path docs/research/phase3-pipeline/whole-off-<algorithm>.json`. [V]
-
-An earlier whole-off compact run took 244162 ms and kept the same 1053 pairs
-(`run-interrupted.log`). Timings differ with host load and CPU settings. [V]
-for the numbers, [I] for the cause. Timings are not a performance claim.
+Source: `summarize_report.ps1` run on the report generated by
+`run_all_modes.sh`. The report JSON files are not committed. [V]
 
 ### 3.7 SchemaStore whole-schema runs with Blaze
 
@@ -238,9 +235,8 @@ Commands: `docs/research/phase3-pipeline/run_whole_on.sh`, captured in
 | compact | 1033 | 900 | 133 | 404550 | 604 | 1539151 ms | 1666 s |
 | minhash | 1033 | 879 | 154 | 385881 | 322216 | 1742495 ms | 1872 s |
 
-Source: `run.log`, `whole-on-compact.json`, `whole-on-minhash.json.gz`, and
-`summarize_report.ps1`. The MinHash report is committed gzipped; `gzip -d`
-restores it. [V]
+Source: `run.log` and the matching `.stderr.txt` files. The whole-on report JSON
+files are generated by `run_whole_on.sh` and are not committed. [V]
 
 Every failure is a canonicalization failure. No file reached the
 fingerprinting step and failed there. [V]
@@ -268,7 +264,8 @@ Compact score distribution above 80:
 | 80 to 84.99 | 23 |
 | total kept | 604 |
 
-Source: `summarize_report.ps1` on `whole-on-compact.json`. [V]
+Source: `summarize_report.ps1` on the compact report generated by
+`run_whole_on.sh`. [V]
 
 The MinHash whole-on run is not usable as a similarity result: 322,099 of
 322,216 kept pairs score exactly 100. Finding 4 gives the code path. [V] for
@@ -284,10 +281,11 @@ Command: `bash docs/research/phase3-pipeline/sample_embedded.sh`, output in
 | whole, compact, threshold 80 | 10 | 10 | 0 | 45 | 2 | 4459 ms |
 | node, compact, Blaze, threshold 90 | 10 | 676 nodes | 2 | 169551 | 4826 | 34393 ms |
 
-The whole run kept two versioned pairs at scores 98.38 and 96.77. The command
+The whole run kept two versioned pairs at scores 98.38 and 96.77. After
+`sample_embedded.sh` generates the report, the command
 `$r = Get-Content docs/research/phase3-pipeline/sample-whole-embedded.json -Raw | ConvertFrom-Json; $r.pairs | Select-Object left, right, score`
 prints them. The node run kept 642 pairs at exactly 100, 4117 at 95 to 99.99,
-and 67 at 90 to 94.99. [V]
+and 67 at 90 to 94.99. The sample report JSON files are not committed. [V]
 
 The two node failures are `xunit-2.2.json` and `xunit-2.3.json`, both
 `UnsupportedDraftException`. The 676 fingerprints are nodes from the 8 files

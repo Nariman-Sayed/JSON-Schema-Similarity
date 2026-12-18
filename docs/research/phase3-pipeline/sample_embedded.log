@@ -1,0 +1,7 @@
+sample files: 10
+===== sample-whole-embedded =====
+processed 10 files, fingerprinted 10, failed 0; compared 45 pairs, kept 2, in 4459 ms
+EXIT=0 SECONDS=13
+===== sample-node-embedded =====
+processed 10 files, fingerprinted 676, failed 2; compared 169551 pairs, kept 4826, in 34393 ms
+EXIT=0 SECONDS=38
