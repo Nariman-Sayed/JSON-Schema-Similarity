@@ -1,0 +1,9 @@
+===== dataset-compact-whole =====
+COMMAND: dotnet JsonSchemaSimilarity.Cli.dll --threshold 0 --input /mnt/c/Users/RTX/jss-phase3-final/docs/research/dataset/schemas --algorithm compact --repo-commit 8489757f093b0b9feea40736c534e353152dc3b5 --blaze-commit 4ae44feca874fa8476f52fbbbb07dd787bf17d9f --output /mnt/c/Users/RTX/jss-phase3-final/docs/research/phase3-pipeline/dataset-compact-whole.json
+EXIT=0 SECONDS=2
+processed 15 files, fingerprinted 14, failed 1; compared 91 pairs, kept 91, in 932 ms
+===== dataset-compact-node =====
+COMMAND: dotnet JsonSchemaSimilarity.Cli.dll --canonicalize on --blaze-path /mnt/c/Users/RTX/jss-phase3-final/third_party/blaze/build/contrib/sourcemeta_blaze_contrib_canonicalize --granularity node --threshold 90 --input /mnt/c/Users/RTX/jss-phase3-final/docs/research/dataset/schemas --algorithm compact --repo-commit 8489757f093b0b9feea40736c534e353152dc3b5 --blaze-commit 4ae44feca874fa8476f52fbbbb07dd787bf17d9f --output /mnt/c/Users/RTX/jss-phase3-final/docs/research/phase3-pipeline/dataset-compact-node.json
+EXIT=0 SECONDS=5
+processed 15 files, fingerprinted 15, failed 1; compared 104 pairs, kept 3, in 4129 ms
+DONE_DATASET_REPORTS

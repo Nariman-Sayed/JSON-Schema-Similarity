@@ -1,0 +1,30 @@
+﻿===== commit 929452c (929452c) =====
+===== tests\JsonSchemaSimilarity.Core.Tests =====
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  JsonSchemaSimilarity.Core -> C:\Users\RTX\jss-test-wt\src\JsonSchemaSimilarity.Core\bin\Release\net10.0\JsonSchemaSimilarity.Core.dll
+  JsonSchemaSimilarity.Core.Tests -> C:\Users\RTX\jss-test-wt\tests\JsonSchemaSimilarity.Core.Tests\bin\Release\net10.0\JsonSchemaSimilarity.Core.Tests.dll
+Test run for C:\Users\RTX\jss-test-wt\tests\JsonSchemaSimilarity.Core.Tests\bin\Release\net10.0\JsonSchemaSimilarity.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.74]     JsonSchemaSimilarity.Core.Tests.PendingAlgorithmExpectations.MinHash_SchemasDifferingOnlyInAMinimumValue_Score100 [SKIP]
+[xUnit.net 00:00:02.75]     JsonSchemaSimilarity.Core.Tests.PendingAlgorithmExpectations.ChangedConstraintValue_ScoresAbove90AndBelow100 [SKIP]
+[xUnit.net 00:00:02.76]     JsonSchemaSimilarity.Core.Tests.PendingAlgorithmExpectations.MinHash_Representation_IsLongerThan100Characters [SKIP]
+  Skipped JsonSchemaSimilarity.Core.Tests.PendingAlgorithmExpectations.MinHash_SchemasDifferingOnlyInAMinimumValue_Score100 [1 ms]
+  Skipped JsonSchemaSimilarity.Core.Tests.PendingAlgorithmExpectations.ChangedConstraintValue_ScoresAbove90AndBelow100 [1 ms]
+  Skipped JsonSchemaSimilarity.Core.Tests.PendingAlgorithmExpectations.MinHash_Representation_IsLongerThan100Characters [1 ms]
+
+Passed!  - Failed:     0, Passed:    69, Skipped:     3, Total:    72, Duration: 471 ms - JsonSchemaSimilarity.Core.Tests.dll (net10.0)
+EXIT=0
+===== tests\JsonSchemaSimilarity.Api.Tests =====
+  Determining projects to restore...
+  Restored C:\Users\RTX\jss-test-wt\src\JsonSchemaSimilarity.Api\JsonSchemaSimilarity.Api.csproj (in 2.56 sec).
+  Restored C:\Users\RTX\jss-test-wt\tests\JsonSchemaSimilarity.Api.Tests\JsonSchemaSimilarity.Api.Tests.csproj (in 3.87 sec).
+  1 of 3 projects are up-to-date for restore.
+  JsonSchemaSimilarity.Core -> C:\Users\RTX\jss-test-wt\src\JsonSchemaSimilarity.Core\bin\Release\net10.0\JsonSchemaSimilarity.Core.dll
+  JsonSchemaSimilarity.Api -> C:\Users\RTX\jss-test-wt\src\JsonSchemaSimilarity.Api\bin\Release\net10.0\JsonSchemaSimilarity.Api.dll
+  JsonSchemaSimilarity.Api.Tests -> C:\Users\RTX\jss-test-wt\tests\JsonSchemaSimilarity.Api.Tests\bin\Release\net10.0\JsonSchemaSimilarity.Api.Tests.dll
+Test run for C:\Users\RTX\jss-test-wt\tests\JsonSchemaSimilarity.Api.Tests\bin\Release\net10.0\JsonSchemaSimilarity.Api.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   108, Skipped:     0, Total:   108, Duration: 4 s - JsonSchemaSimilarity.Api.Tests.dll (net10.0)
+EXIT=0

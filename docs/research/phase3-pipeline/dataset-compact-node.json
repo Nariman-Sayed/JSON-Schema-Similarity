@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "run": {
+    "algorithm": "compact",
+    "granularity": "node",
+    "canonicalize": true,
+    "threshold": 90,
+    "inputFolder": "schemas",
+    "fileCount": 15,
+    "fingerprintedCount": 15,
+    "failedCount": 1,
+    "comparedPairs": 104,
+    "incomparablePairs": 0,
+    "repoCommit": "8489757f093b0b9feea40736c534e353152dc3b5",
+    "blazeCommit": "4ae44feca874fa8476f52fbbbb07dd787bf17d9f"
+  },
+  "failures": [
+    {
+      "id": "ested-profile-b.json",
+      "reason": "canonicalization failed: InvalidSchemaException"
+    }
+  ],
+  "schemas": [
+    {
+      "id": "address-inline.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "address-ref.json#$defs/Address",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "address-ref.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "event.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nested-profile-a.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "nested-profile-b.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-a.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-age-minimum-18.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-age-number.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-age-removed.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-email-added.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-fullname-renamed.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-identical-copy.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "person-property-order.json#0",
+      "fingerprintLength": 100
+    },
+    {
+      "id": "product.json#0",
+      "fingerprintLength": 100
+    }
+  ],
+  "pairs": [
+    {
+      "left": "person-a.json#0",
+      "right": "person-identical-copy.json#0",
+      "score": 100
+    },
+    {
+      "left": "person-a.json#0",
+      "right": "person-property-order.json#0",
+      "score": 100
+    },
+    {
+      "left": "person-identical-copy.json#0",
+      "right": "person-property-order.json#0",
+      "score": 100
+    }
+  ],
+  "schemaText": {
+    "person-a.json#0": "{\u0022$schema\u0022:\u0022https://json-schema.org/draft/2020-12/schema\u0022,\u0022minProperties\u0022:1,\u0022patternProperties\u0022:{},\u0022properties\u0022:{\u0022age\u0022:{\u0022multipleOf\u0022:1,\u0022type\u0022:\u0022integer\u0022},\u0022name\u0022:{\u0022minLength\u0022:0,\u0022type\u0022:\u0022string\u0022}},\u0022propertyNames\u0022:true,\u0022required\u0022:[\u0022name\u0022],\u0022type\u0022:\u0022object\u0022}",
+    "person-identical-copy.json#0": "{\u0022$schema\u0022:\u0022https://json-schema.org/draft/2020-12/schema\u0022,\u0022minProperties\u0022:1,\u0022patternProperties\u0022:{},\u0022properties\u0022:{\u0022age\u0022:{\u0022multipleOf\u0022:1,\u0022type\u0022:\u0022integer\u0022},\u0022name\u0022:{\u0022minLength\u0022:0,\u0022type\u0022:\u0022string\u0022}},\u0022propertyNames\u0022:true,\u0022required\u0022:[\u0022name\u0022],\u0022type\u0022:\u0022object\u0022}",
+    "person-property-order.json#0": "{\u0022$schema\u0022:\u0022https://json-schema.org/draft/2020-12/schema\u0022,\u0022minProperties\u0022:1,\u0022patternProperties\u0022:{},\u0022properties\u0022:{\u0022age\u0022:{\u0022multipleOf\u0022:1,\u0022type\u0022:\u0022integer\u0022},\u0022name\u0022:{\u0022minLength\u0022:0,\u0022type\u0022:\u0022string\u0022}},\u0022propertyNames\u0022:true,\u0022required\u0022:[\u0022name\u0022],\u0022type\u0022:\u0022object\u0022}"
+  }
+}
