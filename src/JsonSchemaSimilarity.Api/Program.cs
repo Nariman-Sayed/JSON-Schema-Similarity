@@ -38,11 +38,8 @@ builder.Services.AddSingleton<IFingerprintStore>(sp =>
     new InMemoryFingerprintStore(
         sp.GetRequiredService<IOptions<FingerprintStoreOptions>>().Value));
 
-// Blaze is an optional external tool. With no configured executable path the
-// canonicalize endpoint returns 503 and the fingerprint and compare endpoints
-// are unaffected.
 builder.Services.Configure<BlazeCanonicalizerOptions>(
-    builder.Configuration.GetSection(BlazeConfigurationSection.Name));
+    builder.Configuration.GetSection("Blaze"));
 builder.Services.AddSingleton<IBlazeCanonicalizer>(sp =>
     new BlazeCanonicalizer(
         new ProcessRunner(),
@@ -79,16 +76,10 @@ app.UseStaticFiles();
 app.MapHealthChecks("/health")
     .WithMetadata(new HttpMethodMetadata(new[] { HttpMethods.Get }));
 app.MapSimilarityEndpoints();
-app.MapBlazeEndpoints();
 app.MapFingerprintStoreEndpoints();
 
 app.Run();
 
 public partial class Program
 {
-}
-
-internal static class BlazeConfigurationSection
-{
-    public const string Name = "Blaze";
 }

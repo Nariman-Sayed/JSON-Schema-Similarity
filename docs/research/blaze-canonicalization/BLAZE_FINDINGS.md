@@ -6,9 +6,14 @@ Status: **preliminary**. Everything marked *observed* comes from running the too
 
 | Item | Value |
 |---|---|
-| Blaze commit | `a5a019aa49139e7cd21accd52ad2c65f66afff16` (Tue Oct 13 12:06:04 2026 -0300) |
+| Blaze commit (initial exploration) | `a5a019aa49139e7cd21accd52ad2c65f66afff16` (Tue Oct 13 12:06:04 2026 -0300) |
 | Tool used | `contrib/canonicalize` (built binary: `build/contrib/sourcemeta_blaze_contrib_canonicalize`) |
 | Build | WSL Ubuntu 22.04, gcc-13 (gcc 11 and clang-18 + libc++ failed to build, see the earlier exploration notes) |
+
+The initial exploration used the revision above. The 28 sample-schema
+experiments in Section 4 used the separately pinned revision
+`4ae44feca874fa8476f52fbbbb07dd787bf17d9f`, as recorded in
+`BLAZE_COMMIT.txt`.
 
 **Which command is the "automata transformation"?** Not confirmed. A search for `automaton` / `automata` in `src/` and `contrib/` at this commit found no matches. Juan described the transformation as "a denormalised set of nodes (schemas) + edges (references)", which matches what `canonicalize` produces for Draft 3, so it is the working assumption. Question sent to Juan (see section 6).
 
@@ -89,6 +94,27 @@ but the output representation must be handled carefully.
 - **SchemaStore evaluation:** Blaze canonicalization succeeded for
   924 of 1,036 unique schemas (89.2%). The remaining 112 schemas
   (10.8%) failed for documented reasons; see `SCHEMASTORE_REPORT.md`.
+
+  The recorded output types were 837 graph outputs and 87 normalized
+  outputs. The successful Draft 2019-09 and Draft 2020-12 results were
+  normalized schemas, not numbered graph outputs. Therefore, successful
+  canonicalization does not imply that a numbered graph is available
+  for node-level hashing.
+
+  The Blaze SchemaStore evaluation used the official
+  `SchemaStore/schemastore` repository, branch `master`, at commit
+  `5e3e9063eb6dc7aec2bbe2cbbf851533610af7b7` (2026-11-28),
+  containing 1,036 JSON schemas.
+
+  The earlier similarity-investigation inventory used the
+  `MoaidHashem3/schemastore` fork at commit
+  `53521afb84d347132bc1daffcf5d1dfba5f6957b` (2026-11-26),
+  containing 1,033 JSON schemas. A direct comparison found three
+  additional files in the official snapshot:
+  `renovate-44.json`, `renovate-global-schema-44.json`, and
+  `renovate-inherited-schema-44.json`. No files from the earlier
+  snapshot were missing. This explains the difference in schema
+  counts; see `SCHEMASTORE_REPORT.md` for the full comparison.
 
 These results are preliminary evidence of usefulness, not proof that
 canonical output or serialized nodes are a complete semantic
@@ -192,7 +218,7 @@ The serializer was run on the 28 canonicalized sample schemas:
 - Serialized nodes: 113
 - Reference edges: 105
 - Schemas containing a self-reference: 1
-- Schemas with shared reference targets: 10
+- Schemas with shared reference targets: 12
 - Serialization format version: `1.0`
 
 The generated `serialization-results.json` passed JSON syntax
