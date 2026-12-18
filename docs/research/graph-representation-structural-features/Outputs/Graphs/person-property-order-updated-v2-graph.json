@@ -1,0 +1,101 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "object",
+      "properties": {
+        "age": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        },
+        "name": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "1",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "2",
+      "type": "integer",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "divisibleBy": 1
+      }
+    },
+    {
+      "id": "3",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minLength": 0
+      }
+    },
+    {
+      "id": "root",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "2",
+      "path": "properties/age",
+      "property_constraints": {
+        "required": false
+      }
+    },
+    {
+      "source": "0",
+      "target": "3",
+      "path": "properties/name",
+      "property_constraints": {
+        "required": false
+      }
+    },
+    {
+      "source": "0",
+      "target": "1",
+      "path": "additionalProperties"
+    },
+    {
+      "source": "root",
+      "target": "0",
+      "path": "extends/0"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}

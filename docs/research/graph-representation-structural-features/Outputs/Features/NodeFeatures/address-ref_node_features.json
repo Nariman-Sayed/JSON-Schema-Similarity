@@ -1,0 +1,58 @@
+{
+  "schema_id": "address-ref",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->unspecified",
+        "edge_property:address",
+        "node:object",
+        "property:address",
+        "property_edge:address:object->unspecified",
+        "relationship:additionalProperties",
+        "root_reference:object"
+      ],
+      "feature_count": 8
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_count": 1
+    },
+    {
+      "node_id": "2",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:schema",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_property:city",
+        "edge_property:street",
+        "node:object",
+        "optional:city",
+        "optional:street",
+        "property:city",
+        "property:street",
+        "property_edge:city:object->string",
+        "property_edge:street:object->string",
+        "relationship:additionalProperties",
+        "relationship:extends"
+      ],
+      "feature_count": 14
+    },
+    {
+      "node_id": "3",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_count": 2
+    }
+  ]
+}

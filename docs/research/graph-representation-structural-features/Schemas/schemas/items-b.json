@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "type": "array",
+  "items": {
+    "type": "integer",
+    "minimum": 5
+  },
+  "minItems": 1,
+  "maxItems": 7
+}

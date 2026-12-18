@@ -1,0 +1,149 @@
+{
+  "schema_id": "product-updated-v2-graph",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:reference",
+        "additionalProperties:schema",
+        "edge:object->number",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_path:additionalProperties:object->unspecified",
+        "edge_path:properties/inStock:object->unspecified",
+        "edge_path:properties/price:object->number",
+        "edge_path:properties/sku:object->string",
+        "edge_property:inStock",
+        "edge_property:price",
+        "edge_property:sku",
+        "node:object",
+        "optional:inStock",
+        "optional:price",
+        "optional:sku",
+        "property:inStock",
+        "property:price",
+        "property:sku",
+        "property_constraint:inStock:required=false",
+        "property_constraint:price:required=false",
+        "property_constraint:sku:required=false",
+        "property_edge:inStock:object->unspecified",
+        "property_edge:price:object->number",
+        "property_edge:sku:object->string",
+        "relationship:additionalProperties",
+        "root_reference:object",
+        "root_reference_path:extends/0"
+      ],
+      "feature_counts": {
+        "additionalProperties:reference": 1,
+        "additionalProperties:schema": 1,
+        "edge:object->number": 1,
+        "edge:object->string": 1,
+        "edge:object->unspecified": 2,
+        "edge_path:additionalProperties:object->unspecified": 1,
+        "edge_path:properties/inStock:object->unspecified": 1,
+        "edge_path:properties/price:object->number": 1,
+        "edge_path:properties/sku:object->string": 1,
+        "edge_property:inStock": 1,
+        "edge_property:price": 1,
+        "edge_property:sku": 1,
+        "node:object": 1,
+        "optional:inStock": 1,
+        "optional:price": 1,
+        "optional:sku": 1,
+        "property:inStock": 1,
+        "property:price": 1,
+        "property:sku": 1,
+        "property_constraint:inStock:required=false": 1,
+        "property_constraint:price:required=false": 1,
+        "property_constraint:sku:required=false": 1,
+        "property_edge:inStock:object->unspecified": 1,
+        "property_edge:price:object->number": 1,
+        "property_edge:sku:object->string": 1,
+        "relationship:additionalProperties": 1,
+        "root_reference:object": 1,
+        "root_reference_path:extends/0": 1
+      },
+      "feature_count": 28,
+      "total_feature_occurrences": 29
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_counts": {
+        "node:unspecified": 1
+      },
+      "feature_count": 1,
+      "total_feature_occurrences": 1
+    },
+    {
+      "node_id": "2",
+      "node_type": "unspecified",
+      "features": [
+        "constraint:enum=[false, true]",
+        "node:unspecified"
+      ],
+      "feature_counts": {
+        "constraint:enum=[false, true]": 1,
+        "node:unspecified": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "3",
+      "node_type": "number",
+      "features": [
+        "constraint:minimum=0",
+        "node:number"
+      ],
+      "feature_counts": {
+        "constraint:minimum=0": 1,
+        "node:number": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "4",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_counts": {
+        "constraint:minLength=0": 1,
+        "node:string": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "root",
+      "node_type": "unspecified",
+      "features": [
+        "edge:unspecified->object",
+        "edge_path:extends/0:unspecified->object",
+        "node:unspecified",
+        "reference:unspecified->object",
+        "reference_path:extends/0",
+        "relationship:extends"
+      ],
+      "feature_counts": {
+        "edge:unspecified->object": 1,
+        "edge_path:extends/0:unspecified->object": 1,
+        "node:unspecified": 1,
+        "reference:unspecified->object": 1,
+        "reference_path:extends/0": 1,
+        "relationship:extends": 1
+      },
+      "feature_count": 6,
+      "total_feature_occurrences": 6
+    }
+  ],
+  "total_nodes": 6,
+  "total_feature_occurrences": 42
+}

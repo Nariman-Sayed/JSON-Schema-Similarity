@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "type": "object",
+  "properties": {
+    "homeAddress": {
+      "$ref": "#/definitions/Address"
+    },
+    "workAddress": {
+      "$ref": "#/definitions/Address"
+    }
+  },
+  "definitions": {
+    "Address": {
+      "type": "object",
+      "properties": {
+        "city": { "type": "string" },
+        "street": { "type": "string" }
+      }
+    }
+  }
+}

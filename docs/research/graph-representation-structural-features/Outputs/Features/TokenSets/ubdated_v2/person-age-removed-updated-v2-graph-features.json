@@ -1,0 +1,32 @@
+{
+  "schema_id": "person-age-removed-updated-v2-graph",
+  "features": [
+    "additionalProperties:reference",
+    "additionalProperties:schema",
+    "constraint:minLength=0",
+    "edge:object->string",
+    "edge:object->unspecified",
+    "edge:unspecified->object",
+    "edge_path:additionalProperties:object->unspecified",
+    "edge_path:extends/0:unspecified->object",
+    "edge_path:properties/name:object->string",
+    "edge_property:name",
+    "node:object",
+    "node:string",
+    "node:unspecified count=2",
+    "property:name",
+    "property_constraint:name:required=false count=2",
+    "property_edge:name:object->string",
+    "reference:object->string",
+    "reference:object->unspecified",
+    "reference:unspecified->object",
+    "reference_path:additionalProperties",
+    "reference_path:extends/0",
+    "reference_path:properties/name",
+    "relationship:additionalProperties",
+    "relationship:extends",
+    "root_reference:object",
+    "root_reference_path:extends/0"
+  ],
+  "feature_count": 26
+}

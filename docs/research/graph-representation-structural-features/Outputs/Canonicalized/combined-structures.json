@@ -1,0 +1,139 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "extends": [
+    {
+      "$ref": "#/definitions/0"
+    }
+  ],
+  "definitions": {
+    "0": {
+      "x-allOf": [
+        {
+          "properties": {
+            "age": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "extends": [
+            {
+              "$ref": "#/definitions/8"
+            }
+          ],
+          "required": false
+        },
+        "tags": {
+          "extends": [
+            {
+              "$ref": "#/definitions/10"
+            }
+          ],
+          "required": false
+        },
+        "contact": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "1": false,
+    "11": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "extends": [
+            {
+              "$ref": "#/definitions/8"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/6"
+      }
+    },
+    "6": {},
+    "8": {
+      "type": "string",
+      "minLength": 0
+    },
+    "2": {
+      "x-anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/Contact"
+        }
+      ],
+      "type": [
+        {
+          "$ref": "#/definitions/3"
+        },
+        {
+          "$ref": "#/definitions/4"
+        },
+        {
+          "$ref": "#/definitions/5"
+        },
+        {
+          "$ref": "#/definitions/7"
+        },
+        {
+          "$ref": "#/definitions/8"
+        },
+        {
+          "$ref": "#/definitions/9"
+        }
+      ]
+    },
+    "3": {
+      "enum": [ null ]
+    },
+    "4": {
+      "enum": [ false, true ]
+    },
+    "5": {
+      "type": "object",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/6"
+      }
+    },
+    "7": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": false,
+      "items": {
+        "$ref": "#/definitions/6"
+      }
+    },
+    "9": {
+      "type": "number"
+    },
+    "10": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": false,
+      "items": {
+        "$ref": "#/definitions/8"
+      }
+    }
+  }
+}

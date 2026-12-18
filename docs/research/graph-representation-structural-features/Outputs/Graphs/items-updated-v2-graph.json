@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "array",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "maxItems": 10,
+        "minItems": 1,
+        "uniqueItems": false,
+        "items": {
+          "$ref": "#/definitions/1"
+        }
+      }
+    },
+    {
+      "id": "1",
+      "type": "integer",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minimum": 0,
+        "divisibleBy": 1
+      }
+    },
+    {
+      "id": "root",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "1",
+      "path": "items"
+    },
+    {
+      "source": "root",
+      "target": "0",
+      "path": "extends/0"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}

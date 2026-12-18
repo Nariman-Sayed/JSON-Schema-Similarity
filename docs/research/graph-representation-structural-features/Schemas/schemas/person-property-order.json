@@ -1,0 +1,9 @@
+{
+    "$schema": "https://json-schema.org/draft-03/schema",
+    "type": "object",
+    "properties": {
+      "age": { "type": "integer" },
+      "name": { "type": "string" }
+    },
+    "required": ["name"]
+}
