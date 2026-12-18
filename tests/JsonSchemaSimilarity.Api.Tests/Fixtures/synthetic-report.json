@@ -1,0 +1,40 @@
+{
+  "note": "Synthetic report for dashboard UI testing. The scores in this file are made up for UI testing and are not results from a real run.",
+  "formatVersion": 1,
+  "run": {
+    "algorithm": "synthetic",
+    "granularity": "whole",
+    "canonicalize": true,
+    "threshold": 80,
+    "inputFolder": "examples/schemas",
+    "fileCount": 5,
+    "fingerprintedCount": 4,
+    "failedCount": 1,
+    "comparedPairs": 6,
+    "incomparablePairs": 4,
+    "repoCommit": "synthetic",
+    "blazeCommit": "synthetic"
+  },
+  "failures": [
+    { "id": "d-unreadable.json", "reason": "The file could not be read." }
+  ],
+  "schemas": [
+    { "id": "a-person.json", "fingerprintLength": 64 },
+    { "id": "b-person-renamed.json", "fingerprintLength": 64 },
+    { "id": "c-product.json", "fingerprintLength": 64 },
+    { "id": "e-order.json", "fingerprintLength": 64 }
+  ],
+  "pairs": [
+    { "left": "a-person.json", "right": "b-person-renamed.json", "score": 91 },
+    { "left": "a-person.json", "right": "e-order.json", "score": 87 },
+    { "left": "a-person.json", "right": "c-product.json", "score": 42 },
+    { "left": "b-person-renamed.json", "right": "e-order.json", "score": 12 },
+    { "left": "b-person-renamed.json", "right": "c-product.json", "score": 9 },
+    { "left": "c-product.json", "right": "e-order.json", "score": 3 }
+  ],
+  "schemaText": {
+    "a-person.json": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\" },\n    \"age\": { \"type\": \"integer\", \"minimum\": 0 }\n  },\n  \"required\": [\"name\"]\n}\n",
+    "b-person-renamed.json": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"fullName\": { \"type\": \"string\" },\n    \"age\": { \"type\": \"integer\", \"minimum\": 0 }\n  },\n  \"required\": [\"fullName\"]\n}\n",
+    "e-order.json": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\" },\n    \"age\": { \"type\": \"integer\", \"minimum\": 0 }\n  },\n  \"required\": [\"name\"]\n}\n"
+  }
+}
