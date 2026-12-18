@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": [ "name" ],
+  "minProperties": 1,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 0
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 0,
+      "multipleOf": 1
+    }
+  },
+  "patternProperties": {},
+  "additionalProperties": true
+}
