@@ -1,0 +1,80 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "object",
+      "properties": {
+        "name": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": false
+        },
+        "age": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "1",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "2",
+      "type": "number",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "3",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minLength": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "3",
+      "path": "definitions/0/properties/name/extends/0"
+    },
+    {
+      "source": "0",
+      "target": "2",
+      "path": "definitions/0/properties/age/extends/0"
+    },
+    {
+      "source": "0",
+      "target": "1",
+      "path": "definitions/0/additionalProperties"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_id": "person-identical-copy-updated-v2-graph",
+  "node_features": [
+    {
+      "node_id": "0",
+      "node_type": "object",
+      "features": [
+        "additionalProperties:reference",
+        "additionalProperties:schema",
+        "edge:object->integer",
+        "edge:object->string",
+        "edge:object->unspecified",
+        "edge_path:additionalProperties:object->unspecified",
+        "edge_path:properties/age:object->integer",
+        "edge_path:properties/name:object->string",
+        "edge_property:age",
+        "edge_property:name",
+        "node:object",
+        "optional:age",
+        "optional:name",
+        "property:age",
+        "property:name",
+        "property_constraint:age:required=false",
+        "property_constraint:name:required=false",
+        "property_edge:age:object->integer",
+        "property_edge:name:object->string",
+        "relationship:additionalProperties",
+        "root_reference:object",
+        "root_reference_path:extends/0"
+      ],
+      "feature_counts": {
+        "additionalProperties:reference": 1,
+        "additionalProperties:schema": 1,
+        "edge:object->integer": 1,
+        "edge:object->string": 1,
+        "edge:object->unspecified": 1,
+        "edge_path:additionalProperties:object->unspecified": 1,
+        "edge_path:properties/age:object->integer": 1,
+        "edge_path:properties/name:object->string": 1,
+        "edge_property:age": 1,
+        "edge_property:name": 1,
+        "node:object": 1,
+        "optional:age": 1,
+        "optional:name": 1,
+        "property:age": 1,
+        "property:name": 1,
+        "property_constraint:age:required=false": 1,
+        "property_constraint:name:required=false": 1,
+        "property_edge:age:object->integer": 1,
+        "property_edge:name:object->string": 1,
+        "relationship:additionalProperties": 1,
+        "root_reference:object": 1,
+        "root_reference_path:extends/0": 1
+      },
+      "feature_count": 22,
+      "total_feature_occurrences": 22
+    },
+    {
+      "node_id": "1",
+      "node_type": "unspecified",
+      "features": [
+        "node:unspecified"
+      ],
+      "feature_counts": {
+        "node:unspecified": 1
+      },
+      "feature_count": 1,
+      "total_feature_occurrences": 1
+    },
+    {
+      "node_id": "2",
+      "node_type": "integer",
+      "features": [
+        "constraint:divisibleBy=1",
+        "node:integer"
+      ],
+      "feature_counts": {
+        "constraint:divisibleBy=1": 1,
+        "node:integer": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "3",
+      "node_type": "string",
+      "features": [
+        "constraint:minLength=0",
+        "node:string"
+      ],
+      "feature_counts": {
+        "constraint:minLength=0": 1,
+        "node:string": 1
+      },
+      "feature_count": 2,
+      "total_feature_occurrences": 2
+    },
+    {
+      "node_id": "root",
+      "node_type": "unspecified",
+      "features": [
+        "edge:unspecified->object",
+        "edge_path:extends/0:unspecified->object",
+        "node:unspecified",
+        "reference:unspecified->object",
+        "reference_path:extends/0",
+        "relationship:extends"
+      ],
+      "feature_counts": {
+        "edge:unspecified->object": 1,
+        "edge_path:extends/0:unspecified->object": 1,
+        "node:unspecified": 1,
+        "reference:unspecified->object": 1,
+        "reference_path:extends/0": 1,
+        "relationship:extends": 1
+      },
+      "feature_count": 6,
+      "total_feature_occurrences": 6
+    }
+  ],
+  "total_nodes": 5,
+  "total_feature_occurrences": 33
+}

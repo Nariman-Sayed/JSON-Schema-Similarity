@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "contact": {
+      "anyOf": [
+        { "type": "string" },
+        { "$ref": "#/definitions/Contact" }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Contact": {
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "age": { "type": "integer", "minimum": 0 }
+      }
+    }
+  ]
+}
