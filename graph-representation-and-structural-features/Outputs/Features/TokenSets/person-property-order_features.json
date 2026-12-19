@@ -1,0 +1,30 @@
+{
+  "schema_id": "person-property-order_graph",
+  "features": [
+    "additionalProperties:schema",
+    "constraint:divisibleBy=1",
+    "constraint:minLength=0",
+    "edge:object->integer",
+    "edge:object->string",
+    "edge:object->unspecified",
+    "edge_property:age",
+    "edge_property:name",
+    "node:integer",
+    "node:object",
+    "node:string",
+    "node:unspecified",
+    "optional:age",
+    "optional:name",
+    "property:age",
+    "property:name",
+    "property_edge:age:object->integer",
+    "property_edge:name:object->string",
+    "reference:object->integer",
+    "reference:object->string",
+    "reference:object->unspecified",
+    "relationship:additionalProperties",
+    "relationship:extends",
+    "root_reference:object"
+  ],
+  "feature_count": 24
+}

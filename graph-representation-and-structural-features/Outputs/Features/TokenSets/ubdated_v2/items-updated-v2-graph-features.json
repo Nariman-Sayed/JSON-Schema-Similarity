@@ -1,0 +1,26 @@
+{
+  "schema_id": "items-updated-v2-graph",
+  "features": [
+    "constraint:divisibleBy=1",
+    "constraint:maxItems=10",
+    "constraint:minItems=1",
+    "constraint:minimum=0",
+    "constraint:uniqueItems=false",
+    "edge:array->integer",
+    "edge:unspecified->array",
+    "edge_path:extends/0:unspecified->array",
+    "edge_path:items:array->integer",
+    "node:array",
+    "node:integer",
+    "node:unspecified",
+    "reference:array->integer",
+    "reference:unspecified->array",
+    "reference_path:extends/0",
+    "reference_path:items",
+    "relationship:extends",
+    "relationship:items",
+    "root_reference:array",
+    "root_reference_path:extends/0"
+  ],
+  "feature_count": 20
+}

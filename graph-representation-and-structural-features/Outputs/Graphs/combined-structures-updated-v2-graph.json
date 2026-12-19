@@ -1,0 +1,359 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "object",
+      "properties": {
+        "name": {
+          "extends": [
+            {
+              "$ref": "#/definitions/8"
+            }
+          ],
+          "required": false
+        },
+        "tags": {
+          "extends": [
+            {
+              "$ref": "#/definitions/10"
+            }
+          ],
+          "required": false
+        },
+        "contact": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      },
+      "constraints": {
+        "x-allOf": [
+          {
+            "properties": {
+              "age": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "1",
+      "type": "boolean_schema",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "boolean_schema": false
+      }
+    },
+    {
+      "id": "11",
+      "type": "object",
+      "properties": {
+        "email": {
+          "extends": [
+            {
+              "$ref": "#/definitions/8"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/6"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "6",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "8",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minLength": 0
+      }
+    },
+    {
+      "id": "2",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "x-anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/definitions/Contact"
+          }
+        ],
+        "original_type": [
+          {
+            "$ref": "#/definitions/3"
+          },
+          {
+            "$ref": "#/definitions/4"
+          },
+          {
+            "$ref": "#/definitions/5"
+          },
+          {
+            "$ref": "#/definitions/7"
+          },
+          {
+            "$ref": "#/definitions/8"
+          },
+          {
+            "$ref": "#/definitions/9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "enum": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "enum": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "type": "object",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/6"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "7",
+      "type": "array",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minItems": 0,
+        "uniqueItems": false,
+        "items": {
+          "$ref": "#/definitions/6"
+        }
+      }
+    },
+    {
+      "id": "9",
+      "type": "number",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "10",
+      "type": "array",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minItems": 0,
+        "uniqueItems": false,
+        "items": {
+          "$ref": "#/definitions/8"
+        }
+      }
+    },
+    {
+      "id": "inline_1",
+      "type": "unspecified",
+      "properties": {
+        "age": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "inline_2",
+      "type": "integer",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minimum": 0
+      }
+    },
+    {
+      "id": "inline_3",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "root",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "8",
+      "path": "properties/name",
+      "property_constraints": {
+        "required": false
+      }
+    },
+    {
+      "source": "0",
+      "target": "10",
+      "path": "properties/tags",
+      "property_constraints": {
+        "required": false
+      }
+    },
+    {
+      "source": "0",
+      "target": "2",
+      "path": "properties/contact",
+      "property_constraints": {
+        "required": false
+      }
+    },
+    {
+      "source": "0",
+      "target": "1",
+      "path": "additionalProperties"
+    },
+    {
+      "source": "0",
+      "target": "inline_1",
+      "path": "x-allOf/0"
+    },
+    {
+      "source": "inline_1",
+      "target": "inline_2",
+      "path": "properties/age"
+    },
+    {
+      "source": "11",
+      "target": "8",
+      "path": "properties/email",
+      "property_constraints": {
+        "required": false
+      }
+    },
+    {
+      "source": "11",
+      "target": "6",
+      "path": "additionalProperties"
+    },
+    {
+      "source": "2",
+      "target": "3",
+      "path": "type/0"
+    },
+    {
+      "source": "2",
+      "target": "4",
+      "path": "type/1"
+    },
+    {
+      "source": "2",
+      "target": "5",
+      "path": "type/2"
+    },
+    {
+      "source": "2",
+      "target": "7",
+      "path": "type/3"
+    },
+    {
+      "source": "2",
+      "target": "8",
+      "path": "type/4"
+    },
+    {
+      "source": "2",
+      "target": "9",
+      "path": "type/5"
+    },
+    {
+      "source": "2",
+      "target": "inline_3",
+      "path": "x-anyOf/0"
+    },
+    {
+      "source": "5",
+      "target": "6",
+      "path": "additionalProperties"
+    },
+    {
+      "source": "7",
+      "target": "6",
+      "path": "items"
+    },
+    {
+      "source": "10",
+      "target": "8",
+      "path": "items"
+    },
+    {
+      "source": "root",
+      "target": "0",
+      "path": "extends/0"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}

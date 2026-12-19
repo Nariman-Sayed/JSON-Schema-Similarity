@@ -1,0 +1,79 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "extends": [
+    {
+      "$ref": "#/definitions/0"
+    }
+  ],
+  "definitions": {
+    "0": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "extends": [
+            {
+              "$ref": "#/definitions/2"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "1": {},
+    "2": {
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "extends": [
+            {
+              "$ref": "#/definitions/5"
+            }
+          ],
+          "required": false
+        },
+        "contact": {
+          "extends": [
+            {
+              "$ref": "#/definitions/3"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "3": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "extends": [
+            {
+              "$ref": "#/definitions/4"
+            }
+          ],
+          "required": false
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/1"
+      }
+    },
+    "4": {
+      "type": "string",
+      "format": "email",
+      "minLength": 0
+    },
+    "5": {
+      "type": "string",
+      "minLength": 0
+    }
+  }
+}

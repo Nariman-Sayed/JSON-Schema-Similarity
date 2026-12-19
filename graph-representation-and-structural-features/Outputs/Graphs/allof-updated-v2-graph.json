@@ -1,0 +1,247 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "x-allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "age": {
+                "type": "integer"
+              }
+            }
+          }
+        ],
+        "original_type": [
+          {
+            "$ref": "#/definitions/1"
+          },
+          {
+            "$ref": "#/definitions/2"
+          },
+          {
+            "$ref": "#/definitions/3"
+          },
+          {
+            "$ref": "#/definitions/5"
+          },
+          {
+            "$ref": "#/definitions/6"
+          },
+          {
+            "$ref": "#/definitions/7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "enum": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "enum": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "type": "object",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": {
+        "$ref": "#/definitions/4"
+      },
+      "constraints": {}
+    },
+    {
+      "id": "4",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "5",
+      "type": "array",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minItems": 0,
+        "uniqueItems": false,
+        "items": {
+          "$ref": "#/definitions/4"
+        }
+      }
+    },
+    {
+      "id": "6",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {
+        "minLength": 0
+      }
+    },
+    {
+      "id": "7",
+      "type": "number",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "inline_1",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "inline_2",
+      "type": "string",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "inline_3",
+      "type": "object",
+      "properties": {
+        "age": {
+          "type": "integer"
+        }
+      },
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "inline_4",
+      "type": "integer",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    },
+    {
+      "id": "root",
+      "type": "unspecified",
+      "properties": {},
+      "patternProperties": {},
+      "additionalProperties": null,
+      "constraints": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "target": "1",
+      "path": "type/0"
+    },
+    {
+      "source": "0",
+      "target": "2",
+      "path": "type/1"
+    },
+    {
+      "source": "0",
+      "target": "3",
+      "path": "type/2"
+    },
+    {
+      "source": "0",
+      "target": "5",
+      "path": "type/3"
+    },
+    {
+      "source": "0",
+      "target": "6",
+      "path": "type/4"
+    },
+    {
+      "source": "0",
+      "target": "7",
+      "path": "type/5"
+    },
+    {
+      "source": "0",
+      "target": "inline_1",
+      "path": "x-allOf/0"
+    },
+    {
+      "source": "inline_1",
+      "target": "inline_2",
+      "path": "properties/name"
+    },
+    {
+      "source": "0",
+      "target": "inline_3",
+      "path": "x-allOf/1"
+    },
+    {
+      "source": "inline_3",
+      "target": "inline_4",
+      "path": "properties/age"
+    },
+    {
+      "source": "3",
+      "target": "4",
+      "path": "additionalProperties"
+    },
+    {
+      "source": "5",
+      "target": "4",
+      "path": "items"
+    },
+    {
+      "source": "root",
+      "target": "0",
+      "path": "extends/0"
+    }
+  ],
+  "root_refs": [
+    {
+      "target": "0",
+      "path": "extends/0"
+    }
+  ]
+}
