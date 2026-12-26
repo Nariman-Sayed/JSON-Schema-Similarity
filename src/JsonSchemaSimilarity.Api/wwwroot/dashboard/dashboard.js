@@ -2,6 +2,8 @@
 
 const REVIEWER_STORAGE_KEY = "review-dashboard:reviewer";
 const DECISIONS_STORAGE_KEY = "review-dashboard:decisions";
+const SAMPLE_REPORT_URL = "/dashboard/sample-report.json";
+const SAMPLE_REPORT_NAME = "sample-report.json (small test dataset)";
 
 const DECISION_BUTTONS = [
   ["decision-same", "same"],
@@ -170,6 +172,7 @@ function currentPair() {
 
 async function handleReportFiles(event) {
   clearError();
+  clearStatus();
   const input = event.target;
   const files = Array.from(input.files || []);
   input.value = "";
@@ -223,7 +226,7 @@ function refreshReportSelect() {
       : report.run.canonicalize === false
         ? " / canonicalize off"
         : "";
-    option.textContent = `${algorithm} / ${granularity}${canonicalize}`;
+    option.textContent = `${report.name} — ${algorithm} / ${granularity}${canonicalize}`;
     select.appendChild(option);
   });
 
@@ -235,6 +238,32 @@ function selectReport(index) {
   state.pairIndex = null;
   refreshReportSelect();
   renderReport();
+}
+
+async function loadSampleReport() {
+  clearError();
+  clearStatus();
+
+  try {
+    const response = await fetch(SAMPLE_REPORT_URL);
+    if (!response.ok) {
+      showError(`Could not load the sample report (HTTP ${response.status}).`);
+      return;
+    }
+
+    const text = await response.text();
+    const result = parseReport(text, SAMPLE_REPORT_NAME);
+    if (result.error) {
+      showError(result.error);
+      return;
+    }
+
+    state.reports.push(result.report);
+    selectReport(state.reports.length - 1);
+    showStatus("Loaded sample report from a small test dataset. It is not a benchmark result.");
+  } catch (err) {
+    showError(`Could not load the sample report: ${err.message}`);
+  }
 }
 
 function renderReport() {
@@ -292,7 +321,7 @@ function renderFailures() {
 
   if (report.failures.length === 0) {
     const item = document.createElement("li");
-    item.textContent = "No failures.";
+    item.textContent = "No failures reported.";
     list.appendChild(item);
     return;
   }
@@ -680,6 +709,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   byId("export-decisions").addEventListener("click", exportDecisions);
   byId("import-decisions").addEventListener("change", handleDecisionImport);
+  byId("load-sample-report").addEventListener("click", loadSampleReport);
 
   refreshReportSelect();
   renderReport();

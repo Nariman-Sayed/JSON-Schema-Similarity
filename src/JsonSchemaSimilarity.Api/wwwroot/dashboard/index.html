@@ -1,131 +1,214 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JSON Schema Similarity Review Dashboard</title>
+  <title>Review Reports - JSON Schema Similarity Workbench</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/dashboard/dashboard.css">
   <script src="/dashboard/dashboard.js" defer></script>
 </head>
 <body>
-  <header class="page-header">
-    <h1>JSON Schema Similarity Review Dashboard</h1>
-    <p class="subtitle">
-      Load report files produced by the command line tool, inspect the pairs and
-      record review decisions. This is a review tool, not a benchmark.
-    </p>
+  <header class="app-shell">
+    <div class="app-shell-inner">
+      <div class="brand">
+        <p class="brand-name"><a href="/">JSON Schema Similarity Workbench</a></p>
+        <p class="brand-tag">Developer tool for schema fingerprinting and similarity review</p>
+      </div>
+      <nav class="app-nav" aria-label="Primary">
+        <a href="/">Compare</a>
+        <a href="/dashboard/" aria-current="page">Review Reports</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <p id="error-output" class="notice error" hidden></p>
+  <main class="page">
+    <div class="page-header">
+      <p class="page-eyebrow">Workspace</p>
+      <h2>Review similarity reports</h2>
+      <p class="page-lead">
+        Load report files produced by the command-line pipeline, inspect candidate pairs, and record human review decisions.
+        Decisions are stored locally in this browser and can be exported as JSON.
+      </p>
+    </div>
 
-    <section class="controls" aria-label="Report loading">
-      <div class="field">
-        <label for="report-file">Report files</label>
-        <input type="file" id="report-file" accept=".json,application/json" multiple>
-      </div>
+    <div class="notice-stack" aria-label="Notices">
+      <p id="error-output" class="notice error" role="alert" hidden></p>
+      <p id="import-status" class="notice success" aria-live="polite" hidden></p>
+      <p id="report-note" class="notice" hidden></p>
+    </div>
 
-      <div class="field">
-        <label for="report-select">Report</label>
-        <select id="report-select">
-          <option value="">No reports loaded.</option>
-        </select>
-      </div>
-    </section>
-
-    <p id="report-note" class="notice" hidden></p>
-
-    <section id="report-overview" hidden>
-      <h2>Run metadata</h2>
-      <dl id="run-metadata" class="metadata"></dl>
-
-      <h2>Failures</h2>
-      <ul id="failures-list"></ul>
-    </section>
-
-    <section id="pairs-section" hidden>
-      <h2>Pairs</h2>
-      <div class="controls">
-        <div class="field">
-          <label for="min-score">Minimum score (0 to 100)</label>
-          <input type="number" id="min-score" min="0" max="100" step="0.01" value="0">
+    <section class="panel" aria-labelledby="load-title">
+      <div class="panel-header">
+        <div>
+          <h3 id="load-title">Load report</h3>
+          <p>Open one or more local report JSON files, or load the bundled sample report.</p>
         </div>
-
-        <div class="field">
-          <label for="id-filter">Filter by id</label>
-          <input type="text" id="id-filter" placeholder="e.g. person">
+        <div class="panel-header-actions">
+          <button type="button" id="load-sample-report" class="secondary-button">Load sample report</button>
         </div>
       </div>
-
-      <table id="pairs-table">
-        <thead>
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">Left id</th>
-            <th scope="col">Right id</th>
-            <th scope="col">Score</th>
-            <th scope="col">Decision</th>
-          </tr>
-        </thead>
-        <tbody id="pairs-body"></tbody>
-      </table>
-      <p id="pairs-shown"></p>
-    </section>
-
-    <section id="pair-view" hidden>
-      <h2 id="pair-title">Pair</h2>
-      <p>Score: <span id="pair-score">-</span></p>
-
-      <div class="panes">
-        <div class="pane">
-          <h3 id="left-pane-title">Left schema</h3>
-          <div id="left-pane" class="schema-pane"></div>
-        </div>
-        <div class="pane">
-          <h3 id="right-pane-title">Right schema</h3>
-          <div id="right-pane" class="schema-pane"></div>
-        </div>
-      </div>
-      <p class="legend">Marked lines do not appear in the other schema.</p>
-
-      <div class="review">
-        <h3>Review</h3>
+      <div class="panel-body">
         <div class="controls">
           <div class="field">
-            <label for="reviewer-name">Reviewer</label>
-            <input type="text" id="reviewer-name">
+            <label for="report-file">Report files</label>
+            <input type="file" id="report-file" accept=".json,application/json" multiple>
+            <p class="field-hint">Files are read locally in the browser. Expected format: <span class="mono">formatVersion 1</span>.</p>
           </div>
 
-          <div class="field field-wide">
-            <label for="decision-note">Note (optional)</label>
-            <textarea id="decision-note" rows="2"></textarea>
+          <div class="field">
+            <label for="report-select">Loaded report</label>
+            <select id="report-select">
+              <option value="">No reports loaded.</option>
+            </select>
+            <p class="field-hint">Select which loaded report to inspect.</p>
           </div>
         </div>
-
-        <div class="actions">
-          <button type="button" id="decision-same" aria-pressed="false">Same</button>
-          <button type="button" id="decision-near-duplicate" aria-pressed="false">Near-duplicate</button>
-          <button type="button" id="decision-different" aria-pressed="false">Different</button>
-          <button type="button" id="decision-unsure" aria-pressed="false">Unsure</button>
-        </div>
-
-        <p id="decided-count"></p>
+        <p class="sample-note"><span class="sample-label">Sample</span> The bundled sample comes from a small test dataset (<span class="mono">docs/research/phase3-pipeline/dataset-compact-whole.json</span>). It is useful for trying the review flow; it is not a benchmark result.</p>
       </div>
     </section>
 
-    <section class="controls" aria-label="Decision import and export">
-      <div class="field field-inline">
-        <button type="button" id="export-decisions">Export decisions</button>
+    <section id="report-overview" class="panel" hidden aria-labelledby="overview-title">
+      <div class="panel-header">
+        <div>
+          <h3 id="overview-title">Run overview</h3>
+          <p>Metadata and processing failures reported by the selected run.</p>
+        </div>
       </div>
-
-      <div class="field">
-        <label for="import-decisions">Import decisions</label>
-        <input type="file" id="import-decisions" accept=".json,application/json">
+      <div class="panel-body">
+        <div class="overview-grid">
+          <div>
+            <h4 class="subsection-title">Run metadata</h4>
+            <dl id="run-metadata" class="metadata"></dl>
+          </div>
+          <div>
+            <h4 class="subsection-title">Failures</h4>
+            <ul id="failures-list" class="failures-list"></ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <p id="import-status" class="notice" hidden></p>
+    <section id="pairs-section" class="panel" hidden aria-labelledby="pairs-title">
+      <div class="panel-header">
+        <div>
+          <h3 id="pairs-title">Candidate pairs</h3>
+          <p>Filter pairs by score or schema id, then select a row to inspect.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="controls pairs-controls">
+          <div class="field">
+            <label for="min-score">Minimum score (0 to 100)</label>
+            <input type="number" id="min-score" min="0" max="100" step="0.01" value="0">
+            <p class="field-hint">Pairs below this score are hidden.</p>
+          </div>
+
+          <div class="field">
+            <label for="id-filter">Filter by id</label>
+            <input type="text" id="id-filter" placeholder="e.g. person">
+            <p class="field-hint">Matches either left or right schema id.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="pairs-table" class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Left id</th>
+                <th scope="col">Right id</th>
+                <th scope="col">Score</th>
+                <th scope="col">Decision</th>
+              </tr>
+            </thead>
+            <tbody id="pairs-body"></tbody>
+          </table>
+        </div>
+        <p id="pairs-shown" class="table-status"></p>
+      </div>
+    </section>
+
+    <section id="pair-view" class="panel" hidden aria-labelledby="pair-title">
+      <div class="panel-header">
+        <div>
+          <h3 id="pair-title">Pair</h3>
+          <p>Compare the two schema texts. Lines marked as different do not appear in the other schema.</p>
+        </div>
+        <div class="pair-score-wrap">
+          <span class="pair-score-label">Score</span>
+          <span id="pair-score" class="pair-score">-</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="panes">
+          <div class="pane">
+            <h4 id="left-pane-title" class="pane-title">Left schema</h4>
+            <div id="left-pane" class="schema-pane" aria-label="Left schema text"></div>
+          </div>
+          <div class="pane">
+            <h4 id="right-pane-title" class="pane-title">Right schema</h4>
+            <div id="right-pane" class="schema-pane" aria-label="Right schema text"></div>
+          </div>
+        </div>
+        <p class="legend">Marked lines do not appear in the other schema (line-level text comparison, not a structural diff).</p>
+
+        <div class="review">
+          <div class="review-header">
+            <div>
+              <h4 class="subsection-title">Review decision</h4>
+              <p class="field-hint">Record a human judgment for the selected pair. Decisions are saved in this browser.</p>
+            </div>
+            <p id="decided-count" class="decided-count"></p>
+          </div>
+
+          <div class="controls review-controls">
+            <div class="field">
+              <label for="reviewer-name">Reviewer</label>
+              <input type="text" id="reviewer-name" autocomplete="name" placeholder="Your name or initials">
+            </div>
+
+            <div class="field field-wide">
+              <label for="decision-note">Note (optional)</label>
+              <textarea id="decision-note" rows="2" placeholder="Why did you choose this decision?"></textarea>
+            </div>
+          </div>
+
+          <div class="actions review-actions" aria-label="Review decisions">
+            <button type="button" id="decision-same" aria-pressed="false">Same</button>
+            <button type="button" id="decision-near-duplicate" aria-pressed="false">Near-duplicate</button>
+            <button type="button" id="decision-different" aria-pressed="false">Different</button>
+            <button type="button" id="decision-unsure" aria-pressed="false">Unsure</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="transfer-title">
+      <div class="panel-header">
+        <div>
+          <h3 id="transfer-title">Decision import / export</h3>
+          <p>Export saved decisions to a JSON file, or import decisions from a previous review.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="controls transfer-controls">
+          <div class="field">
+            <label>Export</label>
+            <div>
+              <button type="button" id="export-decisions">Export decisions</button>
+            </div>
+            <p class="field-hint">Downloads <span class="mono">review-decisions.json</span>.</p>
+          </div>
+
+          <div class="field">
+            <label for="import-decisions">Import decisions</label>
+            <input type="file" id="import-decisions" accept=".json,application/json">
+            <p class="field-hint">Imported decisions are merged into the current browser’s saved decisions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

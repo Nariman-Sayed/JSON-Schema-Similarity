@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 const REPRESENTATION_PREVIEW_LENGTH = 200;
 
@@ -94,8 +94,10 @@ function clearError() {
   errorOutput.hidden = true;
 }
 
-function updateFakeNote() {
-  byId("fake-note").hidden = byId("algorithm-select").value !== "fake";
+function updateAlgorithmNotes() {
+  const value = byId("algorithm-select").value;
+  byId("fake-note").hidden = value !== "fake";
+  byId("canonicalize-note").hidden = value !== "compact";
 }
 
 async function readJson(response) {
@@ -147,8 +149,12 @@ async function loadAlgorithms() {
       select.appendChild(option);
     }
 
-    select.value = data.default;
-    updateFakeNote();
+    if (data.algorithms.includes("compact")) {
+      select.value = "compact";
+    } else if (data.default) {
+      select.value = data.default;
+    }
+    updateAlgorithmNotes();
   } catch {
     showError("Could not load algorithms", "The API did not respond.");
   }
@@ -301,7 +307,7 @@ function clearResults() {
 
 document.addEventListener("DOMContentLoaded", () => {
   byId("algorithm-select").addEventListener("change", () => {
-    updateFakeNote();
+    updateAlgorithmNotes();
     clearResults();
   });
   byId("example-select").addEventListener("change", () => {
