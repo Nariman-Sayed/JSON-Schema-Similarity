@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SchemaStore Explorer - JSON Schema Similarity Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/phase2.css">
+  <script src="/explorer/explorer.js" defer></script>
+</head>
+<body class="phase2">
+  <div class="phase2-window">
+    <header class="phase2-topbar">
+      <div>
+        <p class="eyebrow">JSON Schema Similarity Workbench</p>
+        <h1>SchemaStore Explorer</h1>
+        <p class="lead">Inspect schemas from a loaded similarity report. This view uses real report data (schema IDs, fingerprint lengths, and embedded schema text) and does not invent dataset statistics.</p>
+      </div>
+      <nav class="phase2-nav" aria-label="Primary">
+        <a href="/">Compare</a>
+        <a href="/explorer/" aria-current="page">SchemaStore Explorer</a>
+        <a href="/pair/">Pair Inspector</a>
+        <a href="/methodology/">Algorithm &amp; Methodology</a>
+      </nav>
+    </header>
+
+    <main class="phase2-main">
+      <div class="p-panel" style="margin-bottom:16px;">
+        <div class="p-panel-header">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+            <div>
+              <h2>Data source</h2>
+              <p>Load a real <span class="mono">formatVersion 1</span> pipeline report, or use the bundled sample report from this repository.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" id="load-sample" class="p-btn primary">Load sample report</button>
+              <label class="p-btn" for="report-file" style="cursor:pointer;">Load report JSON
+                <input type="file" id="report-file" accept=".json,application/json" multiple hidden>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="p-panel-body" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;">
+          <div style="min-width:260px;flex:1;">
+            <label class="detail-label" for="report-select">Loaded report</label>
+            <select id="report-select" class="p-select" style="width:100%;">
+              <option value="">No reports loaded.</option>
+            </select>
+          </div>
+          <div style="min-width:260px;flex:2;">
+            <p id="report-note" class="p-status" aria-live="polite">No report loaded. Load the bundled sample or a local report file.</p>
+            <p id="error-output" class="p-status p-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase2-grid">
+        <section class="p-panel" aria-labelledby="schemas-title">
+          <div class="p-panel-header">
+            <h2 id="schemas-title">Schemas</h2>
+            <p>Browse schema IDs present in the selected report.</p>
+          </div>
+          <div class="p-panel-body">
+            <div class="p-toolbar">
+              <input type="search" id="schema-filter" class="p-input" placeholder="Filter by schema id..." aria-label="Filter schemas by id">
+            </div>
+            <div class="p-toolbar" style="margin-top:-4px;">
+              <select id="dialect-filter" class="p-select" style="width:100%;">
+                <option value="">All detected dialects</option>
+              </select>
+            </div>
+            <ul id="schema-list" class="schema-list" aria-label="Schemas">
+              <li><div class="p-note">Load a report to see schemas.</div></li>
+            </ul>
+            <p id="schema-count" class="p-status">0 schemas</p>
+          </div>
+        </section>
+
+        <section class="p-panel" aria-labelledby="preview-title">
+          <div class="p-panel-header" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+            <div>
+              <h2 id="preview-title">Schema preview</h2>
+              <p id="preview-subtitle">Select a schema to view its real JSON text from the report.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span id="preview-dialect" class="p-badge muted">No schema selected</span>
+              <button type="button" id="copy-schema" class="p-btn">Copy JSON</button>
+            </div>
+          </div>
+          <div class="p-panel-body" style="padding:0;">
+            <div id="schema-code" class="code-view" aria-label="Schema JSON preview">
+              <div class="code-line"><span class="code-ln">1</span><span class="code-tx"><span class="tok-pun">// Load a report and select a schema.</span></span></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="p-panel details-col" aria-labelledby="details-title">
+          <div class="p-panel-header">
+            <h2 id="details-title">Details</h2>
+            <p>Metadata available from the report for the selected schema.</p>
+          </div>
+          <div class="p-panel-body">
+            <div class="detail-block">
+              <span class="detail-label">Schema ID</span>
+              <div id="detail-id" class="detail-value">-</div>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Detected \</span>
+              <div id="detail-schema-uri" class="detail-value mono">-</div>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Fingerprint length</span>
+              <div id="detail-fingerprint" class="detail-value">-</div>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Source report</span>
+              <div id="detail-source" class="detail-value">-</div>
+            </div>
+
+            <div class="detail-block">
+              <span class="detail-label">Report snapshot</span>
+              <div class="stat-grid">
+                <div class="stat-card"><span id="stat-schemas" class="num">-</span><span class="lbl">Schemas</span></div>
+                <div class="stat-card"><span id="stat-pairs" class="num">-</span><span class="lbl">Pairs</span></div>
+                <div class="stat-card"><span id="stat-failures" class="num">-</span><span class="lbl">Failures</span></div>
+                <div class="stat-card"><span id="stat-algorithm" class="num" style="font-size:16px;line-height:1.3;padding-top:6px;">-</span><span class="lbl">Algorithm</span></div>
+              </div>
+            </div>
+
+            <div class="detail-block">
+              <span class="detail-label">Actions</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="open-compare" class="p-btn primary">Open in Compare</button>
+                <button type="button" id="open-pair" class="p-btn">Inspect pairs</button>
+              </div>
+              <p class="p-status" id="action-status" style="margin-top:8px;"></p>
+            </div>
+
+            <div class="p-note">
+              <strong>Data note.</strong> This explorer reads real data from the selected report. It does not query a live SchemaStore index because the repository/API does not expose one. Schema count, pair count, failures, and IDs come from the report; dialect is detected from each schema's <span class="mono">\</span> value when present.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithm &amp; Methodology - JSON Schema Similarity Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/phase2.css">
+  <script src="/methodology/methodology.js" defer></script>
+</head>
+<body class="phase2">
+  <div class="phase2-window">
+    <header class="phase2-topbar">
+      <div>
+        <p class="eyebrow">JSON Schema Similarity Workbench</p>
+        <h1>Algorithm &amp; Methodology</h1>
+        <p class="lead">How the workbench fingerprints and compares JSON Schemas. This page uses live API algorithm data and repository-documented behavior; it does not invent benchmark results.</p>
+      </div>
+      <nav class="phase2-nav" aria-label="Primary">
+        <a href="/">Compare</a>
+        <a href="/explorer/">SchemaStore Explorer</a>
+        <a href="/pair/">Pair Inspector</a>
+        <a href="/methodology/" aria-current="page">Algorithm &amp; Methodology</a>
+      </nav>
+    </header>
+
+    <main class="phase2-main">
+      <div class="method-grid">
+        <section class="p-panel" aria-labelledby="live-title">
+          <div class="p-panel-header">
+            <h2 id="live-title">Live API status</h2>
+            <p>Loaded from <span class="mono">GET /api/similarity/algorithms</span> when this page opens.</p>
+          </div>
+          <div class="p-panel-body">
+            <dl class="method-kv">
+              <dt>Default algorithm</dt>
+              <dd id="live-default">Loading...</dd>
+              <dt>Registered algorithms</dt>
+              <dd id="live-algorithms">Loading...</dd>
+              <dt>API endpoint</dt>
+              <dd><code>/api/similarity/algorithms</code></dd>
+              <dt>Compare endpoint</dt>
+              <dd><code>POST /api/similarity/compare</code></dd>
+              <dt>Fingerprint endpoint</dt>
+              <dd><code>POST /api/similarity/fingerprint</code></dd>
+            </dl>
+            <p id="live-error" class="p-status p-error" role="alert" hidden></p>
+            <p id="live-note" class="p-status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="p-panel" aria-labelledby="limits-title">
+          <div class="p-panel-header">
+            <h2 id="limits-title">Important limitations</h2>
+            <p>Honest constraints from the current implementation.</p>
+          </div>
+          <div class="p-panel-body">
+            <div class="callout warn" style="margin-bottom:10px;">
+              <strong>Scores are not proof of equivalence.</strong> A high or low score is a similarity signal from the selected algorithm. It does not prove that two schemas are semantically equivalent or different.
+            </div>
+            <ul class="fact-list">
+              <li>The HTTP API does not run Blaze canonicalization. Equivalent schemas written differently can score low.</li>
+              <li>Compare/Fingerprint API responses do not expose a fingerprint version or canonicalization status; the UI shows this as unavailable.</li>
+              <li><code>fake</code> is a deterministic test double (FNV-1a over raw bytes), not a research similarity algorithm.</li>
+              <li><code>minhash</code> has a documented limitation: some non-identical schemas can score 100 (exact-100 is not identity proof).</li>
+              <li><code>compact</code> uses an exact SHA-256 prefix over canonical JSON bytes; a score of 100 means identical canonical JSON bytes.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <section class="p-panel" aria-labelledby="algos-title" style="margin-bottom:16px;">
+        <div class="p-panel-header">
+          <h2 id="algos-title">Registered algorithms</h2>
+          <p>Descriptions below are based on repository implementation/docs. Live registration/default status comes from the API.</p>
+        </div>
+        <div class="p-panel-body">
+          <div class="algo-cards" id="algo-cards">
+            <article class="algo-card" data-algo="compact">
+              <h3>compact <span class="p-badge blue" id="badge-compact">checking...</span></h3>
+              <p>Compact b-bit MinHash fingerprint (<code>compact-bbit-minhash-v1</code>). Produces a 100-character representation: 11-char exact prefix + 88-char Base64URL signature (132 x 4-bit MinHash slots).</p>
+              <p class="meta">
+                <span><strong>Exactness:</strong> exact SHA-256 prefix over canonical JSON UTF-8 bytes; identical canonical bytes => 100.</span>
+                <span><strong>Similarity:</strong> unbiased 4-bit MinHash estimator over structural tokens.</span>
+                <span><strong>Input handling:</strong> canonical JSON (sorted object keys, no insignificant whitespace), metadata keys excluded from structural tokens.</span>
+              </p>
+            </article>
+            <article class="algo-card" data-algo="minhash">
+              <h3>minhash <span class="p-badge blue" id="badge-minhash">checking...</span></h3>
+              <p>MinHash/LSH fingerprint over extracted structural tokens. Used for approximate similarity and candidate retrieval experiments.</p>
+              <p class="meta">
+                <span><strong>Strength:</strong> approximate similarity over structural token overlap.</span>
+                <span><strong>Limitation:</strong> documented exact-100 limitation for some non-identical schemas.</span>
+                <span><strong>Use in UI:</strong> selectable in Compare when registered by the API.</span>
+              </p>
+            </article>
+            <article class="algo-card" data-algo="fake">
+              <h3>fake <span class="p-badge amber" id="badge-fake">checking...</span></h3>
+              <p>Deterministic FNV-1a hash over raw schema bytes. Present as a test double for integration and UI plumbing.</p>
+              <p class="meta">
+                <span><strong>Not for research:</strong> does not understand JSON Schema structure.</span>
+                <span><strong>Behavior:</strong> identical raw bytes compare as 100; different bytes compare by hash distance.</span>
+                <span><strong>Default:</strong> current API default is <code>fake</code> unless the runtime configuration changes.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="method-grid">
+        <section class="p-panel" aria-labelledby="pipeline-title">
+          <div class="p-panel-header">
+            <h2 id="pipeline-title">How comparison works</h2>
+            <p>The real request flow used by the Compare page.</p>
+          </div>
+          <div class="p-panel-body">
+            <ol class="fact-list">
+              <li>User provides two schema texts (or opens a pair from Explorer/Pair Inspector via session handoff).</li>
+              <li>The UI validates JSON locally for immediate feedback; the API also validates requests.</li>
+              <li>The UI calls <code>POST /api/similarity/fingerprint</code> for left and right schemas with the selected algorithm.</li>
+              <li>The UI calls <code>POST /api/similarity/compare</code> for the same pair and algorithm.</li>
+              <li>The API returns fingerprint text, representation length, comparison score, and metrics. Errors use Problem Details.</li>
+              <li>For no-canonicalization cases (e.g. <code>allOf</code> wrapper), compact can score low even when schemas may be equivalent; the Compare page warns about this.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="p-panel" aria-labelledby="report-title">
+          <div class="p-panel-header">
+            <h2 id="report-title">Report-based screens</h2>
+            <p>How Explorer and Pair Inspector use real data.</p>
+          </div>
+          <div class="p-panel-body">
+            <ul class="fact-list">
+              <li>SchemaStore Explorer and Pair Inspector load real <code>formatVersion 1</code> pipeline reports (local file or bundled sample).</li>
+              <li>The bundled sample is <code>/dashboard/sample-report.json</code> (small test dataset from <code>docs/research/phase3-pipeline/dataset-compact-whole.json</code>). It is not a benchmark result.</li>
+              <li>Schema preview, IDs, fingerprint lengths, pair scores, failures, and run metadata come from the loaded report.</li>
+              <li>Review decisions are stored locally in browser <code>localStorage</code> and can be exported/imported from the Review Reports page.</li>
+              <li>When a live SchemaStore index or API field is not available, the UI labels it as unavailable rather than inventing data.</li>
+            </ul>
+            <div class="p-note" style="margin-top:14px;">
+              <strong>Current sample snapshot.</strong> <span id="sample-snapshot">Loading sample report metadata...</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="p-panel" aria-labelledby="evidence-title">
+        <div class="p-panel-header">
+          <h2 id="evidence-title">Evidence and references</h2>
+          <p>Repository files that define the current behavior.</p>
+        </div>
+        <div class="p-panel-body">
+          <table class="mini-table">
+            <thead><tr><th>Reference</th><th>What it contains</th></tr></thead>
+            <tbody>
+              <tr><td><code>docs/api.md</code></td><td>HTTP API contracts, status mapping, and current fake-default note.</td></tr>
+              <tr><td><code>docs/research/fingerprint-candidates/COMPACT_FINGERPRINT_SPEC.md</code></td><td>Compact fingerprint layout, canonicalization, and scoring definition.</td></tr>
+              <tr><td><code>docs/research/phase3-pipeline/dataset-compact-whole.json</code></td><td>Real sample report dataset used by the bundled review sample.</td></tr>
+              <tr><td><code>src/JsonSchemaSimilarity.Core/Algorithms/CompactFingerprinter.cs</code></td><td>Compact fingerprint implementation (exact prefix + 4-bit MinHash signature).</td></tr>
+              <tr><td><code>src/JsonSchemaSimilarity.Core/Algorithms/CompactSimilarityComparer.cs</code></td><td>Compact score calculation and exact-prefix 100 rule.</td></tr>
+              <tr><td><code>src/JsonSchemaSimilarity.Api/Endpoints/SimilarityEndpoints.cs</code></td><td>API validation/orchestration and Problem Details behavior.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

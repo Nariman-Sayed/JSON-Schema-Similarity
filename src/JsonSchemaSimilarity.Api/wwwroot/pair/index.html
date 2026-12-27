@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pair Inspector - JSON Schema Similarity Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/phase2.css">
+  <script src="/pair/pair.js" defer></script>
+</head>
+<body class="phase2">
+  <div class="phase2-window">
+    <header class="phase2-topbar">
+      <div>
+        <p class="eyebrow">JSON Schema Similarity Workbench</p>
+        <h1>Pair Inspector</h1>
+        <p class="lead">Inspect candidate schema pairs from a real similarity report. Review the actual schema texts side by side and record a local human decision.</p>
+      </div>
+      <nav class="phase2-nav" aria-label="Primary">
+        <a href="/">Compare</a>
+        <a href="/explorer/">SchemaStore Explorer</a>
+        <a href="/pair/" aria-current="page">Pair Inspector</a>
+        <a href="/methodology/">Algorithm &amp; Methodology</a>
+      </nav>
+    </header>
+
+    <main class="phase2-main">
+      <div class="p-panel" style="margin-bottom:16px;">
+        <div class="p-panel-header">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+            <div>
+              <h2>Report source</h2>
+              <p>Load a real <span class="mono">formatVersion 1</span> report. The bundled sample is a small test dataset, not a benchmark result.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" id="load-sample" class="p-btn primary">Load sample report</button>
+              <label class="p-btn" for="report-file" style="cursor:pointer;">Load report JSON
+                <input type="file" id="report-file" accept=".json,application/json" multiple hidden>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="p-panel-body" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;">
+          <div style="min-width:260px;flex:1;">
+            <label class="detail-label" for="report-select">Loaded report</label>
+            <select id="report-select" class="p-select" style="width:100%;"><option value="">No reports loaded.</option></select>
+          </div>
+          <div style="min-width:220px;">
+            <label class="detail-label" for="min-score">Min score</label>
+            <input type="number" id="min-score" class="p-input" min="0" max="100" step="0.01" value="0" style="width:140px;">
+          </div>
+          <div style="min-width:220px;flex:1;">
+            <label class="detail-label" for="id-filter">Filter by schema id</label>
+            <input type="text" id="id-filter" class="p-input" placeholder="e.g. person">
+          </div>
+          <div style="min-width:260px;flex:2;">
+            <p id="report-note" class="p-status" aria-live="polite">No report loaded.</p>
+            <p id="error-output" class="p-status p-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pair-layout">
+        <div class="pair-main">
+          <section class="p-panel" aria-labelledby="pair-preview-title">
+            <div class="p-panel-header" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+              <div>
+                <h2 id="pair-preview-title">Schema pair</h2>
+                <p id="pair-subtitle">Select a pair to inspect the real left/right schema text.</p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span id="pair-score-badge" class="score-pill">-</span>
+                <button type="button" id="open-compare" class="p-btn">Open in Compare</button>
+              </div>
+            </div>
+            <div class="pair-panes">
+              <div>
+                <div class="pane-head"><span id="left-title">Left schema</span><span id="left-sub" class="sub">-</span></div>
+                <div id="left-pane" class="schema-pane-dark" aria-label="Left schema"></div>
+              </div>
+              <div>
+                <div class="pane-head"><span id="right-title">Right schema</span><span id="right-sub" class="sub">-</span></div>
+                <div id="right-pane" class="schema-pane-dark" aria-label="Right schema"></div>
+              </div>
+            </div>
+            <div class="p-panel-body" style="padding-top:10px;border-top:1px solid #32343a;">
+              <p class="p-status" style="margin:0;">Line markers show a local text comparison: <span style="color:#f0c0c0;">-</span> only in left, <span style="color:#bde3ca;">+</span> only in right. This is not a structural schema diff.</p>
+            </div>
+          </section>
+
+          <section class="p-panel" aria-labelledby="review-title">
+            <div class="p-panel-header">
+              <h2 id="review-title">Review decision</h2>
+              <p>Record a human judgment for the selected pair. Decisions are saved locally in this browser.</p>
+            </div>
+            <div class="p-panel-body">
+              <div class="review-meta">
+                <div>
+                  <label for="reviewer-name">Reviewer</label>
+                  <input type="text" id="reviewer-name" placeholder="Your name or initials">
+                </div>
+                <div>
+                  <label for="decision-note">Note (optional)</label>
+                  <textarea id="decision-note" rows="2" placeholder="Why did you choose this decision?"></textarea>
+                </div>
+              </div>
+              <div class="review-actions" aria-label="Review decisions">
+                <button type="button" id="decision-same" class="p-btn" aria-pressed="false">Same</button>
+                <button type="button" id="decision-near-duplicate" class="p-btn" aria-pressed="false">Near-duplicate</button>
+                <button type="button" id="decision-different" class="p-btn" aria-pressed="false">Different</button>
+                <button type="button" id="decision-unsure" class="p-btn" aria-pressed="false">Unsure</button>
+              </div>
+              <p id="decision-status" class="p-status" style="margin-top:10px;"></p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="p-panel" aria-labelledby="pairs-title">
+          <div class="p-panel-header">
+            <h2 id="pairs-title">Candidate pairs</h2>
+            <p>Real pairs from the selected report, sorted as provided.</p>
+          </div>
+          <div class="p-panel-body" style="padding-bottom:8px;">
+            <div class="stat-grid" style="margin-bottom:12px;">
+              <div class="stat-card"><span id="stat-shown" class="num">0</span><span class="lbl">Shown</span></div>
+              <div class="stat-card"><span id="stat-total" class="num">0</span><span class="lbl">Total pairs</span></div>
+            </div>
+          </div>
+          <div class="pair-table-wrap">
+            <table class="p-table">
+              <thead>
+                <tr><th>#</th><th>Left</th><th>Right</th><th>Score</th><th>Decision</th></tr>
+              </thead>
+              <tbody id="pairs-body">
+                <tr><td colspan="5" style="color:#9a9da5;padding:16px;">Load a report to inspect pairs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-panel-body" style="padding-top:10px;border-top:1px solid #32343a;">
+            <p id="pairs-status" class="p-status">No report loaded.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
