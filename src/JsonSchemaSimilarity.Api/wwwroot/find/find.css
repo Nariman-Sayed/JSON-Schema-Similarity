@@ -42,6 +42,39 @@
   font-size: 0.72rem;
 }
 
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.find-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.find-table th,
+.find-table td {
+  box-sizing: border-box;
+  padding: 8px 5px;
+  overflow-wrap: anywhere;
+}
+
+.find-table th:first-child,
+.find-table td:first-child {
+  width: 24px;
+}
+
+.find-table th:nth-child(4),
+.find-table td:nth-child(4) {
+  width: 64px;
+}
+
+.find-table th:nth-child(5),
+.find-table td:nth-child(5) {
+  width: 78px;
+}
+
 .find-table tbody tr {
   cursor: pointer;
 }

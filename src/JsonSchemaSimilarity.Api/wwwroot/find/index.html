@@ -18,21 +18,17 @@
         <p class="lead">Compare selected schema files pairwise and rank the closest matches.</p>
       </div>
       <nav class="phase2-nav" aria-label="Primary">
-
-        <a href="/"><span class="nav-dot" aria-hidden="true"></span>Compare</a>
-        <a href="/explorer/"><span class="nav-dot" aria-hidden="true"></span>SchemaStore Explorer</a>
-        <a href="/pair/"><span class="nav-dot" aria-hidden="true"></span>Pair Inspector</a>
-        <a href="/methodology/"><span class="nav-dot" aria-hidden="true"></span>Algorithm &amp; Methodology</a>
-        <a href="/find/" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Find Similar</a>
-        <a href="/dashboard/"><span class="nav-dot" aria-hidden="true"></span>Review Reports</a>
+        <a href="/">Compare</a>
+        <a href="/explorer/">SchemaStore Explorer</a>
+        <a href="/pair/">Pair Inspector</a>
+        <a href="/methodology/">Algorithm &amp; Methodology</a>
+        <a href="/find/" aria-current="page">Find Similar</a>
+        <a href="/dashboard/">Review Reports</a>
       </nav>
-      <div class="sidebar-footer">
-        <p>Compares selected files pairwise with the existing compare API.</p>
-      </div>
-    </aside>
+    </header>
 
-    <div class="main-content">
-      <main class="page">
+    <main class="phase2-main">
+      <div class="page">
 
 
         <div class="notice-stack" aria-label="Notices">
@@ -58,7 +54,7 @@
               <div class="field">
                 <label for="schema-files">Schema files (2–10)</label>
                 <input type="file" id="schema-files" accept=".json,application/json" multiple>
-                <p class="field-hint">Files are read locally. Each file is sent as raw schema text to <span class="mono">/api/similarity/compare</span>.</p>
+                <p class="field-hint">Files are read locally and compared pairwise.</p>
               </div>
               <div class="field">
                 <label>Selected</label>
