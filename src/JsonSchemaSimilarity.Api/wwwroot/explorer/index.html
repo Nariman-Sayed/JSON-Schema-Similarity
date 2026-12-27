@@ -54,6 +54,46 @@
         </div>
       </div>
 
+      <section class="p-panel" style="margin-bottom:16px;" aria-labelledby="summary-title">
+        <div class="p-panel-header" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+          <div>
+            <h2 id="summary-title">Report summary</h2>
+            <p>Counts and score distribution computed from the loaded report.</p>
+          </div>
+          <span id="sample-data-label" class="p-badge amber" hidden>Sample data</span>
+        </div>
+        <div class="p-panel-body">
+          <div class="summary-cards" aria-label="Report summary">
+            <div class="summary-card">
+              <p class="summary-label">Schemas</p>
+              <p id="summary-schemas" class="summary-value">-</p>
+              <p id="summary-schemas-meta" class="summary-meta">No report loaded.</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Pairs</p>
+              <p id="summary-pairs" class="summary-value">-</p>
+              <p id="summary-pairs-meta" class="summary-meta">No report loaded.</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Failures</p>
+              <p id="summary-failures" class="summary-value">-</p>
+              <p id="summary-failures-meta" class="summary-meta">No report loaded.</p>
+            </div>
+          </div>
+
+          <div class="distribution-block">
+            <div class="distribution-header">
+              <div>
+                <h3 class="subsection-title">Score distribution</h3>
+                <p class="field-hint">Pair scores from the loaded report, grouped by range.</p>
+              </div>
+              <p id="distribution-total" class="distribution-total"></p>
+            </div>
+            <div id="score-distribution" class="score-distribution" aria-label="Score distribution chart"></div>
+          </div>
+        </div>
+      </section>
+
       <div class="phase2-grid">
         <section class="p-panel" aria-labelledby="schemas-title">
           <div class="p-panel-header">
@@ -146,4 +186,5 @@
   </div>
 </body>
 </html>
+
 

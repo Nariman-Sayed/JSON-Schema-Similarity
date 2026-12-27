@@ -2,6 +2,13 @@
 
 const SAMPLE_REPORT_URL = "/dashboard/sample-report.json";
 const SAMPLE_REPORT_NAME = "sample-report.json (small test dataset)";
+const SCORE_BUCKETS = [
+  { label: "0-19", min: 0, max: 20 },
+  { label: "20-39", min: 20, max: 40 },
+  { label: "40-59", min: 40, max: 60 },
+  { label: "60-79", min: 60, max: 80 },
+  { label: "80-100", min: 80, max: 101 }
+];
 
 const state = { reports: [], selectedReport: -1, selectedSchema: null };
 
@@ -191,6 +198,102 @@ function renderStats() {
   byId("stat-algorithm").textContent = report && report.run && report.run.algorithm ? String(report.run.algorithm) : "-";
 }
 
+function renderSummary() {
+  const report = currentReport();
+  const schemasValue = byId("summary-schemas");
+  const schemasMeta = byId("summary-schemas-meta");
+  const pairsValue = byId("summary-pairs");
+  const pairsMeta = byId("summary-pairs-meta");
+  const failuresValue = byId("summary-failures");
+  const failuresMeta = byId("summary-failures-meta");
+  const sampleLabel = byId("sample-data-label");
+
+  if (!report) {
+    schemasValue.textContent = "-";
+    schemasMeta.textContent = "No report loaded.";
+    pairsValue.textContent = "-";
+    pairsMeta.textContent = "No report loaded.";
+    failuresValue.textContent = "-";
+    failuresMeta.textContent = "No report loaded.";
+    sampleLabel.hidden = true;
+    return;
+  }
+
+  schemasValue.textContent = String(report.schemas.length);
+  const fpCount = typeof report.run.fingerprintedCount === "number" ? report.run.fingerprintedCount : report.schemas.length;
+  schemasMeta.textContent = fpCount + " fingerprinted in report";
+
+  pairsValue.textContent = String(report.pairs.length);
+  const compared = typeof report.run.comparedPairs === "number" ? report.run.comparedPairs : report.pairs.length;
+  pairsMeta.textContent = compared + " compared pair(s)";
+
+  const failedCount = typeof report.run.failedCount === "number" ? report.run.failedCount : report.failures.length;
+  failuresValue.textContent = String(failedCount);
+  failuresMeta.textContent = failedCount === 0 ? "No processing failures" : (report.failures.length + " " + (report.failures.length === 1 ? "failure detail" : "failure details") + " listed");
+
+  sampleLabel.hidden = !report.isSample;
+}
+
+function renderDistribution() {
+  const container = byId("score-distribution");
+  const totalLabel = byId("distribution-total");
+  container.replaceChildren();
+
+  const report = currentReport();
+  if (!report) {
+    totalLabel.textContent = "";
+    return;
+  }
+
+  const counts = SCORE_BUCKETS.map((bucket) => ({ label: bucket.label, count: 0 }));
+  let unknown = 0;
+  for (const pair of report.pairs) {
+    if (typeof pair.score !== "number" || !Number.isFinite(pair.score)) {
+      unknown += 1;
+      continue;
+    }
+    const score = pair.score;
+    const bucketIndex = SCORE_BUCKETS.findIndex((bucket) => score >= bucket.min && score < bucket.max);
+    const safeIndex = bucketIndex === -1 ? counts.length - 1 : bucketIndex;
+    counts[safeIndex].count += 1;
+  }
+
+  if (unknown > 0) {
+    counts.push({ label: "Unknown", count: unknown });
+  }
+
+  const maxCount = Math.max(1, ...counts.map((item) => item.count));
+  const scoredCount = report.pairs.length - unknown;
+  totalLabel.textContent = scoredCount + " scored pair(s) from report";
+
+  for (const item of counts) {
+    const row = document.createElement("div");
+    row.className = "dist-row";
+
+    const label = document.createElement("div");
+    label.className = "dist-label";
+    label.textContent = item.label;
+
+    const track = document.createElement("div");
+    track.className = "dist-track";
+    track.setAttribute("role", "img");
+    track.setAttribute("aria-label", item.label + ": " + item.count + " pairs");
+
+    const bar = document.createElement("div");
+    bar.className = "dist-bar";
+    const width = item.count === 0 ? 0 : (item.count / maxCount) * 100;
+    bar.style.width = width + "%";
+    track.appendChild(bar);
+
+    const count = document.createElement("div");
+    count.className = "dist-count";
+    count.textContent = String(item.count);
+
+    row.append(label, track, count);
+    container.appendChild(row);
+  }
+}
+
 function selectReport(index) {
   state.selectedReport = index;
   const report = currentReport();
@@ -200,6 +303,8 @@ function selectReport(index) {
   renderList();
   renderPreview();
   renderStats();
+  renderSummary();
+  renderDistribution();
   if (report) {
     const note = report.note ? " " + report.note : "";
     const failureLabel = report.failures.length === 1 ? "failure" : "failures"; showNote("Loaded " + report.fileName + ". " + report.schemas.length + " schemas, " + report.pairs.length + " pairs, " + report.failures.length + " " + failureLabel + "." + note);
@@ -214,6 +319,7 @@ async function loadSample() {
     const raw = await res.json();
     const report = normalizeReport(raw, SAMPLE_REPORT_NAME);
     report.note = "Small test dataset bundled with this repository. Not a benchmark result.";
+    report.isSample = true;
     state.reports.push(report);
     selectReport(state.reports.length - 1);
   } catch (err) {
@@ -298,4 +404,5 @@ function init() {
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
 
