@@ -29,6 +29,13 @@ const RUN_FIELDS = [
 ];
 
 const NEWLINE_PATTERN = /\r\n|\r|\n/;
+const SCORE_BUCKETS = [
+  { label: "0-19", min: 0, max: 20 },
+  { label: "20-39", min: 20, max: 40 },
+  { label: "40-59", min: 40, max: 60 },
+  { label: "60-79", min: 60, max: 80 },
+  { label: "80-100", min: 80, max: 101 }
+];
 
 const state = {
   reports: [],
@@ -42,8 +49,6 @@ function byId(id) {
   return document.getElementById(id);
 }
 
-// Every access to localStorage goes through these two functions so that a
-// blocked or unavailable storage cannot break the page.
 function loadStored(key, fallback) {
   try {
     const raw = window.localStorage.getItem(key);
@@ -95,8 +100,6 @@ function describeValue(value) {
   }
   return String(value);
 }
-
-// ---- Report parsing ----
 
 function normalizePair(pair) {
   if (!pair || typeof pair !== "object") {
@@ -155,8 +158,6 @@ function parseReport(text, name) {
     }
   };
 }
-
-// ---- Report selection and rendering ----
 
 function currentReport() {
   return state.selectedIndex >= 0 ? state.reports[state.selectedIndex] : null;
@@ -268,8 +269,10 @@ async function loadSampleReport() {
 
 function renderReport() {
   renderNote();
+  renderSummary();
   renderRunMetadata();
   renderFailures();
+  renderDistribution();
   renderPairs();
   renderPairView();
   renderDecidedCount();
@@ -287,12 +290,48 @@ function renderNote() {
   }
 }
 
+function renderSummary() {
+  const report = currentReport();
+  const schemasValue = byId("summary-schemas");
+  const schemasMeta = byId("summary-schemas-meta");
+  const pairsValue = byId("summary-pairs");
+  const pairsMeta = byId("summary-pairs-meta");
+  const failuresValue = byId("summary-failures");
+  const failuresMeta = byId("summary-failures-meta");
+
+  byId("report-overview").hidden = report === null;
+  if (!report) {
+    schemasValue.textContent = "-";
+    schemasMeta.textContent = "No report loaded.";
+    pairsValue.textContent = "-";
+    pairsMeta.textContent = "No report loaded.";
+    failuresValue.textContent = "-";
+    failuresMeta.textContent = "No report loaded.";
+    return;
+  }
+
+  const fileCount = typeof report.run.fileCount === "number" ? report.run.fileCount : null;
+  const fingerprinted = typeof report.run.fingerprintedCount === "number" ? report.run.fingerprintedCount : null;
+  schemasValue.textContent = fileCount === null ? String(report.schemas.length) : String(fileCount);
+  schemasMeta.textContent = fingerprinted === null
+    ? `${report.schemas.length} schema entries in report`
+    : `${fingerprinted} fingerprinted`;
+
+  const comparedPairs = typeof report.run.comparedPairs === "number" ? report.run.comparedPairs : null;
+  const incomparable = typeof report.run.incomparablePairs === "number" ? report.run.incomparablePairs : 0;
+  pairsValue.textContent = comparedPairs === null ? String(report.pairs.length) : String(comparedPairs);
+  pairsMeta.textContent = `${report.pairs.length} listed, ${incomparable} incomparable`;
+
+  const failedCount = typeof report.run.failedCount === "number" ? report.run.failedCount : report.failures.length;
+  failuresValue.textContent = String(failedCount);
+  failuresMeta.textContent = failedCount === 0 ? "No processing failures" : (report.failures.length + ' ' + (report.failures.length === 1 ? 'failure detail' : 'failure details') + ' listed');
+}
+
 function renderRunMetadata() {
   const dl = byId("run-metadata");
   dl.replaceChildren();
 
   const report = currentReport();
-  byId("report-overview").hidden = report === null;
   if (!report) {
     return;
   }
@@ -335,7 +374,65 @@ function renderFailures() {
   }
 }
 
-// ---- Pairs table ----
+function renderDistribution() {
+  const container = byId("score-distribution");
+  const totalLabel = byId("distribution-total");
+  container.replaceChildren();
+
+  const report = currentReport();
+  if (!report) {
+    totalLabel.textContent = "";
+    return;
+  }
+
+  const counts = SCORE_BUCKETS.map((bucket) => ({ label: bucket.label, count: 0 }));
+  let unknown = 0;
+  for (const pair of report.pairs) {
+    if (typeof pair.score !== "number" || !Number.isFinite(pair.score)) {
+      unknown += 1;
+      continue;
+    }
+    const score = pair.score;
+    const bucketIndex = SCORE_BUCKETS.findIndex((bucket) => score >= bucket.min && score < bucket.max);
+    const safeIndex = bucketIndex === -1 ? counts.length - 1 : bucketIndex;
+    counts[safeIndex].count += 1;
+  }
+
+  if (unknown > 0) {
+    counts.push({ label: "Unknown", count: unknown });
+  }
+
+  const maxCount = Math.max(1, ...counts.map((item) => item.count));
+  const scoredCount = report.pairs.length - unknown;
+  totalLabel.textContent = `${scoredCount} scored pair(s) from report`;
+
+  for (const item of counts) {
+    const row = document.createElement("div");
+    row.className = "dist-row";
+
+    const label = document.createElement("div");
+    label.className = "dist-label";
+    label.textContent = item.label;
+
+    const track = document.createElement("div");
+    track.className = "dist-track";
+    track.setAttribute("role", "img");
+    track.setAttribute("aria-label", `${item.label}: ${item.count} pairs`);
+
+    const bar = document.createElement("div");
+    bar.className = "dist-bar";
+    const width = item.count === 0 ? 0 : (item.count / maxCount) * 100;
+    bar.style.width = `${width}%`;
+    track.appendChild(bar);
+
+    const count = document.createElement("div");
+    count.className = "dist-count";
+    count.textContent = String(item.count);
+
+    row.append(label, track, count);
+    container.appendChild(row);
+  }
+}
 
 function pairMatchesFilters(pair, minScore, idFilter) {
   if (pair.score === null || pair.score < minScore) {
@@ -375,15 +472,37 @@ function renderPairs() {
 
     const rankCell = document.createElement("td");
     rankCell.textContent = String(index + 1);
+
     const leftCell = document.createElement("td");
     leftCell.textContent = pair.left;
+
     const rightCell = document.createElement("td");
     rightCell.textContent = pair.right;
+
     const scoreCell = document.createElement("td");
-    scoreCell.className = "score";
-    scoreCell.textContent = pair.score === null ? "?" : String(pair.score);
+    scoreCell.className = "score-cell";
+    const scoreInner = document.createElement("div");
+    scoreInner.className = "score-cell-inner";
+    const scoreValue = document.createElement("span");
+    scoreValue.className = "score-value";
+    scoreValue.textContent = pair.score === null ? "?" : String(pair.score);
+    const scoreTrack = document.createElement("span");
+    scoreTrack.className = "score-bar-track";
+    scoreTrack.setAttribute("aria-hidden", "true");
+    const scoreFill = document.createElement("span");
+    scoreFill.className = "score-bar-fill";
+    const width = typeof pair.score === "number" ? Math.max(0, Math.min(100, pair.score)) : 0;
+    scoreFill.style.width = `${width}%`;
+    scoreTrack.appendChild(scoreFill);
+    scoreInner.append(scoreValue, scoreTrack);
+    scoreCell.appendChild(scoreInner);
+
     const decisionCell = document.createElement("td");
-    decisionCell.textContent = pairDecisionLabel(report, pair);
+    const decisionBadge = document.createElement("span");
+    const decisionLabel = pairDecisionLabel(report, pair);
+    decisionBadge.className = decisionLabel === "-" ? "decision-badge is-empty" : "decision-badge";
+    decisionBadge.textContent = decisionLabel;
+    decisionCell.appendChild(decisionBadge);
 
     row.append(rankCell, leftCell, rightCell, scoreCell, decisionCell);
     if (index === state.pairIndex) {
@@ -411,8 +530,6 @@ function openPair(index) {
   renderPairView();
 }
 
-// ---- Pair view ----
-
 function renderPairView() {
   const section = byId("pair-view");
   const report = currentReport();
@@ -430,17 +547,15 @@ function renderPairView() {
 
   const leftText = report.schemaText[pair.left];
   const rightText = report.schemaText[pair.right];
-  renderSchemaLines("left-pane", pair.left, leftText, rightText);
-  renderSchemaLines("right-pane", pair.right, rightText, leftText);
+  renderSchemaLines("left-pane", pair.left, leftText, rightText, "left");
+  renderSchemaLines("right-pane", pair.right, rightText, leftText, "right");
 
   const entry = decisionEntry(state.reviewer, report, pair);
   byId("decision-note").value = entry && typeof entry.note === "string" ? entry.note : "";
   renderDecisionButtons();
 }
 
-// A line is marked when its trimmed content does not appear anywhere in the
-// other schema's text. When the other schema has no text, nothing is marked.
-function renderSchemaLines(paneId, schemaId, text, otherText) {
+function renderSchemaLines(paneId, schemaId, text, otherText, side) {
   const pane = byId(paneId);
   pane.replaceChildren();
 
@@ -463,20 +578,42 @@ function renderSchemaLines(paneId, schemaId, text, otherText) {
     }
   }
 
-  for (const line of text.split(NEWLINE_PATTERN)) {
-    const div = document.createElement("div");
+  const lines = text.split(NEWLINE_PATTERN);
+  lines.forEach((line, index) => {
+    const row = document.createElement("div");
     const trimmed = line.trim();
-    if (hasOther && trimmed && !otherLines.has(trimmed)) {
-      div.className = "line marked";
-    } else {
-      div.className = "line";
-    }
-    div.textContent = line;
-    pane.appendChild(div);
-  }
-}
+    const isDifferent = hasOther && trimmed && !otherLines.has(trimmed);
+    row.className = "schema-line";
 
-// ---- Review decisions ----
+    const lineNo = document.createElement("span");
+    lineNo.className = "line-no";
+    lineNo.textContent = String(index + 1);
+
+    const marker = document.createElement("span");
+    marker.className = "line-marker";
+
+    const content = document.createElement("span");
+    content.className = "line-text";
+    content.textContent = line;
+
+    if (isDifferent) {
+      if (side === "right") {
+        row.className = "schema-line diff-add";
+        marker.textContent = "+";
+        marker.setAttribute("aria-label", "Line only in right schema");
+      } else {
+        row.className = "schema-line diff-del";
+        marker.textContent = "-";
+        marker.setAttribute("aria-label", "Line only in left schema");
+      }
+    } else {
+      marker.textContent = " ";
+    }
+
+    row.append(lineNo, marker, content);
+    pane.appendChild(row);
+  });
+}
 
 function decisionKey(reviewer, report, pair) {
   return JSON.stringify([
@@ -553,8 +690,6 @@ function renderDecidedCount() {
   const reviewerLabel = state.reviewer === "" ? "an unnamed reviewer" : `reviewer ${state.reviewer}`;
   output.textContent = `Decided ${decided} of ${report.pairs.length} pairs for ${reviewerLabel}.`;
 }
-
-// ---- Export and import ----
 
 function exportDecisions() {
   clearStatus();
@@ -674,8 +809,6 @@ async function handleDecisionImport(event) {
   renderDecidedCount();
   showStatus(`Imported ${imported} decisions, skipped ${skipped} entries from ${file.name}.`);
 }
-
-// ---- Setup ----
 
 document.addEventListener("DOMContentLoaded", () => {
   const storedReviewer = loadStored(REVIEWER_STORAGE_KEY, "");

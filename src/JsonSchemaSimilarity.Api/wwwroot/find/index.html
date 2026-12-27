@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Similar Schemas - JSON Schema Similarity Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/phase2.css">
+  <link rel="stylesheet" href="/find/find.css">
+  <script src="/find/find.js" defer></script>
+</head>
+<body class="phase2">
+  <div class="phase2-window">
+    <header class="phase2-topbar">
+      <div>
+        <p class="eyebrow">JSON Schema Similarity Workbench</p>
+        <h1>Find Similar</h1>
+        <p class="lead">Compare selected schema files pairwise and rank the closest matches.</p>
+      </div>
+      <nav class="phase2-nav" aria-label="Primary">
+
+        <a href="/"><span class="nav-dot" aria-hidden="true"></span>Compare</a>
+        <a href="/explorer/"><span class="nav-dot" aria-hidden="true"></span>SchemaStore Explorer</a>
+        <a href="/pair/"><span class="nav-dot" aria-hidden="true"></span>Pair Inspector</a>
+        <a href="/methodology/"><span class="nav-dot" aria-hidden="true"></span>Algorithm &amp; Methodology</a>
+        <a href="/find/" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Find Similar</a>
+        <a href="/dashboard/"><span class="nav-dot" aria-hidden="true"></span>Review Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Compares selected files pairwise with the existing compare API.</p>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <main class="page">
+
+
+        <div class="notice-stack" aria-label="Notices">
+          <p id="error-output" class="notice error" role="alert" hidden></p>
+          <p id="status-output" class="notice success" aria-live="polite" hidden></p>
+          <div class="notice warn">
+            <p>Schemas are not canonicalized with Blaze, so equivalent schemas written differently can score very low.</p>
+          </div>
+        </div>
+
+        <section class="panel" aria-labelledby="pick-title">
+          <div class="panel-header">
+            <div>
+              <h3 id="pick-title">Select schemas</h3>
+              <p>Pick local <span class="mono">.json</span> files or load a small sample set.</p>
+            </div>
+            <div class="panel-header-actions">
+              <button type="button" id="load-samples" class="secondary-button">Try with sample files</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="controls">
+              <div class="field">
+                <label for="schema-files">Schema files (2–10)</label>
+                <input type="file" id="schema-files" accept=".json,application/json" multiple>
+                <p class="field-hint">Files are read locally. Each file is sent as raw schema text to <span class="mono">/api/similarity/compare</span>.</p>
+              </div>
+              <div class="field">
+                <label>Selected</label>
+                <p id="file-count" class="field-value">No files selected.</p>
+                <p class="field-hint">Maximum 10 files. Maximum 1 MB per file (API request limit).</p>
+              </div>
+            </div>
+            <ul id="file-list" class="file-list"></ul>
+            <div class="actions find-actions">
+              <button type="button" id="run-compare" class="primary">Compare pairs</button>
+              <span id="progress-text" class="actions-note">No comparison run yet.</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="results-panel" class="panel" hidden aria-labelledby="results-title">
+          <div class="panel-header">
+            <div>
+              <h3 id="results-title">Pair results</h3>
+              <p>Ranked by score (highest first). Click a row to open the pair on the Compare page.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table class="data-table find-table">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Left</th>
+                    <th scope="col">Right</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
+
+
+
+

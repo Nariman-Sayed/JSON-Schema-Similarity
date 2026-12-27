@@ -19,7 +19,7 @@ async function loadAlgorithms() {
     const list = Array.isArray(data.algorithms) ? data.algorithms.filter((x) => typeof x === "string") : [];
     defaultEl.textContent = def;
     algosEl.textContent = list.length ? list.join(", ") : "(none reported)";
-    noteEl.textContent = "Loaded from live API. Default and registered list reflect the running server configuration.";
+    noteEl.textContent = "Loaded from the running API.";
     markBadges(list, def);
   } catch (err) {
     defaultEl.textContent = "Unavailable";
@@ -58,7 +58,8 @@ async function loadSampleSnapshot() {
     const schemas = Array.isArray(r.schemas) ? r.schemas.length : 0;
     const pairs = Array.isArray(r.pairs) ? r.pairs.length : 0;
     const failures = Array.isArray(r.failures) ? r.failures.length : 0;
-    el.textContent = schemas + " schemas, " + pairs + " pairs, " + failures + " failure; algorithm=" + (run.algorithm || "?") + ", granularity=" + (run.granularity || "?") + ", canonicalize=" + String(run.canonicalize) + ". Source: docs/research/phase3-pipeline/dataset-compact-whole.json.";
+    const failureLabel = failures === 1 ? "failure" : "failures";
+    el.textContent = schemas + " schemas, " + pairs + " pairs, " + failures + " " + failureLabel + "; algorithm=" + (run.algorithm || "?") + ", granularity=" + (run.granularity || "?") + ", canonicalize=" + String(run.canonicalize) + ".";
   } catch (err) {
     el.textContent = "Could not load bundled sample report metadata (" + err.message + ").";
   }
@@ -70,4 +71,3 @@ function init() {
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-

@@ -14,7 +14,7 @@
       <div>
         <p class="eyebrow">JSON Schema Similarity Workbench</p>
         <h1>SchemaStore Explorer</h1>
-        <p class="lead">Inspect schemas from a loaded similarity report. This view uses real report data (schema IDs, fingerprint lengths, and embedded schema text) and does not invent dataset statistics.</p>
+        <p class="lead">Browse schemas from a loaded similarity report and inspect their JSON content.</p>
       </div>
       <nav class="phase2-nav" aria-label="Primary">
         <a href="/">Compare</a>
@@ -105,7 +105,7 @@
               <div id="detail-id" class="detail-value">-</div>
             </div>
             <div class="detail-block">
-              <span class="detail-label">Detected \</span>
+              <span class="detail-label">Detected $schema</span>
               <div id="detail-schema-uri" class="detail-value mono">-</div>
             </div>
             <div class="detail-block">
@@ -137,7 +137,7 @@
             </div>
 
             <div class="p-note">
-              <strong>Data note.</strong> This explorer reads real data from the selected report. It does not query a live SchemaStore index because the repository/API does not expose one. Schema count, pair count, failures, and IDs come from the report; dialect is detected from each schema's <span class="mono">\</span> value when present.
+              Schemas are not canonicalized with Blaze. Dialect is shown from each schema's <span class="mono">$schema</span> value when present.
             </div>
           </div>
         </aside>
@@ -146,3 +146,4 @@
   </div>
 </body>
 </html>
+

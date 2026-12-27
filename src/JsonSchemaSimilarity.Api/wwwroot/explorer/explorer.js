@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 const SAMPLE_REPORT_URL = "/dashboard/sample-report.json";
 const SAMPLE_REPORT_NAME = "sample-report.json (small test dataset)";
@@ -202,7 +202,7 @@ function selectReport(index) {
   renderStats();
   if (report) {
     const note = report.note ? " " + report.note : "";
-    showNote("Loaded " + report.fileName + ". " + report.schemas.length + " schemas, " + report.pairs.length + " pairs, " + report.failures.length + " failures." + note);
+    const failureLabel = report.failures.length === 1 ? "failure" : "failures"; showNote("Loaded " + report.fileName + ". " + report.schemas.length + " schemas, " + report.pairs.length + " pairs, " + report.failures.length + " " + failureLabel + "." + note);
   }
 }
 
@@ -298,3 +298,4 @@ function init() {
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+

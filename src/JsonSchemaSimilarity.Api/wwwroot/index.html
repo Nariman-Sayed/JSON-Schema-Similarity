@@ -5,152 +5,181 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare Schemas - JSON Schema Similarity Workbench</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/compare.css">
+  <link rel="stylesheet" href="/phase2.css">
   <script src="/app.js" defer></script>
 </head>
-<body>
-  <header class="app-shell">
-    <div class="app-shell-inner">
-      <div class="brand">
-        <p class="brand-name"><a href="/">JSON Schema Similarity Workbench</a></p>
-        <p class="brand-tag">Developer tool for schema fingerprinting and similarity review</p>
+<body class="compare-page">
+  <div class="compare-window">
+    <header class="phase2-topbar">
+      <div>
+        <p class="eyebrow">JSON Schema Similarity Workbench</p>
+        <h1>Compare Schemas</h1>
+        <p class="lead">Compare two JSON Schemas and review the similarity score.</p>
       </div>
-      <nav class="app-nav" aria-label="Primary">
+      <nav class="phase2-nav" aria-label="Primary">
         <a href="/" aria-current="page">Compare</a>
-        <a href="/dashboard/">Review Reports</a>
+        <a href="/explorer/">SchemaStore Explorer</a>
+        <a href="/pair/">Pair Inspector</a>
+        <a href="/methodology/">Algorithm &amp; Methodology</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="page">
-    <div class="page-header">
-      <p class="page-eyebrow">Workspace</p>
-      <h2>Compare schemas</h2>
-      <p class="page-lead">
-        Fingerprint two JSON Schemas and compare the resulting fingerprints using an algorithm registered by the API.
-        This is an experimental tool for inspection, not a benchmark or a proof of semantic equivalence.
-      </p>
+    <div class="compare-toolbar" aria-label="Comparison settings">
+      <div class="toolbar-group">
+        <div class="toolbar-field">
+          <label for="example-select">Example</label>
+          <select id="example-select">
+            <option value="identical">Identical schemas</option>
+            <option value="reordered">Reordered JSON properties</option>
+            <option value="changed-minimum">Changed minimum constraint</option>
+            <option value="renamed-property">Renamed property</option>
+            <option value="allof-wrapper">allOf wrapper variant</option>
+          </select>
+        </div>
+        <div class="toolbar-field">
+          <label for="algorithm-select">Algorithm</label>
+          <select id="algorithm-select">
+            <option value="">Loading algorithms…</option>
+          </select>
+        </div>
+        <label class="toolbar-check" for="include-metrics">
+          <input type="checkbox" id="include-metrics">
+          <span>Include size &amp; timing</span>
+        </label>
+      </div>
+      <div class="toolbar-actions">
+        <p class="toolbar-metrics-note" id="example-description">Loading an example replaces both editors.</p>
+        <button type="button" id="compare" class="btn-primary"><span id="compare-text">Compare schemas</span></button>
+      </div>
     </div>
 
     <div class="notice-stack" aria-label="Notices">
       <p id="error-output" class="notice error" role="alert" hidden></p>
       <p id="fake-note" class="notice warn" hidden>
-        The <strong>fake</strong> algorithm is a placeholder. Its scores are deterministic but do not measure real schema similarity.
+        The <strong>fake</strong> algorithm is a test double. Its scores are deterministic but do not measure real schema similarity.
       </p>
-      <div id="canonicalize-note" class="notice warn" hidden>
-        <p><strong>Canonicalization note:</strong> Schemas are not canonicalized with Blaze here, so equivalent schemas written differently can score very low. A score is not proof of equivalence.</p>
-      </div>
+      <p id="canonicalize-note" class="notice warn" hidden>
+        <strong>Canonicalization note:</strong> The HTTP API does not run Blaze canonicalization. Equivalent schemas written differently can score low.
+      </p>
     </div>
 
-    <section class="panel" aria-labelledby="settings-title">
-      <div class="panel-header">
-        <div>
-          <h3 id="settings-title">Comparison settings</h3>
-          <p>Choose an algorithm and an example pair, then edit the schemas below.</p>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div class="controls">
-          <div class="field">
-            <label for="algorithm-select">Algorithm</label>
-            <select id="algorithm-select">
-              <option value="">Loading algorithms…</option>
-            </select>
-            <p class="field-hint">Algorithms are loaded from the API. The default is selected unless compact is available.</p>
-          </div>
-
-          <div class="field">
-            <label for="example-select">Example pair</label>
-            <select id="example-select">
-              <option value="identical">Identical schemas</option>
-              <option value="reordered">Reordered properties</option>
-              <option value="changed-minimum">Changed minimum constraint</option>
-              <option value="renamed-property">Renamed property</option>
-            </select>
-            <p class="field-hint">Loading an example replaces both editors.</p>
-          </div>
-
-          <div class="field field-inline">
-            <input type="checkbox" id="include-metrics">
-            <div>
-              <label for="include-metrics">Include size and timing</label>
-              <p class="field-hint">Single-call wall-clock timings at the API boundary. Not a benchmark.</p>
+    <div class="compare-body">
+      <section class="editors" aria-label="Schema comparison editors">
+        <div class="editor-pane" id="pane-left">
+          <div class="editor-bar">
+            <div class="editor-title">
+              <span class="editor-tag">A</span>
+              <label for="left-schema">Schema A</label>
+            </div>
+            <div class="editor-actions">
+              <button type="button" id="fingerprint-left" class="btn-subtle">Fingerprint A</button>
+              <button type="button" id="left-reset" class="btn-icon" title="Reset Schema A to the selected example" aria-label="Reset Schema A">Reset</button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-label="Schema editors">
-      <div class="workspace">
-        <div class="panel">
-          <div class="panel-body">
-            <div class="editor-header">
-              <label for="left-schema">Left schema</label>
-              <span class="editor-meta">JSON Schema text</span>
-            </div>
-            <textarea id="left-schema" spellcheck="false" autocomplete="off"></textarea>
-            <p class="editor-hint">Raw schema text sent to the API as-is.</p>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-body">
-            <div class="editor-header">
-              <label for="right-schema">Right schema</label>
-              <span class="editor-meta">JSON Schema text</span>
-            </div>
-            <textarea id="right-schema" spellcheck="false" autocomplete="off"></textarea>
-            <p class="editor-hint">Raw schema text sent to the API as-is.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="actions" aria-label="Actions">
-          <button type="button" id="fingerprint-left">Fingerprint left</button>
-          <button type="button" id="fingerprint-right">Fingerprint right</button>
-          <button type="button" id="compare" class="primary">Compare schemas</button>
-          <span class="actions-note">Fingerprint actions call <span class="mono">/api/similarity/fingerprint</span>; compare calls <span class="mono">/api/similarity/compare</span>.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="results-title">
-      <div class="panel-header">
-        <div>
-          <h3 id="results-title">Results</h3>
-          <p>Fingerprints and comparison output from the selected algorithm.</p>
-        </div>
-      </div>
-      <div class="panel-body" id="output" aria-live="polite">
-        <div class="results-grid">
-          <div class="result-card">
-            <h4>Left fingerprint</h4>
-            <pre id="left-fingerprint">Not fingerprinted yet.</pre>
-            <button type="button" id="left-show-all" class="link-button" hidden>Show all</button>
-            <pre id="left-metrics" class="metrics-block" hidden></pre>
-          </div>
-
-          <div class="result-card">
-            <h4>Right fingerprint</h4>
-            <pre id="right-fingerprint">Not fingerprinted yet.</pre>
-            <button type="button" id="right-show-all" class="link-button" hidden>Show all</button>
-            <pre id="right-metrics" class="metrics-block" hidden></pre>
-          </div>
-        </div>
-
-        <div class="comparison-panel">
-          <p class="comparison-label">Similarity score</p>
-          <div class="comparison-header">
-            <div>
-              <span id="result-score">-</span><span class="score-scale">/ 100</span>
+          <div class="editor-surface">
+            <div class="line-numbers" id="left-lines" aria-hidden="true">1</div>
+            <div class="editor-input-wrap">
+              <pre class="code-highlight" id="left-highlight" aria-hidden="true"></pre>
+              <textarea id="left-schema" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Schema A JSON"></textarea>
             </div>
           </div>
-          <p class="comparison-note">A higher score means the algorithm considered the fingerprints more similar. It is not proof of semantic equivalence.</p>
-          <pre id="result-metrics" class="metrics-block" hidden></pre>
+          <div class="editor-footer">
+            <span class="json-status" id="left-status">Valid JSON</span>
+            <span class="editor-hint">Raw schema text sent to the API as-is.</span>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+
+        <div class="editor-pane" id="pane-right">
+          <div class="editor-bar">
+            <div class="editor-title">
+              <span class="editor-tag">B</span>
+              <label for="right-schema">Schema B</label>
+            </div>
+            <div class="editor-actions">
+              <button type="button" id="fingerprint-right" class="btn-subtle">Fingerprint B</button>
+              <button type="button" id="right-reset" class="btn-icon" title="Reset Schema B to the selected example" aria-label="Reset Schema B">Reset</button>
+            </div>
+          </div>
+          <div class="editor-surface">
+            <div class="line-numbers" id="right-lines" aria-hidden="true">1</div>
+            <div class="editor-input-wrap">
+              <pre class="code-highlight" id="right-highlight" aria-hidden="true"></pre>
+              <textarea id="right-schema" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Schema B JSON"></textarea>
+            </div>
+          </div>
+          <div class="editor-footer">
+            <span class="json-status" id="right-status">Valid JSON</span>
+            <span class="editor-hint">Raw schema text sent to the API as-is.</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector" id="output" aria-label="Comparison results" aria-live="polite">
+        <div class="result-block result-primary">
+          <div class="result-heading">
+            <span>Similarity score</span>
+            <span class="result-algorithm" id="result-algorithm">—</span>
+          </div>
+          <div class="score-display">
+            <span id="result-score">—</span><span class="score-scale">/ 100</span>
+          </div>
+          <p class="result-caption" id="score-caption">Run Compare schemas to score the two fingerprints returned by the API.</p>
+          <dl class="result-meta">
+            <div><dt>Algorithm</dt><dd id="result-algorithm-meta">—</dd></div>
+
+
+          </dl>
+          <details class="advanced" id="result-metrics-details" hidden>
+            <summary>Comparison metrics</summary>
+            <pre id="result-metrics" class="metrics-block"></pre>
+          </details>
+        </div>
+
+        <div class="result-block result-explanation">
+          <div class="result-heading"><span>Reading the score</span></div>
+          <p>A high score does not prove semantic equivalence or safe replacement. Constraint changes and wrappers such as <span class="mono">allOf</span> are scored on raw fingerprints, not canonicalized forms.</p>
+          <p>Schemas are not canonicalized with Blaze.</p>
+        </div>
+
+        <div class="result-block result-fingerprint">
+          <div class="result-heading">
+            <span>Fingerprint A</span>
+            <button type="button" id="left-copy" class="btn-icon" hidden>Copy</button>
+          </div>
+          <pre id="left-fingerprint">Not fingerprinted yet.</pre>
+          <button type="button" id="left-show-all" class="link-button" hidden>Show all</button>
+          <details class="advanced" id="left-metrics-details" hidden>
+            <summary>Request metrics</summary>
+            <pre id="left-metrics" class="metrics-block"></pre>
+          </details>
+        </div>
+
+        <div class="result-block result-fingerprint">
+          <div class="result-heading">
+            <span>Fingerprint B</span>
+            <button type="button" id="right-copy" class="btn-icon" hidden>Copy</button>
+          </div>
+          <pre id="right-fingerprint">Not fingerprinted yet.</pre>
+          <button type="button" id="right-show-all" class="link-button" hidden>Show all</button>
+          <details class="advanced" id="right-metrics-details" hidden>
+            <summary>Request metrics</summary>
+            <pre id="right-metrics" class="metrics-block"></pre>
+          </details>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="compare-footer">
+      <span>Endpoints: <span class="mono">/api/similarity/algorithms</span>, <span class="mono">/api/similarity/fingerprint</span>, <span class="mono">/api/similarity/compare</span></span>
+      <span>Experimental tool. Scores are algorithm outputs, not proof of semantic equivalence.</span>
+    </footer>
+  </div>
 </body>
 </html>
+
+
+
+
+
+
